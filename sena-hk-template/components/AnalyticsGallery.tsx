@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Activity, BarChart2, Blocks, ChartNoAxesCombined, CircleDot, Download, GitCompare, Network, Route, UsersRound } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { Card, SectionHeading } from "./Primitives";

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowRight, CircleDotDashed, GitMerge, Network, Orbit, Sigma, UsersRound } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { Card, SectionHeading } from "./Primitives";
