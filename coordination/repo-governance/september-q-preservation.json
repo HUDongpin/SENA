@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "sena-september-q-preservation/v1",
+  "disposition": "frozen-recovery",
+  "taskId": "SENA-Q-LATEST-MAIN-CONVERGENCE-20260919",
+  "branch": "codex/sena-q-currentness-port-20260919",
+  "historicalRegistryCommit": "2b2179a7416b260d3118516cef32c7218639d58c",
+  "historicalRegistryBlob": "114b5970659ef139f5f02000330c8dd2399ec508",
+  "preservedHeadSha": "6ac9b9552b0b08f5b13aa80f592d743350069dce",
+  "githubRulesetId": 29405310,
+  "observedAt": "2026-12-13T08:44:07Z"
+}

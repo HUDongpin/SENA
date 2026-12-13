@@ -1629,7 +1629,13 @@ function runSecurity(flags, options = {}) {
         : null;
     const registryPath = flagValues(flags, "registry")[0] ?? DEFAULT_REGISTRY;
     const { parsed: registry } = authorizationRegistry ?? loadRegistry(registryPath);
-    const validation = validateRegistry(registry);
+    const preservation = registryPath === DEFAULT_REGISTRY && !authorizationRegistry
+      ? septemberQPreservation(registry)
+      : null;
+    if (preservation && flagValues(flags, "event-ref")[0] === `refs/heads/${preservation.branch}`) {
+      throw new Error("rule=september-q-preservation-ref-write-denied");
+    }
+    const validation = validateRegistrySnapshot(registry, null, preservation);
     if (validation.errors.length > 0) {
       throw new Error(`push-event registry is invalid: ${validation.errors.join("; ")}`);
     }
@@ -21009,8 +21015,35 @@ function appendLocalRefRetirementAuthorizationErrors(registry, errors, validatio
   }
 }
 
+function septemberQPreservation(registry) {
+  const path = join(SCRIPT_REPO_ROOT, "coordination/repo-governance/september-q-preservation.json");
+  if (!existsSync(path)) return null;
+  const record = JSON.parse(readFileSync(path, "utf8"));
+  if (
+    record.schemaVersion !== "sena-september-q-preservation/v1" ||
+    record.disposition !== "frozen-recovery" ||
+    record.taskId !== LATEST_MAIN_Q_TASK || record.branch !== LATEST_MAIN_Q_BRANCH ||
+    record.historicalRegistryCommit !== "2b2179a7416b260d3118516cef32c7218639d58c" ||
+    record.historicalRegistryBlob !== "114b5970659ef139f5f02000330c8dd2399ec508" ||
+    record.preservedHeadSha !== "6ac9b9552b0b08f5b13aa80f592d743350069dce" ||
+    record.githubRulesetId !== 29405310 || !isIsoTimestamp(record.observedAt)
+  ) {
+    throw new Error("rule=september-q-preservation-record-invalid");
+  }
+  const { parsed: historical } = loadRegistryFromCommit(record.historicalRegistryCommit);
+  if (gitText(["rev-parse", `${record.historicalRegistryCommit}:${REGISTRY_REPO_PATH}`]).trim() !==
+      record.historicalRegistryBlob || !isDeepStrictEqual(registry, historical)) {
+    throw new Error("rule=september-q-preservation-registry-mismatch");
+  }
+  return record;
+}
+
 export function validateRegistry(registry) {
   return validateRegistrySnapshot(registry);
+}
+
+function validateOperationalRegistry(registry) {
+  return validateRegistrySnapshot(registry, null, septemberQPreservation(registry));
 }
 
 function exactHistoricalConvergenceLifecycleSnapshotAllowed(registry) {
@@ -21097,7 +21130,7 @@ export function validateHistoricalConvergenceLifecycleRegistry(registry) {
   };
 }
 
-function validateRegistrySnapshot(registry, historicalReleaseDeadlines = null) {
+function validateRegistrySnapshot(registry, historicalReleaseDeadlines = null, preservation = null) {
   const errors = [];
   const warnings = [];
   if (registry.schemaVersion !== "sena-repo-governance/v1") errors.push("unsupported schemaVersion");
@@ -21321,6 +21354,7 @@ function validateRegistrySnapshot(registry, historicalReleaseDeadlines = null) {
   if (!Array.isArray(registry.orphanWorktrees)) errors.push("orphanWorktrees must be an array");
 
   const activeWriters = [];
+  if (preservation) warnings.push(`workItem ${preservation.taskId} is frozen for preservation review`);
   const activeLaneCounts = {
     "integration-release": 0,
     feature: 0,
@@ -21417,7 +21451,8 @@ function validateRegistrySnapshot(registry, historicalReleaseDeadlines = null) {
         `workItem ${item.taskId ?? "<unknown>"} must declare string evidenceState.local/ci/merged/deployed/live`
       );
     }
-    if (ACTIVE_WRITE_DISPOSITIONS.has(item.disposition)) {
+    const writable = ACTIVE_WRITE_DISPOSITIONS.has(item.disposition) && item.taskId !== preservation?.taskId;
+    if (writable) {
       activeWriters.push(item);
       if (!isIsoTimestamp(item.lastHeartbeatAt)) {
         errors.push(`active workItem ${item.taskId} requires an owner heartbeat`);
@@ -21496,7 +21531,7 @@ function validateRegistrySnapshot(registry, historicalReleaseDeadlines = null) {
       }
     }
     if (Date.parse(item.nextReviewAt) < Date.now()) {
-      if (ACTIVE_WRITE_DISPOSITIONS.has(item.disposition)) {
+      if (writable) {
         if (releaseDeadline?.workItemReviewExpired) {
           warnings.push(`${releaseDeadline.taskId === PR86_DELIVERY_TASK ? "PR86 closeout" : "mobile pilot"} workItem review deadline is historical in the verified read-only release checkout`);
         } else if (evidenceFlowObserverHeartbeatWarningAllowed(item)) {
@@ -21688,7 +21723,7 @@ function validateRegistrySnapshot(registry, historicalReleaseDeadlines = null) {
       errors.push(`branch ${branch.name ?? "<unknown>"} is older than seven days without a PR and must enter manual preservation review`);
     }
     if (Date.parse(branch.nextReviewAt) < Date.now()) {
-      if (ACTIVE_WRITE_DISPOSITIONS.has(branch.disposition)) {
+      if (ACTIVE_WRITE_DISPOSITIONS.has(branch.disposition) && branch.name !== preservation?.branch) {
         const evidenceFlowItem = (registry.workItems ?? []).find(
           (item) => item?.branch === branch.name
         );
@@ -23560,10 +23595,10 @@ export function mobilePilotReleaseDeadlineObservations(registry, proof) {
   };
 }
 
-function validateMobilePilotHostAuditRegistry(registry, proof) {
+function validateMobilePilotHostAuditRegistry(registry, proof, preservation) {
   const historical = MOBILE_PILOT_RELEASE_PROOF_BINDINGS.get(proof)?.level === "host"
     ? mobilePilotReleaseDeadlineObservations(registry, proof) : null;
-  return validateRegistrySnapshot(registry, historical);
+  return validateRegistrySnapshot(registry, historical, preservation);
 }
 
 export function resolveMobilePilotReleaseCommit(registry, headSha, options = {}) {
@@ -25055,8 +25090,8 @@ function remotePullRequests() {
 }
 
 function runRegistry(flags) {
-  const { parsed } = loadRegistryForFlags(flags);
-  const validation = validateRegistry(parsed);
+  const { parsed, registryPath } = loadRegistryForFlags(flags);
+  const validation = registryPath === DEFAULT_REGISTRY ? validateOperationalRegistry(parsed) : validateRegistry(parsed);
   for (const warning of validation.warnings) process.stderr.write(`SENA_REPO_REGISTRY warning=${warning}\n`);
   if (validation.errors.length > 0) {
     for (const error of validation.errors) process.stderr.write(`SENA_REPO_REGISTRY error=${error}\n`);
@@ -25292,9 +25327,10 @@ export function shouldRunPortableAudit(flags, controlRoot, registryRepo) {
 }
 
 function runAudit(flags) {
-  const { parsed: registry } = loadRegistryForFlags(flags);
+  const { parsed: registry, registryPath } = loadRegistryForFlags(flags);
   if (shouldRunPortableAudit(flags, CONTROL_ROOT, registry.repo)) {
-    runPortableAudit(registry, validateRegistry(registry));
+    const validation = registryPath === DEFAULT_REGISTRY ? validateOperationalRegistry(registry) : validateRegistry(registry);
+    runPortableAudit(registry, validation);
     return;
   }
   const isLatestMainQConvergenceRemediation = Boolean(
@@ -25449,7 +25485,8 @@ function runAudit(flags) {
     ...(mobileRelease?.closeoutCustody ? [PR86_DELIVERY_TASK] : []),
     ...(mobileRelease?.dedicatedLandingCustody ? [I_H_TASK] : []),
     ...(latestMainQPostLandingHostAllowed(registry, mobileRelease) ? [LATEST_MAIN_Q_TASK] : [])]);
-  const validation = validateMobilePilotHostAuditRegistry(registry, mobileRelease);
+  const preservation = registryPath === DEFAULT_REGISTRY ? septemberQPreservation(registry) : null;
+  const validation = validateMobilePilotHostAuditRegistry(registry, mobileRelease, preservation);
   appendHostPhysicalCustodyErrors(registry, validation.errors);
   const registered = parseWorktreeList();
   const markers = immediateWorktreeMarkers();
