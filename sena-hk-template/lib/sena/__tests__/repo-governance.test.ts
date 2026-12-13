@@ -2417,7 +2417,7 @@ describe("SENA repository governance", () => {
     // inherit GITHUB_*, so the direct check supplies that portable CI identity.
     const options = {
       cwd: root,
-      env: {
+      env: withHistoricalDateNow(temporaryRoot("active-registry-clock"), {
         CI: "true",
         GITHUB_ACTIONS: "true",
         GITHUB_REPOSITORY: "HUDongpin/SENA",
@@ -2425,7 +2425,7 @@ describe("SENA repository governance", () => {
         GITHUB_REF: "refs/heads/fixture",
         GITHUB_SHA: head,
         GITHUB_EVENT_PATH: eventPath
-      }
+      }, registry.updatedAt)
     };
     const result = runNode(script, ["registry"], options);
     expect(protectedCurrentnessRepair).toMatchObject({
