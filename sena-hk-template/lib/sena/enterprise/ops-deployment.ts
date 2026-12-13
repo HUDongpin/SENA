@@ -885,8 +885,8 @@ export async function getEnterpriseOrganizationDeploymentPackageWithPostgresEvid
   return withWorkerProofEvidence(async () => {
   const db = input.db ?? (await readEnterpriseState()).db;
   const opsStatus = input.opsStatus ?? await getEnterpriseOpsStatusWithPostgresEvidence();
-  const readiness = input.readiness ?? await getEnterpriseDeploymentReadinessWithPostgresEvidence({ opsStatus });
   const governance = input.governance ?? await getEnterpriseGovernanceStatusWithPostgresEvidence({ opsStatus });
+  const readiness = input.readiness ?? await getEnterpriseDeploymentReadinessWithPostgresEvidence({ opsStatus, governance });
   return getEnterpriseOrganizationDeploymentPackage({
     teamId: input.teamId,
     readiness,

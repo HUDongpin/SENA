@@ -702,12 +702,13 @@ export function getEnterpriseDeploymentReadiness(input: {
 
 export async function getEnterpriseDeploymentReadinessWithPostgresEvidence(input: {
   opsStatus?: SenaEnterpriseOpsStatus;
+  governance?: SenaEnterpriseGovernanceStatus;
 } = {}): Promise<SenaEnterpriseDeploymentReadiness> {
   return withWorkerProofEvidence(async () => {
   const opsStatus = input.opsStatus ?? await getEnterpriseOpsStatusWithPostgresEvidence();
   const uploadStorageVerification = await verifyEnterpriseUploadStorageAsync();
   const uploadObjectStorageCustody = await summarizeEnterpriseUploadObjectStorageCustodyWithPostgresEvidence();
-  const governance = await getEnterpriseGovernanceStatusWithPostgresEvidence({
+  const governance = input.governance ?? await getEnterpriseGovernanceStatusWithPostgresEvidence({
     opsStatus,
     uploadStorageVerification,
     uploadObjectStorageCustody

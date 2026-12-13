@@ -22,7 +22,7 @@ import {
 } from "./enterprise/ops-observability";
 import { getEnterpriseIdentityProductionEvidence } from "./enterprise/identity-production-evidence";
 import type { SenaEnterpriseIdentityInstitutionActionPlan } from "./enterprise/identity-action-plan";
-import { readEnterpriseIdentityEvidenceState } from "./enterprise/state";
+import { readEnterpriseIdentityEvidenceState, withEnterpriseStateReadScope } from "./enterprise/state";
 import { runWithSenaValidationRequestScope } from "./enterprise/validation-request-scope";
 
 export function sessionCookieOptions(maxAgeSeconds = 7 * 24 * 60 * 60) {
@@ -119,6 +119,7 @@ export async function observeSenaApiRoute(
   request: Request,
   input: {
     routeId: string;
+    shareEnterpriseStateRead?: boolean;
     /**
      * Rewrites the error body for surfaces that owe callers a different envelope
      * (SCIM clients expect urn:ietf:params:scim:api:messages:2.0:Error). Status and
@@ -133,7 +134,7 @@ export async function observeSenaApiRoute(
     const startedAt = Date.now();
     const requestId = requestIdFromHeaders(request);
     try {
-      const response = await handler();
+      const response = await (input.shareEnterpriseStateRead ? withEnterpriseStateReadScope(handler) : handler());
     // Read from the Response the handler just built, never from `request`: the
     // declaration is the handler's, and a caller must not be able to reclassify
     // its own request.

@@ -46,7 +46,7 @@ function opsStatusHeaders(
 }
 
 export async function GET(request: Request) {
-  return observeSenaApiRoute(request, { routeId: "sena-ops-status" }, async () => {
+  return observeSenaApiRoute(request, { routeId: "sena-ops-status", shareEnterpriseStateRead: true }, async () => {
     const access = await requireOpsAccess(request);
     const status = await getEnterpriseOpsStatusWithPostgresEvidence();
     const readiness = await getEnterpriseDeploymentReadinessWithPostgresEvidence({ opsStatus: status });

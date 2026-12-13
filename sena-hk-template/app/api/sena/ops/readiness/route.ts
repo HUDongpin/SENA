@@ -54,7 +54,7 @@ function deploymentReadinessHeaders(readiness: SenaEnterpriseDeploymentReadiness
 }
 
 export async function GET(request: Request) {
-  return observeSenaApiRoute(request, { routeId: "sena-ops-readiness" }, async () => {
+  return observeSenaApiRoute(request, { routeId: "sena-ops-readiness", shareEnterpriseStateRead: true }, async () => {
     const access = await requireOpsAccess(request);
     const readiness = await getEnterpriseDeploymentReadinessWithPostgresEvidence();
     return NextResponse.json({

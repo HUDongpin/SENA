@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { createHash, randomBytes } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -437,18 +438,33 @@ function normalizedProjectSnapshotFields(snapshotValue: SenaEnterpriseProject["s
 }
 
 export function normalizeEnterpriseDb(db: SenaEnterpriseDbReadModel): SenaEnterpriseDb {
-  const projects = (db.projects ?? []).map((project) => ({
+  const originalProjects = db.projects ?? [];
+  const projects = originalProjects.map((project) => ({
     ...project,
     ...normalizedProjectSnapshotFields(project.snapshot),
     currentVersion: project.currentVersion ?? 1
   }));
-  const projectRevisions = (db.projectRevisions ?? []).map((revision) => ({
-    ...revision,
-    ...normalizedProjectSnapshotFields(revision.snapshot)
-  }));
+  const originalProjectById = new Map(originalProjects.map((project) => [project.id, project]));
+  const projectById = new Map(projects.map((project) => [project.id, project]));
+  const projectRevisions = (db.projectRevisions ?? []).map((revision) => {
+    const project = projectById.get(revision.projectId);
+    const original = originalProjectById.get(revision.projectId);
+    if (project && original && project.teamId === revision.teamId &&
+        project.currentVersion === revision.version && isDeepStrictEqual(original.snapshot, revision.snapshot)) {
+      // The current revision often carries the exact project snapshot. The
+      // canonical import above already validated these bytes.
+      return {
+        ...revision,
+        snapshot: cloneStateValue(project.snapshot),
+        datasetCounts: { ...project.datasetCounts },
+        activeWindowLabel: project.activeWindowLabel,
+        claimUse: project.claimUse
+      };
+    }
+    return { ...revision, ...normalizedProjectSnapshotFields(revision.snapshot) };
+  });
   const adjudications = db.adjudications ?? [];
   const adjudicationsByRunId = groupEnterpriseReliabilityAdjudicationsByRunId(adjudications);
-  const projectById = new Map(projects.map((project) => [project.id, project]));
   const reliabilityScopeByRunId = new Map<string, ReturnType<
     typeof resolveEnterpriseReliabilityRunProjectScope
   >>();
@@ -1614,7 +1630,29 @@ export async function readEnterprisePublicationState(options: {
   };
 }
 
+const enterpriseStateReadScope = new AsyncLocalStorage<{ snapshot?: Promise<SenaEnterpriseStateRead> }>();
+
+/** Sample one validated Postgres state per operations request. No state is shared between requests. */
+export function withEnterpriseStateReadScope<T>(operation: () => T): T {
+  return enterpriseStateReadScope.getStore()
+    ? operation()
+    : enterpriseStateReadScope.run({}, operation);
+}
+
 export async function readEnterpriseState(options: {
+  beforeNormalize?: (persistedDb: SenaEnterpriseDbReadModel) => void;
+} = {}): Promise<SenaEnterpriseStateRead> {
+  const scope = enterpriseStateReadScope.getStore();
+  if (!scope || options.beforeNormalize || getEnterprisePrimaryStateRuntime().activePrimary !== "postgres") {
+    return readCurrentEnterpriseState(options);
+  }
+  scope.snapshot ??= readCurrentEnterpriseState();
+  // Callers may modify their copy before an optimistic write. Keep the shared
+  // read baseline private to the request.
+  return cloneStateValue(await scope.snapshot);
+}
+
+async function readCurrentEnterpriseState(options: {
   beforeNormalize?: (persistedDb: SenaEnterpriseDbReadModel) => void;
 } = {}): Promise<SenaEnterpriseStateRead> {
   const runtime = getEnterprisePrimaryStateRuntime();
@@ -1644,13 +1682,34 @@ export async function readEnterpriseState(options: {
   };
 }
 
+function takeEnterpriseStateReadSnapshot() {
+  const readScope = enterpriseStateReadScope.getStore();
+  if (!readScope) return undefined;
+  const snapshot = readScope.snapshot;
+  readScope.snapshot = undefined;
+  return snapshot;
+}
+
+async function postgresStateWriteBaseline(
+  persistedDb: SenaEnterpriseDbReadModel,
+  revision: number | undefined,
+  sharedRead: Promise<SenaEnterpriseStateRead> | undefined
+) {
+  const read = await sharedRead?.catch(() => undefined);
+  if (read && read.revision === revision && isDeepStrictEqual(read.persistedDb, persistedDb)) {
+    return read.db;
+  }
+  return normalizeEnterpriseDb(cloneStateValue(persistedDb));
+}
+
 export async function writeEnterpriseState(state: SenaEnterpriseStateRead, db: SenaEnterpriseDb) {
+  const sharedRead = takeEnterpriseStateReadSnapshot();
   assertEnterpriseValidationRunCollectionWritable(db);
   if (state.runtime.activePrimary === "postgres") {
     const persistedDb = cloneStateValue(state.persistedDb ?? state.db) as SenaEnterpriseDbReadModel;
     const materialized = materializePersistedEnterpriseDb({
       persisted: persistedDb,
-      normalizedBaseline: normalizeEnterpriseDb(cloneStateValue(persistedDb)),
+      normalizedBaseline: await postgresStateWriteBaseline(persistedDb, state.revision, sharedRead),
       normalizedAfter: db
     });
     if (isDeepStrictEqual(materialized, persistedDb)) return;
@@ -1669,12 +1728,13 @@ export async function writeEnterpriseState(state: SenaEnterpriseStateRead, db: S
 }
 
 export async function saveEnterpriseState(state: SenaEnterpriseStateRead, db: SenaEnterpriseDb) {
+  const sharedRead = takeEnterpriseStateReadSnapshot();
   assertEnterpriseValidationRunCollectionWritable(db);
   if (state.runtime.activePrimary === "postgres") {
     const persistedDb = cloneStateValue(state.persistedDb ?? state.db) as SenaEnterpriseDbReadModel;
     const materialized = materializePersistedEnterpriseDb({
       persisted: persistedDb,
-      normalizedBaseline: normalizeEnterpriseDb(cloneStateValue(persistedDb)),
+      normalizedBaseline: await postgresStateWriteBaseline(persistedDb, state.revision, sharedRead),
       normalizedAfter: pruneEnterpriseDbBeforeSave(db)
     });
     if (isDeepStrictEqual(materialized, persistedDb)) return;
