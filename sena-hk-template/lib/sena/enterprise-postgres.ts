@@ -1144,6 +1144,17 @@ function normalizeStoredServerJob(row: Record<string, unknown>): SenaEnterpriseS
 }
 
 function normalizeStoredAuditLogEntry(row: Record<string, unknown>): SenaEnterpriseAuditLogEntry {
+  const storedDelivery = row.webhook_delivery
+    ? normalizeStoredJson<NonNullable<SenaEnterpriseAuditLogEntry["webhookDelivery"]> & {
+        dispatchClaim?: string;
+        dispatchClaimExpiresAt?: string;
+      }>(row.webhook_delivery)
+    : undefined;
+  const delivery = storedDelivery?.status ? { ...storedDelivery } : undefined;
+  if (delivery) {
+    delete delivery.dispatchClaim;
+    delete delivery.dispatchClaimExpiresAt;
+  }
   return {
     id: String(row.id),
     event: String(row.event) as SenaEnterpriseAuditEvent,
@@ -1152,9 +1163,7 @@ function normalizeStoredAuditLogEntry(row: Record<string, unknown>): SenaEnterpr
     projectId: row.project_id ? String(row.project_id) : undefined,
     createdAt: storedDateToIso(row.created_at),
     detail: normalizeStoredJson<SenaEnterpriseAuditLogEntry["detail"]>(row.detail),
-    webhookDelivery: row.webhook_delivery
-      ? normalizeStoredJson<SenaEnterpriseAuditLogEntry["webhookDelivery"]>(row.webhook_delivery)
-      : undefined
+    webhookDelivery: delivery
   };
 }
 
@@ -4167,7 +4176,11 @@ export function createEnterprisePostgresAuditLogAdapter(input: {
     } else {
       const teamParam = addValue(inputFilters.teamIds);
       const userParam = addValue(inputFilters.scopedUserIds);
-      clauses.push(`(team_id = ANY(${teamParam}::text[]) OR user_id = ANY(${userParam}::text[]) OR event = 'security.rate_limit')`);
+      clauses.push(`(
+        team_id = ANY(${teamParam}::text[])
+        OR (team_id IS NULL AND user_id = ANY(${userParam}::text[]))
+        OR (team_id IS NULL AND user_id IS NULL AND event = 'security.rate_limit')
+      )`);
     }
     if (inputFilters.event) clauses.push(`event = ${addValue(inputFilters.event)}`);
     if (inputFilters.projectId) clauses.push(`project_id = ${addValue(inputFilters.projectId)}`);
@@ -4208,10 +4221,40 @@ export function createEnterprisePostgresAuditLogAdapter(input: {
     };
   }
 
+  async function claimDelivery(auditId: string, expectedDelivery: string | null, claim: string, leaseMs: number) {
+    // Retain the public delivery state until the attempt finishes. An expired
+    // claim can be replaced if the dispatching process stopped before saving it.
+    const result = await input.query<{ id: string }>(`
+      UPDATE ${tableRef}
+      SET webhook_delivery = COALESCE(webhook_delivery, '{}'::jsonb) || jsonb_build_object(
+        'dispatchClaim', $3::text,
+        'dispatchClaimExpiresAt', clock_timestamp() + $4::integer * interval '1 millisecond'
+      )
+      WHERE id = $1
+        AND NULLIF(webhook_delivery - 'dispatchClaim' - 'dispatchClaimExpiresAt', '{}'::jsonb)
+          IS NOT DISTINCT FROM $2::jsonb
+        AND COALESCE((webhook_delivery->>'dispatchClaimExpiresAt')::timestamptz <= clock_timestamp(), true)
+      RETURNING id
+    `, [auditId, expectedDelivery, claim, leaseMs]);
+    return result.rows.length === 1;
+  }
+
+  async function completeDelivery(auditId: string, claim: string, delivery: NonNullable<SenaEnterpriseAuditLogEntry["webhookDelivery"]>) {
+    const result = await input.query<{ id: string }>(`
+      UPDATE ${tableRef}
+      SET webhook_delivery = $3::jsonb
+      WHERE id = $1 AND webhook_delivery->>'dispatchClaim' = $2
+      RETURNING id
+    `, [auditId, claim, roundTripJson(delivery)]);
+    return result.rows.length === 1;
+  }
+
   return {
     ensureSchema,
     appendEntry,
-    listEntries
+    listEntries,
+    claimDelivery,
+    completeDelivery
   };
 }
 

@@ -1,4 +1,4 @@
-import { createHash, createHmac, randomBytes } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomUUID } from "node:crypto";
 import path from "node:path";
 import { SENA_SCHEMA_VERSIONS } from "../schema-registry";
 import {
@@ -850,30 +850,42 @@ export function verifyEnterpriseAuditIntegrityFromDb(
 
 export async function verifyEnterpriseAuditIntegrityAsync(context?: SenaEnterpriseSessionContext, input: { teamId?: string } = {}): Promise<SenaEnterpriseAuditIntegrity> {
   const state = await readEnterpriseState();
-  const teamIds = auditTeamScopeFromDb(state.db, context, input.teamId);
   if (!isPostgresAuditStoreActive()) {
     return verifyEnterpriseAuditIntegrityFromDb(state.db, context, input);
   }
-  const scoped = await postgresAuditStore().listEntries({
+  const teamIds = auditTeamScopeFromDb(state.db, context, input.teamId);
+  return (await postgresAuditDeliveryScope(postgresAuditStore(), state.db, teamIds, input.teamId)).integrity;
+}
+
+async function postgresAuditDeliveryScope(
+  store: ReturnType<typeof postgresAuditStore>,
+  db: SenaEnterpriseDb,
+  teamIds: string[],
+  requestedTeamId?: string
+) {
+  const scoped = await store.listEntries({
     teamIds,
-    scopedUserIds: scopedUserIdsForTeams(state.db, teamIds),
+    scopedUserIds: scopedUserIdsForTeams(db, teamIds),
     limit: auditRetentionMaxEvents,
     offset: 0
   });
-  const globalTeamIds = [...new Set([...state.db.teams.map((team) => team.id), ...teamIds])];
-  const global = await postgresAuditStore().listEntries({
+  const globalTeamIds = [...new Set([...db.teams.map((team) => team.id), ...teamIds])];
+  const global = await store.listEntries({
     teamIds: globalTeamIds,
-    scopedUserIds: state.db.users.map((user) => user.id),
+    scopedUserIds: db.users.map((user) => user.id),
     limit: 1,
     offset: 0
   });
-  return buildEnterpriseAuditIntegrity({
-    db: state.db,
-    teamIds,
-    requestedTeamId: input.teamId,
+  return {
     scopedEntries: scoped.events,
-    globalEventCount: global.total
-  });
+    integrity: buildEnterpriseAuditIntegrity({
+      db,
+      teamIds,
+      requestedTeamId,
+      scopedEntries: scoped.events,
+      globalEventCount: global.total
+    })
+  };
 }
 
 export function recordEnterpriseAudit(entry: Omit<SenaEnterpriseAuditLogEntry, "id" | "createdAt">) {
@@ -1065,7 +1077,14 @@ export async function deliverEnterpriseAuditLog(
   const limit = Math.min(Math.max(Math.trunc(input.limit ?? 100), 1), 500);
   const force = Boolean(input.force);
   const teamIds = auditTeamScope(context, input.teamId);
-  const integrity = verifyEnterpriseAuditIntegrity(context, { teamId: input.teamId });
+  const store = isPostgresAuditStoreActive() ? postgresAuditStore() : undefined;
+  const db = store ? (await readEnterpriseState()).db : readEnterpriseDb();
+  const { scopedEntries, integrity } = store
+    ? await postgresAuditDeliveryScope(store, db, teamIds, input.teamId)
+    : {
+        scopedEntries: auditEntriesInScope(db, teamIds),
+        integrity: verifyEnterpriseAuditIntegrityFromDb(db, context, { teamId: input.teamId })
+      };
   const result: SenaEnterpriseAuditDeliveryResult = {
     schemaVersion: SENA_SCHEMA_VERSIONS.enterpriseAuditDelivery,
     generatedAt: now(),
@@ -1089,11 +1108,9 @@ export async function deliverEnterpriseAuditLog(
     return result;
   }
 
-  const db = readEnterpriseDb();
-  const scopedEntries = auditEntriesInScope(db, teamIds);
   const chainRowById = new Map(auditChainRows(scopedEntries).map((row) => [row.id, row]));
   const nowMs = Date.now();
-  const deliveryQueue: SenaEnterpriseAuditLogEntry[] = [];
+  const deliveryQueue: { entry: SenaEnterpriseAuditLogEntry; expectedDelivery: string | null }[] = [];
 
   // Same comparator as the chain, so the order a SIEM receives events in is the
   // order the chain links them in. Sorting on `createdAt` alone left ties to
@@ -1102,6 +1119,7 @@ export async function deliverEnterpriseAuditLog(
   for (const entry of scopedEntries
     .filter((candidate) => !input.auditId || candidate.id === input.auditId)
     .sort(compareAuditEntriesOldestFirst)) {
+    const expectedDelivery = store && entry.webhookDelivery ? JSON.stringify(entry.webhookDelivery) : null;
     const delivery = ensureAuditWebhookDelivery(entry);
     if (!delivery) {
       result.summary.skipped += 1;
@@ -1119,13 +1137,18 @@ export async function deliverEnterpriseAuditLog(
       result.summary.skipped += 1;
       continue;
     }
-    deliveryQueue.push(entry);
+    deliveryQueue.push({ entry, expectedDelivery });
   }
 
   const targets = deliveryQueue.slice(0, limit);
   result.summary.skipped += deliveryQueue.length - targets.length;
 
-  for (const entry of targets) {
+  for (const { entry, expectedDelivery } of targets) {
+    const claim = store ? randomUUID() : undefined;
+    if (store && claim && !await store.claimDelivery(entry.id, expectedDelivery, claim, auditWebhookTimeoutMs() + 30_000)) {
+      result.summary.skipped += 1;
+      continue;
+    }
     const delivery = entry.webhookDelivery!;
     const attemptResult = provider.mode === "local-sink"
       ? localWebhookSinkAttempt(delivery.endpointHash)
@@ -1142,18 +1165,19 @@ export async function deliverEnterpriseAuditLog(
       delivery.deliveredAt = attemptedAt;
       delete delivery.nextAttemptAt;
       delete delivery.failedAt;
-      result.summary.delivered += 1;
     } else if (delivery.attempts >= delivery.maxAttempts) {
       delivery.status = "failed";
       delivery.failedAt = attemptedAt;
       delete delivery.nextAttemptAt;
-      result.summary.failed += 1;
     } else {
       delivery.status = "pending";
       delivery.nextAttemptAt = webhookRetryAt(delivery.attempts);
-      result.summary.pending += 1;
     }
 
+    if (store && claim && !await store.completeDelivery(entry.id, claim, delivery)) {
+      throw new SenaEnterpriseError("Audit delivery receipt could not be saved.", 409, "audit_delivery_claim_lost");
+    }
+    result.summary[delivery.status] += 1;
     result.summary.attempted += 1;
     result.auditEvents.push({
       auditId: entry.id,
@@ -1167,6 +1191,6 @@ export async function deliverEnterpriseAuditLog(
     });
   }
 
-  saveDb(db);
+  if (!store) saveDb(db);
   return result;
 }
