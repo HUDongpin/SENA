@@ -201,6 +201,14 @@ match exactly. The audit also checks the registered worktree/branch pairing,
 upstream, ahead/behind tuple, dirty allowed paths, 24/72-hour heartbeat policy,
 one release plus at most two feature lanes, and preservation custody.
 
+The September Q lane is frozen for preservation review. The
+`september-q-preservation.json` record binds the owner-authorized freeze to the
+retained historical registry and preserved branch head. GitHub ruleset
+`29405310` denies updates and deletion of that branch without bypass actors.
+The Mars worktree is locked for preservation. Current registry checks exclude
+the lane from the writable count. Historical snapshots retain their original
+timestamps, status, and topology for replay.
+
 `main` is the deliberate exception to exact-equality observations: its
 recorded remote SHA and the credential incident's `liveMainSha` are monotonic
 lower bounds. A live audit accepts only a descendant of those SHAs and reports
