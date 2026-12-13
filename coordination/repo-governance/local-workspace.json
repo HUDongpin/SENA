@@ -11,16 +11,16 @@
       "push",
       "pr"
     ],
-    "authorizedAt": "2026-12-13T06:19:46.516Z"
+    "authorizedAt": "2026-12-13T06:30:46.525Z"
   },
   "task": {
-    "taskId": "SENA-FOUR-VIEWS-RELEASE-20261213",
+    "taskId": "SENA-FOUR-VIEWS-RELEASE-20261213-CLOCK",
     "threadId": "01a26e05-0c98-7761-ac5e-7847114fc1fa",
     "ownerKey": "Codex-release-01a26e05-0c98-7761-ac5e-7847114fc1fa",
     "branch": "codex/sena-four-views-release-20261213",
     "worktreePath": "/Users/dongpinhu/.codex/worktrees/sena-four-views-publish-20261213/SENA",
     "baseSha": "9c1eb1a2c69f5ef718e39033606ba28aa93dd265",
-    "commitBaseSha": "9c1eb1a2c69f5ef718e39033606ba28aa93dd265",
+    "commitBaseSha": "845c07aea0b6b108a4ccbd09eccbebc459517cec",
     "allowedPaths": [
       "AGENTS.md",
       "CONTEXT.md",
@@ -67,6 +67,7 @@
       "sena-hk-template/lib/sena/__tests__/four-views-package-parity.test.ts",
       "sena-hk-template/lib/sena/__tests__/four-views-validation.test.ts",
       "sena-hk-template/lib/sena/__tests__/four-views.test.ts",
+      "sena-hk-template/lib/sena/__tests__/repo-governance-g-successor.test.ts",
       "sena-hk-template/lib/sena/__tests__/researcher-recovery-ux.test.tsx",
       "sena-hk-template/lib/sena/__tests__/review-packet-legacy-statistical-contracts-v2.test.ts",
       "sena-hk-template/lib/sena/__tests__/schema-registry.test.ts",
@@ -149,7 +150,7 @@
       "sena-hk-template/scripts/verify-sena-mobile-browser-matrix.mjs"
     ],
     "disposition": "active",
-    "noPrReason": "Register the Four Views project change, public synthetic examples, validation evidence, and workspace and account fixes for commit and pull request publication."
+    "noPrReason": "Include the historical governance fixture clock correction in the existing Four Views release."
   },
   "historicalSource": {
     "repo": "/Volumes/Starship/SENA",
@@ -219,6 +220,7 @@
       "refs/remotes/origin/codex/sena-branch-retirement-20260829 ba85b0f66f80669197a2181e9dfab0e0044c9246",
       "refs/remotes/origin/codex/sena-coding-scope-mars-20261020 1d1478b5c8f35961b36281ca2dc984a80b05a2f2",
       "refs/remotes/origin/codex/sena-evidenceflow-v1-20260828 a6d76c3f77fa550e503b8fa3a3faf6ed9c878898",
+      "refs/remotes/origin/codex/sena-four-views-release-20261213 845c07aea0b6b108a4ccbd09eccbebc459517cec",
       "refs/remotes/origin/codex/sena-h-governance-intake-20260908 23f53106fbc8868a4fa8d32f67bd4b7c63295f42",
       "refs/remotes/origin/codex/sena-main-gap-mobile-release-20260904 59acaa742da0fa445c7bcc8c9e1e1ae3ab0ff5cf",
       "refs/remotes/origin/codex/sena-mobile-research-pilot-20260905 2d4226cd81e05c2175732513972fdaf2d3f1efb2",
@@ -355,7 +357,7 @@
         "head": "9c1eb1a2c69f5ef718e39033606ba28aa93dd265",
         "branch": "refs/heads/codex/sena-four-views-verification-20261213",
         "present": true,
-        "dirtyFingerprint": "879a657e6c40b5e3b319fc79d5b06343c92e29bffdffca789548d61152eb46ed"
+        "dirtyFingerprint": "587230987462bbbd3ef40ef5f60b7b66a15b360fa8f7346988020f6bd6901a40"
       },
       {
         "path": "/Users/dongpinhu/.codex/worktrees/sena-worker-proof-20261028/SENA",
