@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowRight, Bot, GitBranch, Network, ShieldCheck } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { Card, buttonStyles } from "./Primitives";

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { BookOpenCheck, BrainCircuit, GraduationCap, Lightbulb, MessagesSquare } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { Card, SectionHeading } from "./Primitives";

@@ -11,29 +11,38 @@
       "push",
       "pr"
     ],
-    "authorizedAt": "2026-12-13T09:04:17.172Z"
+    "authorizedAt": "2026-12-13T09:18:55.854Z"
   },
   "task": {
-    "taskId": "SENA-RELEASE-AUDIT-DELIVERY-20261213",
+    "taskId": "SENA-STATIC-JS-RESERVE-20261213",
     "threadId": "01a26e05-0c98-7761-ac5e-7847114fc1fa",
     "ownerKey": "Codex-release-01a26e05-0c98-7761-ac5e-7847114fc1fa",
-    "branch": "codex/sena-postgres-audit-delivery",
-    "worktreePath": "/Users/dongpinhu/.codex/worktrees/sena-postgres-audit-delivery/SENA",
-    "baseSha": "95a27905988a22caa8f0bdcdd4aed919f778dc4f",
-    "commitBaseSha": "95a27905988a22caa8f0bdcdd4aed919f778dc4f",
+    "branch": "codex/sena-static-js-reserve",
+    "worktreePath": "/Users/dongpinhu/.codex/worktrees/sena-static-js-reserve/SENA",
+    "baseSha": "9fd5d641509380e7bf14b99107b41d51683ede5b",
+    "commitBaseSha": "9fd5d641509380e7bf14b99107b41d51683ede5b",
     "allowedPaths": [
       "coordination/repo-governance/local-workspace.json",
-      "sena-hk-template/lib/sena/__tests__/audit-postgres-store.test.ts",
-      "sena-hk-template/lib/sena/enterprise-postgres.ts",
-      "sena-hk-template/lib/sena/enterprise/ops-audit.ts"
+      "sena-hk-template/app/layout.tsx",
+      "sena-hk-template/components/AnalyticsGallery.tsx",
+      "sena-hk-template/components/EthicsSection.tsx",
+      "sena-hk-template/components/Hero.tsx",
+      "sena-hk-template/components/MethodSection.tsx",
+      "sena-hk-template/components/MotionProvider.tsx",
+      "sena-hk-template/components/NavBar.tsx",
+      "sena-hk-template/components/NetworkVisualization.tsx",
+      "sena-hk-template/components/ResearchCases.tsx",
+      "sena-hk-template/components/Workflow.tsx",
+      "sena-hk-template/components/WorkspacePreview.tsx",
+      "sena-hk-template/components/sena/docs/DocsCardsClient.tsx"
     ],
     "disposition": "active",
-    "noPrReason": "Persist scoped audit delivery receipts in Postgres and verify the corrected Preview delivery path."
+    "noPrReason": "Restore the fixed release reserve by limiting the client to animation capabilities already used by the frontend."
   },
   "historicalSource": {
     "repo": "/Volumes/Starship/SENA",
-    "commit": "95a27905988a22caa8f0bdcdd4aed919f778dc4f",
-    "tree": "4916b4fb047b673b63c666fc8fde9657960ea6ec",
+    "commit": "9fd5d641509380e7bf14b99107b41d51683ede5b",
+    "tree": "4d8a58a29a47f020c5c1f1a08d9830a2aaa6e7d2",
     "registryPath": "coordination/repo-governance/active-work.json",
     "registryBlob": "114b5970659ef139f5f02000330c8dd2399ec508",
     "registrySha256": "7a9fabfc42270ed5d7ef11bb536282d73fbdbe7307fbb9eb07d5458de275e39f"
@@ -63,6 +72,7 @@
       "refs/heads/codex/sena-a01-repo-governance-20260827 1cc64c17a6b1d562fee0bdb8b9737da50e25678a",
       "refs/heads/codex/sena-branch-retirement-20260829 e24c635d1f53fccb2264c6be002aec2775de127c",
       "refs/heads/codex/sena-coding-scope-mars-20261020 1d1478b5c8f35961b36281ca2dc984a80b05a2f2",
+      "refs/heads/codex/sena-conference-preview-rehearsal c728b18ae798e53dcd2b09e26e2dd2a2cd29df86",
       "refs/heads/codex/sena-convergence-currentness-20260907 b9c25385453ee4da26e261c945dd125b0cd856ab",
       "refs/heads/codex/sena-convergence-integration-20260906 c782aa03940028a2c19db18dfddec55370c797b1",
       "refs/heads/codex/sena-convergence-q-currentness-20260908 e366df35d8304ddc0c2b5d963301b8a9324e2975",
@@ -77,10 +87,12 @@
       "refs/heads/codex/sena-mobile-research-pilot-20260905 b9c25385453ee4da26e261c945dd125b0cd856ab",
       "refs/heads/codex/sena-pilot-assets-cli-20261021 c6b8f71c2a5494e25d1239cfff742e3cf0774985",
       "refs/heads/codex/sena-post-pr83-currentness-correction-20260903 03e24b66ff7ab2792762d073cd7ea675c181fd89",
+      "refs/heads/codex/sena-postgres-audit-delivery 3551e16fa5dd165ea01d827b5724f7bbb161a894",
       "refs/heads/codex/sena-pr80-post-main-closeout-20260901 0444b59968f6699f0ace6f4cb6eda4d6f8f44695",
       "refs/heads/codex/sena-pr82-clean-final-forward-fix-20260902 0f74b59277ce1e4d31a49dac70c52d1c2d0ba9b6",
       "refs/heads/codex/sena-pr86-delivery-closeout-20260907 e366df35d8304ddc0c2b5d963301b8a9324e2975",
       "refs/heads/codex/sena-preview-bind-confirmation-20261021 c48996e5f83e832c0efd29993d8ce36e8442b496",
+      "refs/heads/codex/sena-preview-load-diagnostic 84ab69d5e4151744e9334cd0d54bb255b6b315c3",
       "refs/heads/codex/sena-preview-trusted-services 0010be4923687cf2ddd6fefdde75e9c541b639fc",
       "refs/heads/codex/sena-protected-currentness-activation-repair-20260901 e16ec80b749ca9130d11d8b3aa9dfe2581653f41",
       "refs/heads/codex/sena-q-currentness-port-20260919 6ac9b9552b0b08f5b13aa80f592d743350069dce",
@@ -102,7 +114,7 @@
       "refs/preserve/sena-evidenceflow-autostash-20260828T211255 ea2ef23babd57c4f0cbf5cfe8b9cf6fd290bf972",
       "refs/preserve/sena-evidenceflow-autostash-20260828T233440 20337a8d9286d09ed3ff42f4c67f1b103e221fb8",
       "refs/quarantine/sena-branch-retirement-20260829/ledger-reconciliation-2026-08-19 18d542f707e56aa9d043dd497e0efe48b540db20",
-      "refs/remotes/origin/HEAD 95a27905988a22caa8f0bdcdd4aed919f778dc4f",
+      "refs/remotes/origin/HEAD 9fd5d641509380e7bf14b99107b41d51683ede5b",
       "refs/remotes/origin/codex/sena-a01-g-governance-successor-20260923 bdb168636f4d10f8764c8236344d08fe062326da",
       "refs/remotes/origin/codex/sena-a01-repo-governance-20260827 1cc64c17a6b1d562fee0bdb8b9737da50e25678a",
       "refs/remotes/origin/codex/sena-branch-retirement-20260829 ba85b0f66f80669197a2181e9dfab0e0044c9246",
@@ -115,9 +127,11 @@
       "refs/remotes/origin/codex/sena-mobile-research-pilot-20260905 2d4226cd81e05c2175732513972fdaf2d3f1efb2",
       "refs/remotes/origin/codex/sena-pilot-assets-cli-20261021 c6b8f71c2a5494e25d1239cfff742e3cf0774985",
       "refs/remotes/origin/codex/sena-post-pr83-currentness-correction-20260903 03e24b66ff7ab2792762d073cd7ea675c181fd89",
+      "refs/remotes/origin/codex/sena-postgres-audit-delivery 3551e16fa5dd165ea01d827b5724f7bbb161a894",
       "refs/remotes/origin/codex/sena-pr80-post-main-closeout-20260901 0444b59968f6699f0ace6f4cb6eda4d6f8f44695",
       "refs/remotes/origin/codex/sena-pr86-delivery-closeout-20260907 7fd9e29c34ee7c1573dc81f4824124faadbae279",
       "refs/remotes/origin/codex/sena-preview-bind-confirmation-20261021 c48996e5f83e832c0efd29993d8ce36e8442b496",
+      "refs/remotes/origin/codex/sena-preview-load-diagnostic 84ab69d5e4151744e9334cd0d54bb255b6b315c3",
       "refs/remotes/origin/codex/sena-preview-trusted-services 0010be4923687cf2ddd6fefdde75e9c541b639fc",
       "refs/remotes/origin/codex/sena-protected-currentness-activation-repair-20260901 e16ec80b749ca9130d11d8b3aa9dfe2581653f41",
       "refs/remotes/origin/codex/sena-q-currentness-port-20260919 6ac9b9552b0b08f5b13aa80f592d743350069dce",
@@ -179,7 +193,7 @@
       "refs/remotes/origin/grok/governance-currentness-heartbeat-20261011 20e1ffb32b78118ae57b4bd59627df4e406f57f0",
       "refs/remotes/origin/grok/governance-currentness-heartbeat-20261013 f283e82a4d1a533f01d88faf82547c91b1311646",
       "refs/remotes/origin/grok/governance-currentness-heartbeat-20261015 0d75b892716fba6904b24134c245d4631264468b",
-      "refs/remotes/origin/main 95a27905988a22caa8f0bdcdd4aed919f778dc4f",
+      "refs/remotes/origin/main 9fd5d641509380e7bf14b99107b41d51683ede5b",
       "refs/rescue/sena-20260827/reflog-only-0190acc 0190acc272f12b037cf7b85443e6e8114668589a",
       "refs/rescue/sena-20260827/unreachable-005f997236ad 005f997236ad2e67701badba6da4131247453a0f",
       "refs/rescue/sena-20260827/unreachable-145c56698300 145c56698300649d31530ed3bb2755b6743ce35b",
@@ -246,6 +260,13 @@
         "dirtyFingerprint": "da4ab5b420c81a639e63f2a32c3d156a4563b7d7618449bb5718291a1c2898e8"
       },
       {
+        "path": "/Users/dongpinhu/.codex/worktrees/sena-conference-preview-rehearsal/SENA",
+        "head": "c728b18ae798e53dcd2b09e26e2dd2a2cd29df86",
+        "branch": "refs/heads/codex/sena-conference-preview-rehearsal",
+        "present": true,
+        "dirtyFingerprint": "4ec30ced5ac2f33d735e63de05416f96945809fbbfb641df9af014e85e4b2314"
+      },
+      {
         "path": "/Users/dongpinhu/.codex/worktrees/sena-four-views-publish-20261213/SENA",
         "head": "0010be4923687cf2ddd6fefdde75e9c541b639fc",
         "branch": "refs/heads/codex/sena-preview-trusted-services",
@@ -261,10 +282,24 @@
       },
       {
         "path": "/Users/dongpinhu/.codex/worktrees/sena-full-release-main-20261213/SENA",
-        "head": "64d3f84f9203abf1ff3546ecef43b6e2e28a11d8",
+        "head": "9fd5d641509380e7bf14b99107b41d51683ede5b",
         "branch": null,
         "present": true,
-        "dirtyFingerprint": "0a267af40ef5ec3d4466cba6cab4b34b8e3ff641c923948885d05709265a8321"
+        "dirtyFingerprint": "83d30dd63131a4314ba68e431fe435568c2305800cb19f11192bba80f9289311"
+      },
+      {
+        "path": "/Users/dongpinhu/.codex/worktrees/sena-postgres-audit-delivery/SENA",
+        "head": "9fd5d641509380e7bf14b99107b41d51683ede5b",
+        "branch": null,
+        "present": true,
+        "dirtyFingerprint": "83d30dd63131a4314ba68e431fe435568c2305800cb19f11192bba80f9289311"
+      },
+      {
+        "path": "/Users/dongpinhu/.codex/worktrees/sena-preview-load-diagnostic/SENA",
+        "head": "84ab69d5e4151744e9334cd0d54bb255b6b315c3",
+        "branch": "refs/heads/codex/sena-preview-load-diagnostic",
+        "present": true,
+        "dirtyFingerprint": "03e53b0d58a52fc30651567df6caf50aa37d26d01db8cbec3c863c2052504547"
       },
       {
         "path": "/Users/dongpinhu/.codex/worktrees/sena-release-worker-20261213/SENA",
