@@ -33,7 +33,7 @@ function opsAlertHeaders(alerts: SenaEnterpriseOpsAlerts): Record<string, string
 }
 
 export async function GET(request: Request) {
-  return observeSenaApiRoute(request, { routeId: "sena-ops-alerts" }, async () => {
+  return observeSenaApiRoute(request, { routeId: "sena-ops-alerts", shareEnterpriseStateRead: true }, async () => {
     const access = await requireOpsAccess(request);
     const alerts = await getEnterpriseOpsAlertsWithPostgresEvidence();
     return NextResponse.json({

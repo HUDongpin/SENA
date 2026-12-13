@@ -17,7 +17,7 @@ import { requireOpsAccess } from "@/lib/sena/ops-api";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  return observeSenaApiRoute(request, { routeId: "sena-ops-deployment" }, async () => {
+  return observeSenaApiRoute(request, { routeId: "sena-ops-deployment", shareEnterpriseStateRead: true }, async () => {
     const access = await requireOpsAccess(request);
     const teamId = new URL(request.url).searchParams.get("teamId")?.trim() || undefined;
     if (access.mode === "session") {

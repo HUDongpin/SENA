@@ -217,19 +217,30 @@ describe("enterprise legacy state read projections", () => {
 
     try {
       const stateRuntime = await import("../enterprise/state");
-      const state = await stateRuntime.readEnterpriseState();
-      expect(state.runtime.activePrimary).toBe("postgres");
-      expect(codingGateVersion(state.db.projects[0].snapshot)).toBe("sena-coding-reliability-gate/v2");
-      expect(modelCardRenderGate(state.db.projects[0].snapshot)).toEqual(expect.objectContaining({
-        status: "blocked",
-        missingSectionIds: expect.arrayContaining(["coding-reliability"])
-      }));
+      const stateReads = () => pg.queries.filter((query) => /SELECT\s+revision, payload/i.test(query)).length;
+      await stateRuntime.withEnterpriseStateReadScope(async () => {
+        const state = await stateRuntime.readEnterpriseState();
+        const initialReads = stateReads();
+        expect(state.runtime.activePrimary).toBe("postgres");
+        expect(codingGateVersion(state.db.projects[0].snapshot)).toBe("sena-coding-reliability-gate/v2");
+        expect(modelCardRenderGate(state.db.projects[0].snapshot)).toEqual(expect.objectContaining({
+          status: "blocked",
+          missingSectionIds: expect.arrayContaining(["coding-reliability"])
+        }));
 
-      await stateRuntime.saveEnterpriseState(state, state.db);
-      expect(pg.state?.revision).toBe(7);
+        state.db.teams.push({ id: "team_postgres_unrelated" } as never);
+        const unchanged = await stateRuntime.readEnterpriseState();
+        expect(unchanged.db.teams).toEqual([]);
+        expect(stateReads()).toBe(initialReads);
+        await stateRuntime.saveEnterpriseState(state, state.db);
 
-      state.db.teams.push({ id: "team_postgres_unrelated" } as never);
-      await stateRuntime.saveEnterpriseState(state, state.db);
+        const updated = await stateRuntime.readEnterpriseState();
+        expect(updated.revision).toBe(8);
+        expect(updated.db.teams.map((team) => team.id)).toContain("team_postgres_unrelated");
+        expect(stateReads()).toBe(initialReads + 1);
+        await stateRuntime.saveEnterpriseState(updated, updated.db);
+        expect(pg.state?.revision).toBe(8);
+      });
 
       expect(pg.state?.revision).toBe(8);
       expect(pg.state?.payload.teams.map((team) => team.id)).toContain("team_postgres_unrelated");
