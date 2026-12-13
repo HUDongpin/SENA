@@ -1,0 +1,42 @@
+name: SENA isolated Preview conference rehearsal
+on:
+  push:
+    branches: [codex/sena-conference-managed-recheck]
+permissions: {}
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 42
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: runner
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: fabeb90a8fa084c586b28f47ce55eb3e94ea305e
+          path: release
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install the exact release lockfile
+        working-directory: release/sena-hk-template
+        run: npm ci --no-audit --fund=false
+      - name: Rehearse 50 users for 30 minutes
+        working-directory: release/sena-hk-template
+        env:
+          SENA_PREVIEW_ORIGIN: https://sena-3w3uezb8w-peter-dongpin-hu-s-projects.vercel.app
+          SENA_PREVIEW_DEPLOYMENT_ID: dpl_CfypioZDZJ2j3JFPT9idpBQV7P9k
+          SENA_SOURCE_SHA: fabeb90a8fa084c586b28f47ce55eb3e94ea305e
+          SENA_OUTPUT_DIR: ${{ runner.temp }}/sena-conference-evidence
+        run: ./node_modules/.bin/vite-node --script ../../runner/.github/workflows/preview-conference-load.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sena-preview-conference-load
+          path: ${{ runner.temp }}/sena-conference-evidence/
+          retention-days: 14
