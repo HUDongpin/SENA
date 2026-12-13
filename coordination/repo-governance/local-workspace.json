@@ -5,33 +5,41 @@
   "historicalAuthority": "non-authorizing",
   "authorization": {
     "threadId": "01a26e05-0c98-7761-ac5e-7847114fc1fa",
-    "userInstruction": "Now you can update the all the changes to github and www.sena.hk.",
+    "userInstruction": "Authorize Preview-only service authentication.",
     "operations": [
       "commit",
       "push",
       "pr"
     ],
-    "authorizedAt": "2026-12-13T06:35:44.329Z"
+    "authorizedAt": "2026-12-13T07:27:40.382Z"
   },
   "task": {
-    "taskId": "SENA-REGISTRY-CI-CLOCK-20261213",
+    "taskId": "SENA-PREVIEW-SERVICE-AUTH-20261213",
     "threadId": "01a26e05-0c98-7761-ac5e-7847114fc1fa",
     "ownerKey": "Codex-release-01a26e05-0c98-7761-ac5e-7847114fc1fa",
-    "branch": "codex/sena-governance-fixture-clock-20261213",
+    "branch": "codex/sena-preview-trusted-services",
     "worktreePath": "/Users/dongpinhu/.codex/worktrees/sena-four-views-publish-20261213/SENA",
-    "baseSha": "5bdad9d30955db9640398ec75afdd82855a79b75",
-    "commitBaseSha": "5bdad9d30955db9640398ec75afdd82855a79b75",
+    "baseSha": "456c81cbeb96f143c029f8f776794816db9ecdc1",
+    "commitBaseSha": "456c81cbeb96f143c029f8f776794816db9ecdc1",
     "allowedPaths": [
       "coordination/repo-governance/local-workspace.json",
-      "sena-hk-template/lib/sena/__tests__/repo-governance.test.ts"
+      "docs/runbooks/www-sena-hk-redeploy-gates.md",
+      "sena-hk-template/lib/sena/__tests__/preview-service-auth.test.ts",
+      "sena-hk-template/lib/sena/enterprise/cdn-verification.ts",
+      "sena-hk-template/lib/sena/enterprise/ops-alerts.ts",
+      "sena-hk-template/lib/sena/enterprise/ops-observability.ts",
+      "sena-hk-template/lib/sena/enterprise/preview-service-auth.ts",
+      "sena-hk-template/lib/sena/enterprise/server-job-queue.ts",
+      "sena-hk-template/package-lock.json",
+      "sena-hk-template/package.json"
     ],
     "disposition": "active",
-    "noPrReason": "Correct the recorded clock for the portable registry fixture as part of the requested release verification."
+    "noPrReason": "Authorize the Preview-only service authentication code, focused regression tests and release runbook update."
   },
   "historicalSource": {
     "repo": "/Volumes/Starship/SENA",
-    "commit": "5bdad9d30955db9640398ec75afdd82855a79b75",
-    "tree": "7ebd9e402bedee116c7160f7fe77fa4884cc488d",
+    "commit": "456c81cbeb96f143c029f8f776794816db9ecdc1",
+    "tree": "4fa9b34a0164735eec60323a25a3742fcbe41faa",
     "registryPath": "coordination/repo-governance/active-work.json",
     "registryBlob": "114b5970659ef139f5f02000330c8dd2399ec508",
     "registrySha256": "7a9fabfc42270ed5d7ef11bb536282d73fbdbe7307fbb9eb07d5458de275e39f"
@@ -45,8 +53,9 @@
       "refs/codex/snapshots/0f872ed0880ffc2e3f78d43b3b721b6ee0dc8b5e 9c1eb1a2c69f5ef718e39033606ba28aa93dd265",
       "refs/codex/snapshots/34832219064ab4bcbf056543d9e00780a4e89650 c6b8f71c2a5494e25d1239cfff742e3cf0774985",
       "refs/codex/snapshots/d546435fcc7619437abd5fb67c467fdac216b382 1d1478b5c8f35961b36281ca2dc984a80b05a2f2",
-      "refs/codex/turn-diffs/captures/1797142197260/66a7a49d-757a-40e7-b96f-f58715e27be1/base 46539c20f45dc7a8c097dd064230532b93957e75",
+      "refs/codex/turn-diffs/captures/1797144954977/76246bdc-9da8-4d1b-a6d1-32347cd02bc5/base 46539c20f45dc7a8c097dd064230532b93957e75",
       "refs/codex/turn-diffs/checkpoints/40759ba5f0b9b73f1cbc242ba1fd730d/53d58293f4767234bed5830d676b189a/1797083942464/56f44195-7a90-43fb-ac31-0422d676ca57 513b63225243acd01c28bb60124d2f1c5ab8abb1",
+      "refs/codex/turn-diffs/checkpoints/775ba341ddbfa261d2ba3cec0bbf38a9/bfc98ec8a9fa6d8f9fbe11ed4587af33/1797144884624/88fe7c36-26a2-4af2-91c2-708588382f15 46539c20f45dc7a8c097dd064230532b93957e75",
       "refs/codex/turn-diffs/checkpoints/bd78937043fdc191efbdd859be63cc3a/b161407f8fc1f7ffa034d3cf2e69300d/1797089833329/e62b737f-f6d9-4da5-9690-1b2dc5bef6d1 46539c20f45dc7a8c097dd064230532b93957e75",
       "refs/codex/turn-diffs/checkpoints/c8e5933676e136be1b260a4fbe494ad0/973cbf35f1ee8f7af204b056e33c7b21/1797083792295/7847c566-2e1c-449e-8379-548b7953a4bd 513b63225243acd01c28bb60124d2f1c5ab8abb1",
       "refs/codex/turn-diffs/checkpoints/d0a15e41ab28e0a62a1a10d5e99b2a98/71550d9b86b5cea0149909c821cd8177/1797087800386/13159bcf-c1a6-4eba-9b21-cf379d63faec 0398fada0e07f92696f32ae65cc4a63fea8bf0b1",
@@ -64,6 +73,7 @@
       "refs/heads/codex/sena-four-views-release-20261213 24f0c64b218c9bb7cfb8d5e9c0255a4cdef5b3da",
       "refs/heads/codex/sena-four-views-verification-20261213 9c1eb1a2c69f5ef718e39033606ba28aa93dd265",
       "refs/heads/codex/sena-g-local-integration-20260923 7b993b4f7acd5c4a9d0ee417438a12afc4277dcb",
+      "refs/heads/codex/sena-governance-fixture-clock-20261213 f2f7209d231a2c9c38491475b9d7296d4ec5aa91",
       "refs/heads/codex/sena-h-governance-intake-20260908 23f53106fbc8868a4fa8d32f67bd4b7c63295f42",
       "refs/heads/codex/sena-human-ai-research-docs 5537582fbf820951777f88ef5bc5c63e23feada3",
       "refs/heads/codex/sena-main-gap-mobile-release-20260904 59acaa742da0fa445c7bcc8c9e1e1ae3ab0ff5cf",
@@ -91,13 +101,14 @@
       "refs/preserve/sena-evidenceflow-autostash-20260828T211255 ea2ef23babd57c4f0cbf5cfe8b9cf6fd290bf972",
       "refs/preserve/sena-evidenceflow-autostash-20260828T233440 20337a8d9286d09ed3ff42f4c67f1b103e221fb8",
       "refs/quarantine/sena-branch-retirement-20260829/ledger-reconciliation-2026-08-19 18d542f707e56aa9d043dd497e0efe48b540db20",
-      "refs/remotes/origin/HEAD 5bdad9d30955db9640398ec75afdd82855a79b75",
+      "refs/remotes/origin/HEAD 456c81cbeb96f143c029f8f776794816db9ecdc1",
       "refs/remotes/origin/codex/sena-a01-g-governance-successor-20260923 bdb168636f4d10f8764c8236344d08fe062326da",
       "refs/remotes/origin/codex/sena-a01-repo-governance-20260827 1cc64c17a6b1d562fee0bdb8b9737da50e25678a",
       "refs/remotes/origin/codex/sena-branch-retirement-20260829 ba85b0f66f80669197a2181e9dfab0e0044c9246",
       "refs/remotes/origin/codex/sena-coding-scope-mars-20261020 1d1478b5c8f35961b36281ca2dc984a80b05a2f2",
       "refs/remotes/origin/codex/sena-evidenceflow-v1-20260828 a6d76c3f77fa550e503b8fa3a3faf6ed9c878898",
       "refs/remotes/origin/codex/sena-four-views-release-20261213 24f0c64b218c9bb7cfb8d5e9c0255a4cdef5b3da",
+      "refs/remotes/origin/codex/sena-governance-fixture-clock-20261213 f2f7209d231a2c9c38491475b9d7296d4ec5aa91",
       "refs/remotes/origin/codex/sena-h-governance-intake-20260908 23f53106fbc8868a4fa8d32f67bd4b7c63295f42",
       "refs/remotes/origin/codex/sena-main-gap-mobile-release-20260904 59acaa742da0fa445c7bcc8c9e1e1ae3ab0ff5cf",
       "refs/remotes/origin/codex/sena-mobile-research-pilot-20260905 2d4226cd81e05c2175732513972fdaf2d3f1efb2",
@@ -163,7 +174,7 @@
       "refs/remotes/origin/grok/governance-currentness-heartbeat-20261011 20e1ffb32b78118ae57b4bd59627df4e406f57f0",
       "refs/remotes/origin/grok/governance-currentness-heartbeat-20261013 f283e82a4d1a533f01d88faf82547c91b1311646",
       "refs/remotes/origin/grok/governance-currentness-heartbeat-20261015 0d75b892716fba6904b24134c245d4631264468b",
-      "refs/remotes/origin/main 5bdad9d30955db9640398ec75afdd82855a79b75",
+      "refs/remotes/origin/main 456c81cbeb96f143c029f8f776794816db9ecdc1",
       "refs/rescue/sena-20260827/reflog-only-0190acc 0190acc272f12b037cf7b85443e6e8114668589a",
       "refs/rescue/sena-20260827/unreachable-005f997236ad 005f997236ad2e67701badba6da4131247453a0f",
       "refs/rescue/sena-20260827/unreachable-145c56698300 145c56698300649d31530ed3bb2755b6743ce35b",
@@ -235,6 +246,13 @@
         "branch": "refs/heads/codex/sena-four-views-verification-20261213",
         "present": true,
         "dirtyFingerprint": "587230987462bbbd3ef40ef5f60b7b66a15b360fa8f7346988020f6bd6901a40"
+      },
+      {
+        "path": "/Users/dongpinhu/.codex/worktrees/sena-full-release-main-20261213/SENA",
+        "head": "456c81cbeb96f143c029f8f776794816db9ecdc1",
+        "branch": null,
+        "present": true,
+        "dirtyFingerprint": "7b87342beb29de6c444b372c7c1ff9a2a612658606a4a38d8fdc3d2b61d453e2"
       },
       {
         "path": "/Users/dongpinhu/.codex/worktrees/sena-worker-proof-20261028/SENA",

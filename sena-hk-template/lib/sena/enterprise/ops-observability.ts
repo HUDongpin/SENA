@@ -1,5 +1,6 @@
 import { createHash, createHmac, randomUUID } from "node:crypto";
 import { SENA_SCHEMA_VERSIONS } from "../schema-registry";
+import { withPreviewServiceAuth } from "./preview-service-auth";
 import { SenaEnterpriseError } from "./errors";
 import { senaProductionPosture } from "./auth-config";
 import {
@@ -1048,7 +1049,7 @@ export async function deliverEnterpriseObservedRequest(
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   const attemptedAt = now();
   try {
-    const response = await (input.fetchImpl ?? fetch)(exporterUrl, {
+    const response = await (input.fetchImpl ?? fetch)(exporterUrl, withPreviewServiceAuth(exporterUrl, {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -1057,7 +1058,7 @@ export async function deliverEnterpriseObservedRequest(
       },
       body,
       signal: controller.signal
-    });
+    }));
     clearTimeout(timeout);
     return {
       schemaVersion: SENA_SCHEMA_VERSIONS.enterpriseObservabilityDelivery,
