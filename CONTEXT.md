@@ -4,6 +4,10 @@
 
 The user copied the project from `/Volumes/Starship/SENA` to the external drive `Mars` and designated `/Volumes/Mars/SENA` for future work. The application directory is `/Volumes/Mars/SENA/sena-hk-template`. Codex verified that the current chat and the saved `SENA` project use the Mars root, that project files are readable, and that Git resolves to `/Volumes/Mars/SENA/.git`. Older saved `sena-hk-template` project entries still reference Starship; use the Mars `SENA` entry for continued work. This access check did not compare every copied file or run an application build.
 
+## External worker callback proof (2026-10-28)
+
+The worker readiness implementation now uses a bounded signed HTTP challenge, distinct process runtime identity, dedicated authenticated callback, and atomic Postgres nonce consumption. Proof records use a separate table and do not alter heavy-job source custody. Current-deployment receipt evidence is loaded once per composed request and revalidated for configuration/credential drift and expiry. Legacy worker environment tuples cannot grant readiness; current worker contract artifacts are archive-only to avoid a rebinding/redeployment loop. See `docs/runbooks/server-job-worker-proof.md` for the configuration and evidence boundary. This describes the implementation; it does not claim production release acceptance.
+
 ## Purpose
 
 SENA is a research-pilot workbench for evidence-traceable fusion of social network analysis and epistemic network analysis. The current delivery target is local pilot readiness and reviewer handoff, not a claim that the system is already a staffed production SaaS.
