@@ -81,6 +81,14 @@ describe("SENA go-live Postgres primary state", () => {
       expect(body.attestations?.summary?.conditional).toBe(1);
       expect(body.attestations?.attestations?.map((record) => record.id)).toContain(attestation.id);
       expect(pg.queries.some((query) => /UPDATE "public"\."sena_enterprise_state" SET payload/i.test(query))).toBe(true);
+      delete process.env.SENA_ENTERPRISE_DB_DIR;
+      const deployment = await enterprise.getEnterpriseOrganizationDeploymentPackageWithPostgresEvidence({ teamId });
+      expect(deployment.env.find((entry) => entry.name === "SENA_ENTERPRISE_DB_DIR")).toMatchObject({
+        required: false,
+        configured: false,
+        status: "pass"
+      });
+      expect(deployment.summary.missingRequiredEnv).not.toContain("SENA_ENTERPRISE_DB_DIR");
       expect(existsSync(path.join(enterpriseDbDir, "enterprise-db.json"))).toBe(false);
     } finally {
       delete process.env.SENA_APP_URL;

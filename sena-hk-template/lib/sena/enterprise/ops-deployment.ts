@@ -248,11 +248,11 @@ export function getEnterpriseOrganizationDeploymentPackage(input: {
     deploymentEnv({
       name: "SENA_ENTERPRISE_DB_DIR",
       category: "storage",
-      required: true,
+      required: opsStatus.storage.primaryStateRuntime.activePrimary === "file",
       configured: opsStatus.storage.configuredDirectory === "env-configured",
       secret: false,
       value: process.env.SENA_ENTERPRISE_DB_DIR,
-      purpose: "Managed durable enterprise data directory"
+      purpose: "Durable data directory for the file-backed enterprise state"
     }),
     deploymentEnv({
       name: "SENA_ENTERPRISE_DB_LOCK_TIMEOUT_MS",
