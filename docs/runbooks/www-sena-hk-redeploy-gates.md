@@ -104,7 +104,7 @@ The script name is `sena:vercel:preflight` in `sena-hk-template/package.json` li
 
 Owner: Dongpin.
 
-No preview environment variables exist. Add preview-scoped config so the target commit can be previewed before production.
+Verify the preview-scoped configuration before creating the candidate deployment. For protected Vercel services, put the approved HTTPS origins in the Preview-only `SENA_PREVIEW_TRUSTED_SERVICE_ORIGINS` variable, separated by commas. Configure the observability sink to trust `sena-hk` from Preview to Preview. The application sends its Vercel OIDC identity only to those origins in Preview and refuses redirects for those authenticated requests.
 
 Run this gate before the preview deploy. Add the preview-scoped database, storage, and ops variables and save them first. Vercel applies environment changes on the next deployment. A preview created before those variables exist is not G4 or G6 evidence. After any later change to preview variables, run the G2 dirty-worktree refusal again, deploy a new preview, and rerun G4 and G6 on that new deployment.
 

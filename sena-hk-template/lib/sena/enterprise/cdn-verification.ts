@@ -1,4 +1,5 @@
 import { SENA_SCHEMA_VERSIONS } from "../schema-registry";
+import { withPreviewServiceAuth } from "./preview-service-auth";
 import { senaProductionPosture } from "./auth-config";
 import {
   envValue,
@@ -426,13 +427,13 @@ export async function verifyEnterpriseCdnProbe(input: {
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const htmlResponse = await fetchImpl(targetUrl, {
+    const htmlResponse = await fetchImpl(targetUrl, withPreviewServiceAuth(targetUrl, {
       headers: {
         "accept": "text/html",
         "accept-encoding": "br, gzip"
       },
       signal: controller.signal
-    });
+    }));
     const htmlText = await htmlResponse.text();
     const htmlEncoding = responseHeader(htmlResponse.headers, "content-encoding");
     const htmlCacheControl = responseHeader(htmlResponse.headers, "cache-control");
@@ -443,13 +444,13 @@ export async function verifyEnterpriseCdnProbe(input: {
     let staticImmutable = false;
     let staticMaxAge: number | undefined;
     if (staticAssetUrl) {
-      const staticResponse = await fetchImpl(staticAssetUrl, {
+      const staticResponse = await fetchImpl(staticAssetUrl, withPreviewServiceAuth(staticAssetUrl, {
         headers: {
           "accept": "*/*",
           "accept-encoding": "br, gzip"
         },
         signal: controller.signal
-      });
+      }));
       staticHttpStatus = staticResponse.status;
       staticCacheControl = responseHeader(staticResponse.headers, "cache-control");
       staticMaxAge = maxAgeSeconds(staticCacheControl);

@@ -1,5 +1,6 @@
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import { SENA_LEGACY_SCHEMA_VERSIONS, SENA_SCHEMA_VERSIONS } from "../schema-registry";
+import { withPreviewServiceAuth } from "./preview-service-auth";
 import {
   SENA_ANALYSIS_QUEUE_COMMAND_CUSTODY,
   SENA_ANALYSIS_QUEUE_LEGACY_COMMAND_CUSTODY,
@@ -1554,12 +1555,12 @@ async function dispatchServerJobQueueWebhook(input: {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), input.job.provider.timeoutMs);
   try {
-    const response = await fetch(webhookUrl, {
+    const response = await fetch(webhookUrl, withPreviewServiceAuth(webhookUrl, {
       method: "POST",
       headers,
       body,
       signal: controller.signal
-    });
+    }));
     return {
       attempted: true,
       webhookStatus: response.ok ? "delivered" : "failed",
@@ -1697,12 +1698,12 @@ export async function verifyEnterpriseServerJobQueueProbe(input: {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), queue.timeoutMs);
   try {
-    const response = await (input.fetchImpl ?? fetch)(webhookUrl, {
+    const response = await (input.fetchImpl ?? fetch)(webhookUrl, withPreviewServiceAuth(webhookUrl, {
       method: "POST",
       headers,
       body,
       signal: controller.signal
-    });
+    }));
     const delivered = response.ok;
     return {
       schemaVersion: SENA_SCHEMA_VERSIONS.enterpriseServerJobQueueProbe,

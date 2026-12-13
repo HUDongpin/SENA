@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import path from "node:path";
 import { SENA_SCHEMA_VERSIONS } from "../schema-registry";
+import { withPreviewServiceAuth } from "./preview-service-auth";
 import { SenaEnterpriseError } from "./errors";
 import { appendAudit } from "./ops-audit";
 import {
@@ -359,12 +360,12 @@ async function postOpsAlertWebhook(alerts: SenaEnterpriseOpsAlerts) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), alertWebhookTimeoutMs());
   try {
-    const response = await fetch(webhookUrl, {
+    const response = await fetch(webhookUrl, withPreviewServiceAuth(webhookUrl, {
       method: "POST",
       headers,
       body,
       signal: controller.signal
-    });
+    }));
     return {
       ok: response.ok,
       endpointHash,
