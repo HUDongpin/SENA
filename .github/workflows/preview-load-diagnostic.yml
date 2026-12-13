@@ -1,0 +1,72 @@
+name: SENA Preview transport diagnostic
+on:
+  push:
+    branches: [codex/sena-preview-load-diagnostic]
+permissions: {}
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      id-token: write
+    steps:
+      - name: Measure the two Preview load routes
+        env:
+          SENA_DIAGNOSTIC_ORIGIN: https://sena-dlmznwvdl-peter-dongpin-hu-s-projects.vercel.app
+        run: |
+          node --input-type=module <<'NODE'
+          import { setTimeout as sleep } from 'node:timers/promises';
+          const target = new URL(process.env.SENA_DIAGNOSTIC_ORIGIN);
+          if (!/^sena-[a-z0-9]+-peter-dongpin-hu-s-projects\.vercel\.app$/.test(target.hostname) || target.protocol !== 'https:') {
+            throw new Error('The target must be an immutable SENA Preview deployment');
+          }
+          const endpoint = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+          endpoint.searchParams.set('audience', 'sena-preview-load-diagnostic');
+          const tokenResponse = await fetch(endpoint, {
+            headers: { authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` },
+            redirect: 'error'
+          });
+          if (!tokenResponse.ok) throw new Error('OIDC token issuance failed');
+          const { value: token } = await tokenResponse.json();
+          console.log(`::add-mask::${token}`);
+          const paths = ['/workspace/sena', '/api/sena/docs?format=openapi'];
+          async function sample(path) {
+            const startedAt = performance.now();
+            try {
+              const response = await fetch(new URL(path, target), {
+                headers: {
+                  'x-vercel-trusted-oidc-idp-token': token,
+                  accept: 'text/html,application/json;q=0.9,*/*;q=0.8'
+                },
+                cache: 'no-store',
+                redirect: 'manual',
+                signal: AbortSignal.timeout(5000)
+              });
+              const headersMs = Math.round(performance.now() - startedAt);
+              await response.arrayBuffer();
+              return { status: response.status, headersMs, ms: Math.round(performance.now() - startedAt) };
+            } catch {
+              return { status: 0, ms: Math.round(performance.now() - startedAt) };
+            }
+          }
+          const summaries = await Promise.all(paths.map(async path => {
+            const samples = [];
+            for (let i = 0; i < 24; i++) {
+              const row = await sample(path);
+              samples.push(row);
+              if (row.status === 302 || row.status === 401 || row.status === 403) break;
+              await sleep(1000);
+            }
+            const durations = samples.map(row => row.ms).sort((a, b) => a - b);
+            return {
+              route: path,
+              samples: samples.length,
+              errors: samples.filter(row => row.status !== 200).length,
+              statuses: [...new Set(samples.map(row => row.status))],
+              p95Ms: durations[Math.ceil(durations.length * 0.95) - 1],
+              maxMs: durations.at(-1)
+            };
+          }));
+          console.log(JSON.stringify({ formalRehearsal: false, summaries }));
+          if (summaries.some(row => row.samples !== 24 || row.errors > 0 || row.p95Ms > 2000)) process.exitCode = 1;
+          NODE
