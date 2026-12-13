@@ -158,8 +158,15 @@ function safeRedirectTo(redirectTo?: string) {
   const fallback = "/workspace/sena";
   const value = redirectTo?.trim();
   if (!value) return fallback;
-  if (!value.startsWith("/") || value.startsWith("//")) return fallback;
-  return value;
+  if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return fallback;
+  try {
+    const appOrigin = "https://sena-redirect.invalid";
+    const redirect = new URL(value, appOrigin);
+    if (redirect.origin !== appOrigin) return fallback;
+    return `${redirect.pathname}${redirect.search}${redirect.hash}`;
+  } catch {
+    return fallback;
+  }
 }
 
 function ssoStateExpiry() {
@@ -1017,6 +1024,10 @@ async function completeEnterpriseSsoCallbackInDb(
     organization: profileOrganization(profile, email),
     subject,
     inviteCode: ssoState.inviteCode
+  }, {
+    verifiedEmail: profile.email_verified === true && profileString(profile, "email")?.includes("@")
+      ? normalizeEmail(profileString(profile, "email")!)
+      : undefined
   });
   return {
     ...result,
@@ -1051,12 +1062,30 @@ export async function completeEnterpriseSsoCallbackAsync(input: SenaEnterpriseSs
 
 function ssoEnterpriseUserInDb(
   db: SenaEnterpriseDb,
-  input: SenaEnterpriseSsoUserInput
+  input: SenaEnterpriseSsoUserInput,
+  remoteIdentity?: { verifiedEmail?: string }
 ) {
-  const email = normalizeEmail(input.email);
+  const subject = input.subject || normalizeEmail(input.email);
+  // Provider subjects are stable account identifiers. A changed profile email
+  // must never move an already linked identity onto another SENA account.
+  const identityUsers = db.users.filter((candidate) => candidate.ssoIdentities.some((identity) => (
+    identity.provider === input.provider && identity.subject === subject
+  )));
+  if (identityUsers.length > 1) {
+    throw new SenaEnterpriseError("SSO identity is linked to more than one account.", 409, "sso_identity_conflict");
+  }
+  let user = identityUsers.at(0);
+  const email = user?.email ?? normalizeEmail(input.email);
+  // Remote email matching and invitation redemption need ownership proof from
+  // an actual verified email claim. Linked identities can still sign in when
+  // their provider omits email, but cannot redeem an invitation that way.
+  if (remoteIdentity && ((!user && !remoteIdentity.verifiedEmail) ||
+    (safeInviteCode(input.inviteCode) && remoteIdentity.verifiedEmail !== email))) {
+    throw new SenaEnterpriseError("A verified email is required to link this SSO account or accept an invitation.", 403, "sso_email_unverified");
+  }
   if (!email.includes("@")) throw new SenaEnterpriseError("A valid email is required for SSO.", 400, "invalid_email");
   const timestamp = now();
-  let user = db.users.find((candidate) => candidate.email === email);
+  user ??= db.users.find((candidate) => candidate.email === email);
   const pendingInvite = requirePendingInvitationForEmail(db, input.inviteCode, email);
 
   if (!user) {
@@ -1124,7 +1153,6 @@ function ssoEnterpriseUserInDb(
     });
   }
 
-  const subject = input.subject || email;
   if (!user.ssoIdentities.some((identity) => identity.provider === input.provider && identity.subject === subject)) {
     user.ssoIdentities.push({ provider: input.provider, subject, linkedAt: timestamp });
     user.updatedAt = timestamp;

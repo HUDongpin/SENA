@@ -127,6 +127,7 @@ import { useEnterpriseMfaActions } from "./use-enterprise-mfa-actions";
 import { useEnterpriseNotificationActions } from "./use-enterprise-notification-actions";
 import { useEnterpriseOpsAlertsActions } from "./use-enterprise-ops-alerts-actions";
 import { useEnterprisePlatformDecisionActions } from "./use-enterprise-platform-decision-actions";
+import { useWorkspaceOperationScope } from "./workspace-operation-scope";
 import { useEnterpriseProjectActions } from "./use-enterprise-project-actions";
 import { useEnterprisePublicationActions } from "./use-enterprise-publication-actions";
 import { useEnterpriseProvisioningReadinessActions } from "./use-enterprise-provisioning-readiness-actions";
@@ -221,6 +222,7 @@ export function nextWorkspaceImportErrorState(
 }
 
 export function useSenaFusionWorkspaceMainShellProps() {
+  const workspaceOperations = useWorkspaceOperationScope();
   const [dataset, setDataset] = useState(() => lessonStudySenaContract);
   const [numericalRuntime, setNumericalRuntime] = useState<SenaNumericalRuntime | undefined>(SENA_DETERMINISTIC_NUMERICAL_RUNTIME);
   const setRawDataset = useCallback((next: SetStateAction<SenaDataset>) => {
@@ -635,6 +637,7 @@ export function useSenaFusionWorkspaceMainShellProps() {
   const activeRailPanel = workspaceRailPanelCopy[workspaceRailMode];
   const enterpriseUserId = enterpriseContext?.user?.id ?? "";
   const activeEnterpriseTeamId = enterpriseContext?.teams[0]?.id ?? "";
+  workspaceOperations.setScope(JSON.stringify([enterpriseUserId, activeEnterpriseTeamId]));
   // Reviewer confirmations are scoped to the team, environment, and release version
   // they were ticked against, and resolved during render rather than reset by an
   // effect — there must be no frame in which the panel shows stale ticks over a
@@ -801,6 +804,7 @@ export function useSenaFusionWorkspaceMainShellProps() {
     deliverEnterpriseCollaborationPubSubFromWorkspace,
     runEnterpriseSsoPreflightFromWorkspace
   } = useEnterpriseCollaborationActions({
+    operationScope: workspaceOperations,
     enterpriseUserPresent: Boolean(enterpriseContext?.user),
     activeEnterpriseProjectId,
     workspaceRailMode,
@@ -1152,6 +1156,7 @@ export function useSenaFusionWorkspaceMainShellProps() {
     restoreProjectSnapshot,
     restoreValidatedProjectSnapshot
   } = useProjectSnapshotRestoreAction({
+    operationScope: workspaceOperations,
     setActiveTemporalWindow: setPendingActiveWindow,
     setAdjudicationNotes,
     setAgreementMetric,
@@ -1196,6 +1201,7 @@ export function useSenaFusionWorkspaceMainShellProps() {
   const {
     importFilesViaEnterpriseApi
   } = useEnterpriseImportActions({
+    operationScope: workspaceOperations,
     enterpriseUserPresent: Boolean(enterpriseContext?.user),
     activeEnterpriseTeamId,
     enterpriseCsrfHeaders,
@@ -1227,6 +1233,8 @@ export function useSenaFusionWorkspaceMainShellProps() {
     runEnterpriseAnalysis,
     saveEnterpriseProject
   } = useEnterpriseProjectActions({
+    operationScope: workspaceOperations,
+    enterpriseUserId,
     enterpriseUserPresent: Boolean(enterpriseContext?.user),
     activeEnterpriseTeamId,
     activeEnterpriseTeamName: enterpriseContext?.teams[0]?.name ?? "SENA team",
@@ -1441,6 +1449,7 @@ export function useSenaFusionWorkspaceMainShellProps() {
     updateTableContract,
     updateTableField
   } = useDataImportMappedTableActions({
+    operationScope: workspaceOperations,
     downloadText,
     uploadedTables,
     setDataset: setRawDataset,
@@ -1465,6 +1474,7 @@ export function useSenaFusionWorkspaceMainShellProps() {
   const {
     handleContractUpload
   } = useContractUploadAction({
+    operationScope: workspaceOperations,
     applyDemoVerificationManualReviews,
     commitUploadedTables,
     importFilesViaEnterpriseApi,
@@ -1517,7 +1527,6 @@ export function useSenaFusionWorkspaceMainShellProps() {
     activeEnterpriseProjectId,
     enterpriseProjects,
     onProjectChange: (projectId: string) => {
-      setActiveEnterpriseProjectId(projectId);
       void openEnterpriseProject(projectId);
     },
     onSaveEnterpriseProject: saveEnterpriseProject,

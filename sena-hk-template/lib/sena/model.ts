@@ -17,6 +17,8 @@ import {
   buildSenaDatasetContentHash
 } from "./data-contract-audit";
 import { validateSenaAnalyticalInputs } from "./analytical-input-validation";
+import { buildSenaStanzaWindowId } from "./stanza-window";
+import { buildSenaCodePairId as sortedPair, senaCodePairMembers as pairCodes } from "./code-pair";
 import { SENA_DETERMINISTIC_NUMERICAL_RUNTIME } from "./runtime-constants";
 import { senaDeterministicLog } from "./deterministic-numerics";
 import {
@@ -291,7 +293,7 @@ function buildAttributionDiagnostics(
   const windowIndex = new Map(participation.windowIds.map((id, index) => [id, index]));
   const codeActivityByWindow = participation.windowIds.map(() => Array.from({ length: dataset.codebook.length }, () => 0));
   dataset.coded_segments.forEach((segment) => {
-    const windowPosition = windowIndex.get(`${segment.unitId}::${segment.stanzaId}`);
+    const windowPosition = windowIndex.get(buildSenaStanzaWindowId(segment.unitId, segment.stanzaId));
     if (windowPosition === undefined) return;
     segment.codes.forEach((codeId) => {
       const codePosition = codeIndex.get(codeId);
@@ -474,10 +476,6 @@ function idIndex<T extends { id: string }>(items: T[], label: string) {
   return map;
 }
 
-function sortedPair(a: string, b: string) {
-  return a < b ? `${a}|${b}` : `${b}|${a}`;
-}
-
 function unique(values: string[]) {
   return Array.from(new Set(values));
 }
@@ -636,7 +634,7 @@ function buildConceptMatrix(dataset: SenaDataset, codeIndex: Map<string, number>
   const warnings: string[] = [];
   // W windows are unit-scoped stanzas so the epistemic layer, G/Y attribution,
   // and the jENA conversation grouping (["unitId","stanzaId"]) share one window definition.
-  const stanzas = groupBy(dataset.coded_segments, (segment) => `${segment.unitId}::${segment.stanzaId}`);
+  const stanzas = groupBy(dataset.coded_segments, (segment) => buildSenaStanzaWindowId(segment.unitId, segment.stanzaId));
 
   for (const segments of stanzas.values()) {
     const activeCodes = unique(segments.flatMap((segment) => segment.codes));
@@ -712,7 +710,7 @@ function buildBridgeMatrix(
 
 function buildParticipationMatrix(dataset: SenaDataset, personIndex: Map<string, number>) {
   const windowIds = Array.from(new Set(
-    dataset.coded_segments.map((segment) => `${segment.unitId}::${segment.stanzaId}`)
+    dataset.coded_segments.map((segment) => buildSenaStanzaWindowId(segment.unitId, segment.stanzaId))
   ));
   const windowIndex = new Map(windowIds.map((id, index) => [id, index]));
   const Y = makeMatrix(dataset.people.length, windowIds.length);
@@ -724,7 +722,7 @@ function buildParticipationMatrix(dataset: SenaDataset, personIndex: Map<string,
       warnings.push(`Segment ${segment.segmentId} references unknown person "${segment.personId}".`);
       return;
     }
-    const windowId = `${segment.unitId}::${segment.stanzaId}`;
+    const windowId = buildSenaStanzaWindowId(segment.unitId, segment.stanzaId);
     const windowPosition = windowIndex.get(windowId);
     if (windowPosition === undefined) return;
     Y[personPosition][windowPosition] = 1;
@@ -759,7 +757,7 @@ function buildPairContribution(
   const personPairContribution = new Map<string, Map<string, number>>();
   const personPairDetails = new Map<string, Map<string, PairContributionDetail>>();
   const pairIndex = new Map(codePairs.map((pair, index) => [pair.id, index]));
-  const stanzas = groupBy(dataset.coded_segments, (segment) => `${segment.unitId}::${segment.stanzaId}`);
+  const stanzas = groupBy(dataset.coded_segments, (segment) => buildSenaStanzaWindowId(segment.unitId, segment.stanzaId));
 
   const addContribution = ({
     personId,
@@ -883,7 +881,7 @@ function stanzaCodeSets(dataset: SenaDataset): Map<string, Set<string>> {
   if (!byStanza) {
     byStanza = new Map();
     for (const segment of dataset.coded_segments) {
-      const key = `${segment.unitId}::${segment.stanzaId}`;
+      const key = buildSenaStanzaWindowId(segment.unitId, segment.stanzaId);
       let codes = byStanza.get(key);
       if (!codes) {
         codes = new Set<string>();
@@ -904,7 +902,7 @@ function conceptEdgeEvidence(dataset: SenaDataset, codeA: string, codeB: string,
   const evidence: ReturnType<typeof segmentEvidence>[] = [];
   for (const segment of dataset.coded_segments) {
     if (!segment.codes.includes(codeA) && !segment.codes.includes(codeB)) continue;
-    const stanzaCodes = byStanza.get(`${segment.unitId}::${segment.stanzaId}`);
+    const stanzaCodes = byStanza.get(buildSenaStanzaWindowId(segment.unitId, segment.stanzaId));
     if (!stanzaCodes?.has(codeA) || !stanzaCodes.has(codeB)) continue;
     evidence.push(segmentEvidence(segment, peopleById));
     if (evidence.length === 6) break;
@@ -953,7 +951,7 @@ function buildMetrics({
     if (!pairs) return 0;
     let score = 0;
     for (const [pair, weight] of pairs.entries()) {
-      const [a, b] = pair.split("|");
+      const [a, b] = pairCodes(pair);
       const ai = codeIndex.get(a);
       const bi = codeIndex.get(b);
       if (ai === undefined || bi === undefined) continue;
@@ -1006,7 +1004,7 @@ function buildMetrics({
       ),
       topPairs: topN(
         Array.from(pairMap.entries()).map(([pair, weight]) => {
-          const [a, b] = pair.split("|");
+          const [a, b] = pairCodes(pair);
           return { pair, label: `${codeLabel(codeMap, a)} + ${codeLabel(codeMap, b)}`, weight };
         }),
         (pair) => pair.weight
@@ -1227,7 +1225,7 @@ function buildTemporalWindow({
     ...segments.map((segment) => segment.stage),
     ...interactions.map((interaction) => interaction.stage)
   ]).filter(Boolean);
-  const stanzas = groupBy(segments, (segment) => `${segment.unitId}::${segment.stanzaId}`);
+  const stanzas = groupBy(segments, (segment) => buildSenaStanzaWindowId(segment.unitId, segment.stanzaId));
   const rawConceptConnectivity = Array.from(stanzas.values()).reduce((total, stanzaSegments) => {
     const activeCodes = unique(stanzaSegments.flatMap((segment) => segment.codes));
     return total + combinations(activeCodes).length;
@@ -1319,7 +1317,7 @@ function buildTemporalWindows(dataset: SenaDataset, settings: SenaTemporalOption
       const segments = dataset.coded_segments.filter((segment) => segment.stage === stage);
       const interactions = dataset.interactions.filter((interaction) => interaction.stage === stage);
       const stageTurns = [...utterances.map((utterance) => utterance.turnIndex), ...segments.map((segment) => segment.turnIndex)];
-      const startTurn = Math.min(...stageTurns, index + 1);
+      const startTurn = stageTurns.length > 0 ? Math.min(...stageTurns) : index + 1;
       const endTurn = Math.max(...stageTurns, startTurn);
       return buildTemporalWindow({
         dataset,

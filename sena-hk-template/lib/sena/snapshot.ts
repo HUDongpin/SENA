@@ -1,4 +1,6 @@
 import { SENA_LEGACY_SCHEMA_VERSIONS, SENA_SCHEMA_VERSIONS } from "./schema-registry";
+import { buildSenaStanzaWindowId } from "./stanza-window";
+import { projectSenaLegacyStageModel, projectSenaLegacyStageRuntimeTrace } from "./legacy-stage-intervals";
 import { senaJsonValuesEqual } from "./canonical-json";
 import {
   validateSenaProjectSnapshotCanonicalInputs
@@ -545,7 +547,7 @@ function snapshotDatasetWorkProfile(
     const targets = Array.isArray(segment?.targetPersonIds) ? segment.targetPersonIds : null;
     if (targets) consume(boundedProduct(limit, targets.length, 16));
     if (typeof segment?.unitId === "string" && typeof segment.stanzaId === "string") {
-      participationWindows.add(`${segment.unitId}::${segment.stanzaId}`);
+      participationWindows.add(buildSenaStanzaWindowId(segment.unitId, segment.stanzaId));
     }
   }
 
@@ -599,6 +601,7 @@ function assertSenaProjectSnapshotCanonicalAnalysisWorkBudget(
   options: {
     fullModelBuilds?: number;
     validationModelBuilds?: number;
+    validationSamples?: number;
     temporalTraceBuilds?: number;
     activeWindowBaselineBuilds?: number;
   } = {},
@@ -677,6 +680,18 @@ function assertSenaProjectSnapshotCanonicalAnalysisWorkBudget(
   if (analysisProfile) {
     consumeModelBuilds(analysisProfile, options.fullModelBuilds ?? 1);
     consumeModelBuilds(analysisProfile, options.validationModelBuilds ?? 0, true);
+    if (options.validationSamples !== undefined) {
+      // Validation now reuses the normalization fits, rescales existing edges
+      // and resamples pair indicators. Reserve the remaining full fits plus
+      // scans for layer totals, unit/stanza grouping, shuffles and temporal
+      // alternatives. The request-wide ceiling and publication gate stay fixed.
+      const { people, codes, interactions, utterances, codedSegments, segmentCodeReferences } = analysisProfile;
+      consumeModelBuilds(analysisProfile, 6, true); // up to 3 normalizations, repeat, 2 alternate time modes
+      consume(boundedProduct(limit, 16, people + codes, people + codes));
+      consume(boundedProduct(limit, 8, codedSegments + segmentCodeReferences));
+      consume(boundedProduct(limit, options.validationSamples, 8, codes + codedSegments + 1));
+      consume(boundedProduct(limit, 4, utterances + codedSegments, interactions + utterances + codedSegments + segmentCodeReferences));
+    }
   }
   if (hasTemporalRuntimeTrace && sourceProfile) {
     consumeModelBuilds(
@@ -692,7 +707,7 @@ function assertSenaProjectSnapshotCanonicalAnalysisWorkBudget(
   }
 }
 
-function declaredSnapshotValidationModelBuilds(value: unknown) {
+function declaredSnapshotValidationSamples(value: unknown) {
   const root = recordOrNull(value);
   const report = recordOrNull(root?.report);
   const validation = recordOrNull(report?.validation);
@@ -719,7 +734,7 @@ function declaredSnapshotValidationModelBuilds(value: unknown) {
   ) {
     throw new Error("SENA publication derivation has an unsupported null-model work declaration.");
   }
-  return 13 + 2 * (permutationIterations as number);
+  return permutationIterations as number;
 }
 
 export type SenaPublicationDerivationBudgetScope = "standalone" | "route-request";
@@ -731,7 +746,9 @@ export function assertSenaProjectSnapshotPublicationDerivationWorkBudget(
   assertSenaProjectSnapshotAdmission(value);
   const root = recordOrNull(value);
   if (!root) return;
-  const validationModelBuilds = declaredSnapshotValidationModelBuilds(value);
+  // Retain the original conservative publication reservation across the
+  // full exporter and request lifecycle, including all downstream holders.
+  const validationModelBuilds = 13 + 2 * declaredSnapshotValidationSamples(value);
   const routeRequest = options.scope === "route-request";
   assertSenaProjectSnapshotCanonicalAnalysisWorkBudget(value, {
     // Standalone export: canonical importer model/report + export model.
@@ -1175,7 +1192,45 @@ function assertSenaProjectSnapshotCanonicalAnalysis(
     );
   }
 
-  const canonicalEnaManifest = buildSenaEnaManifest(canonicalModel.dataset, { numericalRuntime: canonicalModel.options.numericalRuntime });
+  const historicalStatisticalReadProjection =
+    report.fusionMathAudit.sourceSchemaVersion === SENA_LEGACY_SCHEMA_VERSIONS.fusionMathAudit ||
+    report.codingReliabilityGate.sourceSchemaVersion === SENA_LEGACY_SCHEMA_VERSIONS.codingReliabilityGate;
+  const sourceDataset = snapshot.source.sourceDataset ?? snapshot.dataset;
+  let canonicalTemporalRuntimeTrace: SenaTemporalRuntimeTrace | undefined;
+  if (!historicalStatisticalReadProjection || snapshot.analysis.temporalRuntimeTrace !== undefined) {
+    try {
+      canonicalTemporalRuntimeTrace = buildSenaTemporalRuntimeTrace(
+        sourceDataset,
+        snapshot.reproducibility.buildOptions,
+        { generatedAt: snapshot.generatedAt }
+      );
+    } catch {
+      throw new Error(
+        "SENA project snapshot canonical temporal runtime trace could not be recomputed from the declared source dataset and build options."
+      );
+    }
+  }
+  // Ordinary persisted projects may predate the stage-span fix even when their
+  // statistical leaves are current-v2. Admit only the exact reconstructed old
+  // presentation and compare every cache against that same presentation. A
+  // scoped first stage can be identical in both models; its full-source trace
+  // distinguishes old from corrected metadata without admitting mixed caches.
+  const legacyStageModel = projectSenaLegacyStageModel(canonicalModel);
+  const legacyStageTrace = canonicalTemporalRuntimeTrace
+    ? projectSenaLegacyStageRuntimeTrace(canonicalTemporalRuntimeTrace)
+    : undefined;
+  const legacyStageIntervals = senaJsonValuesEqual(snapshot.analysis.temporal, legacyStageModel.temporal) &&
+    (!senaJsonValuesEqual(snapshot.analysis.temporal, canonicalModel.temporal) ||
+      (legacyStageTrace !== undefined &&
+        senaJsonValuesEqual(snapshot.analysis.temporalRuntimeTrace, legacyStageTrace) &&
+        !senaJsonValuesEqual(snapshot.analysis.temporalRuntimeTrace, canonicalTemporalRuntimeTrace)));
+  const temporalComparisonModel = legacyStageIntervals ? legacyStageModel : canonicalModel;
+  if (legacyStageIntervals && legacyStageTrace) canonicalTemporalRuntimeTrace = legacyStageTrace;
+  // Restore the exact historical fit, including centroids, correlations and
+  // provenance. The shape selects a reconstruction, never a tolerance.
+  const ridgeReplay = report.enaManifest.outputs?.jenaRidgeNodePositions === undefined ? "jena-ridge" : undefined;
+  const canonicalEnaManifest = buildSenaEnaManifest(canonicalModel.dataset,
+    { numericalRuntime: canonicalModel.options.numericalRuntime }, ridgeReplay);
   const canonicalSnaManifest = buildSenaSnaManifest(canonicalModel);
   const canonicalDataContractAudit = buildSenaDataContractAudit(canonicalModel.dataset, {
     modelWarnings: canonicalModel.summary.warnings
@@ -1185,20 +1240,19 @@ function assertSenaProjectSnapshotCanonicalAnalysis(
     enaManifest: canonicalEnaManifest,
     snaManifest: canonicalSnaManifest
   });
-  const canonicalEvidenceSnippets = buildSenaEvidenceLedger(canonicalModel, {
+  const canonicalEvidenceSnippets = buildSenaEvidenceLedger(temporalComparisonModel, {
     title: report.title,
     generatedAt: report.generatedAt,
     activeTemporalWindow: snapshot.source.activeTemporalWindow,
     evidenceLimit: Math.max(1, report.evidenceSnippets.length),
     humanReview: report.humanReview
   }).snippets;
-  const sourceDataset = snapshot.source.sourceDataset ?? snapshot.dataset;
   const canonicalActiveWindowComparison = buildActiveWindowComparison(
-    canonicalModel,
+    temporalComparisonModel,
     snapshot.source.sourceDataset,
     snapshot.source.activeTemporalWindow
   );
-  const canonicalActiveWindowBrief = buildSenaActiveWindowBrief(canonicalModel, {
+  const canonicalActiveWindowBrief = buildSenaActiveWindowBrief(temporalComparisonModel, {
     activeTemporalWindow: snapshot.source.activeTemporalWindow,
     sourceDataset: snapshot.source.sourceDataset,
     activeWindowComparison: canonicalActiveWindowComparison,
@@ -1206,13 +1260,10 @@ function assertSenaProjectSnapshotCanonicalAnalysis(
     humanReview: report.humanReview,
     codingReliabilityGate: report.codingReliabilityGate
   });
-  const historicalStatisticalReadProjection =
-    report.fusionMathAudit.sourceSchemaVersion === SENA_LEGACY_SCHEMA_VERSIONS.fusionMathAudit ||
-    report.codingReliabilityGate.sourceSchemaVersion === SENA_LEGACY_SCHEMA_VERSIONS.codingReliabilityGate;
   let canonicalReport: SenaReport | undefined;
   if (!historicalStatisticalReadProjection) {
     try {
-      canonicalReport = buildSenaReport(canonicalModel, {
+      canonicalReport = buildSenaReport(temporalComparisonModel, {
         title: report.title,
         generatedAt: snapshot.generatedAt,
         activeTemporalWindow: snapshot.source.activeTemporalWindow,
@@ -1229,26 +1280,19 @@ function assertSenaProjectSnapshotCanonicalAnalysis(
           dataSteward: report.dataGovernance.dataSteward,
           reviewedAt: report.dataGovernance.reviewedAt
         }
-      });
+      }, report.validation.aggregation === undefined ? "legacy-aggregation" : ridgeReplay);
+      // buildSenaReport reconstructs the full source timeline independently.
+      // Its historical presentation must follow the chosen model as well.
+      if (legacyStageIntervals && canonicalTemporalRuntimeTrace) {
+        canonicalReport.figures.temporalRuntimeNarrative = buildTemporalRuntimeNarrative(
+          temporalComparisonModel,
+          canonicalTemporalRuntimeTrace
+        );
+        canonicalReport.figures.temporalRuntimeTransitions = canonicalTemporalRuntimeTrace.transitions;
+      }
     } catch {
       throw new Error(
         "SENA project snapshot canonical report could not be recomputed from the declared dataset and build options."
-      );
-    }
-  }
-  let canonicalTemporalRuntimeTrace: SenaTemporalRuntimeTrace | undefined;
-  if (!historicalStatisticalReadProjection || snapshot.analysis.temporalRuntimeTrace !== undefined) {
-    try {
-      canonicalTemporalRuntimeTrace = buildSenaTemporalRuntimeTrace(
-        sourceDataset,
-        snapshot.reproducibility.buildOptions,
-        {
-          generatedAt: snapshot.generatedAt
-        }
-      );
-    } catch {
-      throw new Error(
-        "SENA project snapshot canonical temporal runtime trace could not be recomputed from the declared source dataset and build options."
       );
     }
   }
@@ -1276,7 +1320,7 @@ function assertSenaProjectSnapshotCanonicalAnalysis(
     [snapshot.analysis.summary, canonicalModel.summary],
     [snapshot.analysis.socialReport, canonicalModel.socialReport],
     [snapshot.analysis.pairReport, canonicalModel.pairReport],
-    [snapshot.analysis.temporal, canonicalModel.temporal],
+    [snapshot.analysis.temporal, temporalComparisonModel.temporal],
     [report.operatorDiagnostics, canonicalModel.operatorDiagnostics],
     [report.parameters.buildOptions, canonicalModel.options],
     [report.parameters.datasetCounts, datasetCounts(canonicalModel.dataset)],
@@ -1286,7 +1330,7 @@ function assertSenaProjectSnapshotCanonicalAnalysis(
     [report.socialReport, canonicalModel.socialReport],
     [report.pairReport, canonicalModel.pairReport],
     [report.figures.fusionGraph, canonicalFusionGraph(canonicalModel)],
-    [report.figures.temporalTrace, canonicalModel.temporal],
+    [report.figures.temporalTrace, temporalComparisonModel.temporal],
     // Native jENA SVD coordinates are not bit-stable across V8/OS. Historical
     // v1 packets were minted on one engine; current-v2 snapshots still compare
     // the manifest exactly, including one-ULP tamper rejection.
@@ -1361,7 +1405,7 @@ function assertSenaProjectSnapshotCanonicalAnalysis(
       ]);
       analysisComparisons.push([
         report.figures.temporalRuntimeNarrative,
-        buildTemporalRuntimeNarrative(canonicalModel, canonicalTemporalRuntimeTrace)
+        buildTemporalRuntimeNarrative(temporalComparisonModel, canonicalTemporalRuntimeTrace)
       ]);
     }
     analysisComparisons.push([
@@ -1427,7 +1471,7 @@ function importSenaProjectSnapshotInternal(
     rawCodingReliabilityGate?.schemaVersion === SENA_SCHEMA_VERSIONS.codingReliabilityGate;
   assertSenaProjectSnapshotCanonicalAnalysisWorkBudget(root, currentV2 ? {
     fullModelBuilds: 1,
-    validationModelBuilds: declaredSnapshotValidationModelBuilds(root),
+    validationSamples: declaredSnapshotValidationSamples(root),
     temporalTraceBuilds: 2,
     activeWindowBaselineBuilds: 2
   } : undefined);
@@ -1525,7 +1569,7 @@ export function isSenaProjectSnapshot(value: unknown): value is SenaProjectSnaps
     const reproducibility = asRecord(root.reproducibility, "project snapshot.reproducibility");
     assertSenaProjectSnapshotCanonicalAnalysisWorkBudget(root, {
       fullModelBuilds: 1,
-      validationModelBuilds: declaredSnapshotValidationModelBuilds(root),
+      validationSamples: declaredSnapshotValidationSamples(root),
       temporalTraceBuilds: 2,
       activeWindowBaselineBuilds: 2
     });

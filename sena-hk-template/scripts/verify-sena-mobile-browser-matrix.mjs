@@ -398,6 +398,7 @@ export async function verifySenaMobileBrowserMatrix(url, custodyOptions = {}) {
         };
         try {
           await page.goto(url, { waitUntil: "networkidle" });
+          await byId(page, "open-analysis-studio").click();
           await byId(page, "workspace-persistent-rail").waitFor();
           await byId(page, "central-fusion-analysis-scope").waitFor();
           await check("default numerical profile", () => assertExportedProfile(page, entry, "default", deterministicProfile));

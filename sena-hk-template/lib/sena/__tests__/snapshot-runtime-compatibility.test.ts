@@ -10,6 +10,9 @@ import { resolve } from "node:path";
 import { rolldown } from "rolldown";
 import { chromium, firefox, webkit } from "playwright";
 import { buildSenaModel, scopeSenaDatasetToWindow } from "../model";
+import * as modelRuntime from "../model";
+import * as reportRuntime from "../report";
+import { projectSenaLegacyStageModel } from "../legacy-stage-intervals";
 import { buildSenaProjectSnapshot, importSenaProjectSnapshot } from "../snapshot";
 import { buildSenaReport, buildSenaEvidenceLedger, buildSenaEnaReportArtifact, buildSenaMetricProvenanceArtifact } from "../report";
 import { buildSenaTemporalRuntimeTrace } from "../temporal-runtime";
@@ -55,7 +58,7 @@ describe("workspace numerical profile custody", () => {
     const snapshot = profileSnapshot("max", false, fixed);
     const profileWrites: unknown[] = [];
     const datasetWrites: unknown[] = [];
-    const setters = new Proxy({}, { get: (_target, key) => key === "setNumericalRuntime"
+    const setters = new Proxy({}, { get: (_target, key) => key === "operationScope" ? undefined : key === "setNumericalRuntime"
       ? (value: unknown) => profileWrites.push(value)
       : key === "setDataset" ? (value: unknown) => datasetWrites.push(value) : () => undefined
     }) as ProjectSnapshotRestoreActionOptions;
@@ -101,7 +104,7 @@ describe("workspace numerical profile custody", () => {
       enterpriseCsrfHeaders: async () => ({}),
       restoreProjectSnapshot: (value: unknown) => { restored = value; },
       setDataset: (value: unknown) => { warningUpdate = value; },
-    }, { get: (target, key) => key in target ? target[key as keyof typeof target] : () => undefined }) as unknown as EnterpriseImportActionsOptions;
+    }, { get: (target, key) => key === "operationScope" ? undefined : key in target ? target[key as keyof typeof target] : () => undefined }) as unknown as EnterpriseImportActionsOptions;
     let actions: ReturnType<typeof useEnterpriseImportActions> | undefined;
     function Harness() { actions = useEnterpriseImportActions(options); return null; }
     renderToStaticMarkup(createElement(Harness));
@@ -120,6 +123,25 @@ describe("workspace numerical profile custody", () => {
 });
 
 const nativeHost = `${process.platform}:${process.arch}`;
+// These frozen SHA fixtures bind numerical-runtime bytes minted before the
+// stage-span, report aggregation and node-fit corrections. Recreate those
+// historical conventions here. Keep the original hashes unchanged and exercise the
+// current paths separately in temporal-stage-intervals and four-views-validation.
+function withLegacyStageFixture<T>(readFixture: () => T): T {
+  const originalBuild = modelRuntime.buildSenaModel;
+  const spy = vi.spyOn(modelRuntime, "buildSenaModel").mockImplementation((...args) => (
+    projectSenaLegacyStageModel(originalBuild(...args))
+  ));
+  const originalReport = reportRuntime.buildSenaReport;
+  const reportSpy = vi.spyOn(reportRuntime, "buildSenaReport").mockImplementation((model, options) =>
+    originalReport(model, options, "legacy-aggregation"));
+  try {
+    return readFixture();
+  } finally {
+    reportSpy.mockRestore();
+    spy.mockRestore();
+  }
+}
 // Native jENA SVD bytes are engine-local. darwin/arm64 is the authoring pin;
 // linux/x64 is the Actions/verify host. Deterministic-profile tests stay exact.
 const frozenNativeSnapshotDigests: Record<string, readonly ["max" | "log1p-max", boolean, string][]> = {
@@ -147,8 +169,8 @@ describe("numerical profile downstream artifacts", () => {
     throw new Error(`No frozen native snapshot digest table for ${nativeHost}.`);
   }
   for (const [normalization, scoped, hash] of frozen) {
-    it(`retains native snapshot bytes and canonical restore ${normalization}/${scoped}`, () => {
-      const snapshot = profileSnapshot(normalization, scoped, false);
+    it(`retains native snapshot bytes and canonical restore under the legacy stage projection ${normalization}/${scoped}`, () => {
+      const snapshot = withLegacyStageFixture(() => profileSnapshot(normalization, scoped, false));
       expect(digest(snapshot)).toBe(hash);
       expect(() => importSenaProjectSnapshot(JSON.stringify(snapshot))).not.toThrow();
     });
@@ -265,15 +287,15 @@ function adapterOptions(source: SenaDataset): ENAOptions {
 }
 
 describe("legacy numerical runtime byte compatibility", () => {
-  it("retains the frozen native model bytes", () => {
-    expect(digest(buildSenaModel(lessonStudySenaContract))).toBe("b9c6f1a88b3c85d33e852e3922b1a17590f5d86361bc9305566988f230bcaa41");
+  it("retains the frozen native model bytes under the legacy stage projection", () => {
+    expect(digest(projectSenaLegacyStageModel(buildSenaModel(lessonStudySenaContract)))).toBe("b9c6f1a88b3c85d33e852e3922b1a17590f5d86361bc9305566988f230bcaa41");
   });
   it("retains the frozen native manifest bytes", () => {
     const expected = frozenNativeManifestDigests[nativeHost];
     if (!expected) {
       throw new Error(`No frozen native manifest digest for ${nativeHost}.`);
     }
-    expect(digest(buildSenaEnaManifest(lessonStudySenaContract))).toBe(expected);
+    expect(digest(buildSenaEnaManifest(lessonStudySenaContract, {}, "jena-ridge"))).toBe(expected);
   });
   it("retains the frozen native provenance bytes", () => {
     expect(digest(senaRuntimeProvenance)).toBe("908c4480febcd0edba7832af05a192d56e372d26abad69a57186ab1ccd65bf06");
@@ -408,6 +430,11 @@ describe("explicit deterministic numerical profile contract", () => {
       const width = manifest.outputs!.adjacencyKey.length;
       expect(manifest.outputs?.rotation?.matrix).toHaveLength(width);
       expect(manifest.outputs?.rotation?.matrix.every((row) => row.length === width)).toBe(true);
+      expect(manifest.outputs?.jenaRidgeNodePositions).toEqual(set.rotation.nodes);
+      const historical = buildSenaEnaManifest(twoGroups, { numericalRuntime, rotation, emitRotation: true }, "jena-ridge");
+      expect(historical.outputs?.goodnessOfFit).toEqual(senaDeterministicEnaCorrelations(set).filter((row) =>
+        [row.pearson, row.spearman, row.pearsonLower, row.pearsonUpper].every(Number.isFinite)));
+      set.centroids = manifest.outputs!.centroids;
       expect(manifest.outputs?.goodnessOfFit).toEqual(senaDeterministicEnaCorrelations(set).filter((row) =>
         [row.pearson, row.spearman, row.pearsonLower, row.pearsonUpper].every(Number.isFinite)));
       const reference = senaEnaRotationReference(manifest)!;

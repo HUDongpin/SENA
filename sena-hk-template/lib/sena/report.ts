@@ -1,3 +1,5 @@
+import { buildSenaCodePairId as conceptPairId } from "./code-pair";
+import { buildSenaStanzaWindowId } from "./stanza-window";
 import type {
   SenaBuildOptions,
   SenaActiveWindowBrief,
@@ -23,7 +25,6 @@ import type {
   SenaMetricProvenance,
   SenaMetricProvenanceArtifact,
   SenaModel,
-  SenaNormalization,
   SenaNullModelCheck,
   SenaPairMatrixBlock,
   SenaPairReport,
@@ -1458,13 +1459,19 @@ function resolveHumanReview(options: SenaReportOptions, generatedAt: string): Se
     : review;
 }
 
-function metricProvenanceFor(model: SenaModel): SenaMetricProvenance[] {
-  if (model.options.numericalRuntime === undefined) return metricProvenance;
+function metricProvenanceFor(model: SenaModel, legacyRidge = false): SenaMetricProvenance[] {
   const provenance = senaRuntimeProvenanceFor(model.options.numericalRuntime);
-  return metricProvenance.map((metric) => metric.id !== "jena-connection-counts" ? metric : {
-    ...metric,
-    implementation: `The SENA deterministic ENA adapter uses ${provenance.enaRuntime.apiSurface.join(", ")} with published jena-js accumulation, projection, node placement and complete-basis variance.`,
-    parityStatus: "Separate adapter tests reuse the bundled rENA fixture for connection counts, line weights, sign-aligned unit and node positions, and conditional 2D variance within declared tolerances; complete-basis variance and exact cross-engine replay are checked separately. Runtime consistency checks concept-pair handoff to SENA W; this does not establish universal adapter parity."
+  return metricProvenance.map(metric => {
+    if (metric.id !== "jena-connection-counts") return metric;
+    const source = model.options.numericalRuntime === undefined ? metric : {
+      ...metric,
+      implementation: `The SENA deterministic ENA adapter uses ${provenance.enaRuntime.apiSurface.join(", ")} with published jena-js accumulation, projection, node placement and complete-basis variance.`,
+      parityStatus: "Separate adapter tests reuse the bundled rENA fixture for connection counts, line weights, sign-aligned unit and node positions, and conditional 2D variance within declared tolerances; complete-basis variance and exact cross-engine replay are checked separately. Runtime consistency checks concept-pair handoff to SENA W; this does not establish universal adapter parity."
+    };
+    return legacyRidge ? source : {
+      ...source,
+      implementation: source.implementation + " SENA preserves the jENA ridge positions and refits nodes and centroids by unpenalized least squares for display and fit diagnostics."
+    };
   });
 }
 
@@ -1496,53 +1503,46 @@ function buildVariantModel(model: SenaModel, overrides: Partial<SenaBuildOptions
   return buildSenaModel(model.dataset, mergeBuildOptions(model, overrides));
 }
 
-function fusionLayerTotals(model: SenaModel): SenaFusionLayerTotals {
-  const peopleCount = model.people.length;
-  const codeCount = model.codes.length;
-  const values = model.matrices.fusion.values;
-  let social = 0;
-  let concept = 0;
-  let bridge = 0;
+// Sensitivity totals count evidence edges. Directed PP and independently
+// observed CP edges each count once, as do undirected PP, CC and fallback PC.
+// The old report summed only the strict upper triangle of the fusion matrix.
+// Keep that convention solely for exact replay of unmarked snapshots.
+type ReportReplay = "legacy-aggregation" | undefined;
+// Both historical generations used jENA's ridge fit. Only the oldest also
+// used the legacy layer and stanza aggregation.
+type ReportGeneration = ReportReplay | "jena-ridge";
+type LayerWeights = Pick<SenaBuildOptions, "alpha" | "beta" | "gamma">;
 
-  for (let i = 0; i < peopleCount; i += 1) {
-    for (let j = i + 1; j < peopleCount; j += 1) {
-      social += values[i]?.[j] ?? 0;
+function summarizeScaledEdges(model: SenaModel, weights: LayerWeights, replay?: ReportReplay) {
+  const totals: SenaFusionLayerTotals = { social: 0, concept: 0, bridge: 0, total: 0 };
+  const positions = replay ? new Map(model.people.map((p, i) => [p.id, i])) : undefined;
+  let strongest: SenaSensitivityVariant["strongestScaledEdge"];
+  for (const edge of model.edges) {
+    const multiplier = edge.layer === "social" ? weights.alpha : edge.layer === "concept" ? weights.beta : weights.gamma;
+    const scaledWeight = multiplier * edge.normalizedWeight;
+    if (!strongest || scaledWeight > strongest.scaledWeight ||
+      (scaledWeight === strongest.scaledWeight && edge.label.localeCompare(strongest.label) < 0)) {
+      strongest = { id: edge.id, layer: edge.layer, label: edge.label, scaledWeight };
     }
+    if (positions && (edge.edgeType === "CP" ||
+      (edge.edgeType === "PP" && positions.get(edge.source)! > positions.get(edge.target)!))) continue;
+    totals[edge.layer] += scaledWeight;
   }
-
-  for (let a = 0; a < codeCount; a += 1) {
-    for (let b = a + 1; b < codeCount; b += 1) {
-      concept += values[peopleCount + a]?.[peopleCount + b] ?? 0;
-    }
-  }
-
-  for (let i = 0; i < peopleCount; i += 1) {
-    for (let a = 0; a < codeCount; a += 1) {
-      bridge += values[i]?.[peopleCount + a] ?? 0;
-    }
-  }
-
-  return { social, concept, bridge, total: social + concept + bridge };
+  totals.total = totals.social + totals.concept + totals.bridge;
+  return { totals, strongest };
 }
 
-function strongestScaledEdge(model: SenaModel): SenaSensitivityVariant["strongestScaledEdge"] {
-  const strongest = [...model.edges].sort((a, b) => b.scaledWeight - a.scaledWeight || a.label.localeCompare(b.label))[0];
-  if (!strongest) return undefined;
+function sensitivityVariant(
+  model: SenaModel, id: string, label: string, baselineFusionTotal: number,
+  replay?: ReportReplay, overrides: Partial<LayerWeights> = {}
+): SenaSensitivityVariant {
+  const buildOptions = { ...model.options, ...overrides };
+  if (![buildOptions.alpha, buildOptions.beta, buildOptions.gamma].every(Number.isFinite)) {
+    throw new Error("Sensitivity layer weights must remain finite.");
+  }
+  const { totals, strongest } = summarizeScaledEdges(model, buildOptions, replay);
   return {
-    id: strongest.id,
-    layer: strongest.layer,
-    label: strongest.label,
-    scaledWeight: strongest.scaledWeight
-  };
-}
-
-function sensitivityVariant(model: SenaModel, id: string, label: string, baselineFusionTotal: number): SenaSensitivityVariant {
-  const totals = fusionLayerTotals(model);
-  const strongest = strongestScaledEdge(model);
-  return {
-    id,
-    label,
-    buildOptions: model.options,
+    id, label, buildOptions,
     fusionLayerTotals: totals,
     fusionTotalDelta: totals.total - baselineFusionTotal,
     socialDensity: model.summary.socialAnalysis.density,
@@ -1551,9 +1551,9 @@ function sensitivityVariant(model: SenaModel, id: string, label: string, baselin
   };
 }
 
-function buildLayerWeightSensitivity(model: SenaModel): SenaSensitivityCheck {
-  const baselineTotals = fusionLayerTotals(model);
-  const scenarios: Array<{ id: string; label: string; overrides: Partial<SenaBuildOptions> }> = [
+function buildLayerWeightSensitivity(model: SenaModel, replay?: ReportReplay): SenaSensitivityCheck {
+  const baselineTotals = summarizeScaledEdges(model, model.options, replay).totals;
+  const scenarios: Array<{ id: string; label: string; overrides: Partial<LayerWeights> }> = [
     { id: "baseline", label: "Baseline", overrides: {} },
     { id: "alpha-half", label: "Alpha 0.5x", overrides: { alpha: model.options.alpha * 0.5 } },
     { id: "alpha-one-half", label: "Alpha 1.5x", overrides: { alpha: model.options.alpha * 1.5 } },
@@ -1567,28 +1567,27 @@ function buildLayerWeightSensitivity(model: SenaModel): SenaSensitivityCheck {
     id: "layer-weights",
     label: "Alpha/beta/gamma sensitivity",
     baselineVariantId: "baseline",
-    variants: scenarios.map((scenario) => {
-      const variant = scenario.id === "baseline" ? model : buildVariantModel(model, scenario.overrides);
-      return sensitivityVariant(variant, scenario.id, scenario.label, baselineTotals.total);
-    }),
+    // Alpha, beta and gamma scale edges only. Reuse the fitted raw layers.
+    variants: scenarios.map(({ id, label, overrides }) =>
+      sensitivityVariant(model, id, label, baselineTotals.total, replay, overrides)),
     notes: [
-      "Layer-weight variants change the scaled fusion matrix and displayed edge emphasis.",
+      replay ? "Layer-weight variants change the scaled fusion matrix and displayed edge emphasis."
+        : "Totals count scaled typed edges once, including directed social ties and independent reverse bridges. Four Views shows raw weights.",
       "The social-layer SNA metrics are expected to remain unchanged because they are computed before alpha/beta/gamma scaling."
     ]
   };
 }
 
-function buildNormalizationSensitivity(model: SenaModel): SenaSensitivityCheck {
-  const baselineTotals = fusionLayerTotals(model);
-  const normalizations: SenaNormalization[] = [...SENA_ADMISSIBLE_NORMALIZATIONS];
+function buildNormalizationSensitivity(model: SenaModel, variants: SenaModel[], replay?: ReportReplay): SenaSensitivityCheck {
+  const baselineTotals = summarizeScaledEdges(model, model.options, replay).totals;
 
   return {
     id: "normalization",
     label: "Normalization sensitivity",
     baselineVariantId: `normalization-${model.options.normalization}`,
-    variants: normalizations.map((normalization) => {
-      const variant = normalization === model.options.normalization ? model : buildVariantModel(model, { normalization });
-      return sensitivityVariant(variant, `normalization-${normalization}`, normalization, baselineTotals.total);
+    variants: variants.map(variant => {
+      const normalization = variant.options.normalization;
+      return sensitivityVariant(variant, `normalization-${normalization}`, normalization, baselineTotals.total, replay);
     }),
     notes: [
       "Normalization variants change layer comparability, centrality-on-fusion interpretations, and layout emphasis.",
@@ -1615,14 +1614,12 @@ function communityLabels(model: SenaModel) {
   return model.socialReport.actors.map((actor) => actor.community);
 }
 
-function buildCommunityStability(model: SenaModel): SenaValidation["stability"]["community"] {
+function buildCommunityStability(model: SenaModel, variants: SenaModel[]): SenaValidation["stability"]["community"] {
   const baselineLabels = communityLabels(model);
   const repeat = buildVariantModel(model);
-  const normalizations: SenaNormalization[] = [...SENA_ADMISSIBLE_NORMALIZATIONS];
-  const normalizationAgreement = normalizations.map((normalization) => {
-    const variant = normalization === model.options.normalization ? model : buildVariantModel(model, { normalization });
+  const normalizationAgreement = variants.map(variant => {
     return {
-      normalization,
+      normalization: variant.options.normalization,
       agreement: partitionAgreement(baselineLabels, communityLabels(variant)),
       communityCount: variant.summary.socialAnalysis.communityCount
     };
@@ -1644,7 +1641,7 @@ function coverageRatio(total: number, ids: Set<string>) {
   return total === 0 ? 1 : ids.size / total;
 }
 
-function temporalVariant(model: SenaModel, mode: SenaTemporalMode): SenaTemporalStabilityVariant {
+function temporalVariant(model: SenaModel, mode: SenaTemporalMode, replay?: ReportReplay): SenaTemporalStabilityVariant {
   const variant = mode === model.options.temporal.mode ? model : buildVariantModel(model, { temporal: { mode } });
   const utteranceIds = new Set<string>();
   const segmentIds = new Set<string>();
@@ -1655,11 +1652,13 @@ function temporalVariant(model: SenaModel, mode: SenaTemporalMode): SenaTemporal
     window.segmentIds.forEach((id) => segmentIds.add(id));
   }
   variant.dataset.interactions.forEach((interaction, index) => {
-    if (variant.temporal.windows.some((window) => window.stages.includes(interaction.stage) || (
-      typeof interaction.turnIndex === "number" &&
-      interaction.turnIndex >= window.startTurn &&
-      interaction.turnIndex <= window.endTurn
-    ))) {
+    if (variant.temporal.windows.some((window) => {
+      const byStage = window.stages.includes(interaction.stage);
+      const turn = interaction.turnIndex;
+      const byTurn = typeof turn === "number" && turn >= window.startTurn && turn <= window.endTurn;
+      if (replay) return byStage || byTurn;
+      return mode === "stage" || turn === undefined ? byStage : byTurn;
+    })) {
       interactionKeys.add(`${index}:${interaction.source}:${interaction.target}:${interaction.stage}:${interaction.turnIndex ?? ""}`);
     }
   });
@@ -1679,9 +1678,9 @@ function temporalVariant(model: SenaModel, mode: SenaTemporalMode): SenaTemporal
   };
 }
 
-function buildTemporalStability(model: SenaModel): SenaValidation["stability"]["temporal"] {
+function buildTemporalStability(model: SenaModel, replay?: ReportReplay): SenaValidation["stability"]["temporal"] {
   return {
-    variants: (["stage", "moving-window", "turn-window"] as SenaTemporalMode[]).map((mode) => temporalVariant(model, mode)),
+    variants: (["stage", "moving-window", "turn-window"] as SenaTemporalMode[]).map((mode) => temporalVariant(model, mode, replay)),
     notes: [
       "Stage windows should cover every staged record once; moving and turn windows can intentionally overlap.",
       "Temporal comparisons require a declared normalization policy because within-window normalization can hide absolute intensity changes."
@@ -1719,10 +1718,6 @@ function mean(values: number[]) {
   return values.length === 0 ? 0 : values.reduce((total, value) => total + value, 0) / values.length;
 }
 
-function conceptPairId(codeA: string, codeB: string) {
-  return codeA < codeB ? `${codeA}|${codeB}` : `${codeB}|${codeA}`;
-}
-
 function targetConceptPair(model: SenaModel): SenaNullModelCheck["targetConceptPair"] {
   const strongest = model.summary.strongestConceptTie;
   const fallbackA = model.codes[0]?.id ?? "";
@@ -1747,83 +1742,40 @@ function conceptPairWeight(model: SenaModel, codeA: string, codeB: string) {
   return model.matrices.W.raw[a]?.[b] ?? 0;
 }
 
-function permuteCodeLabels(dataset: SenaDataset, random: () => number): SenaDataset {
-  const codeIds = dataset.codebook.map((code) => code.id);
-  const shuffled = shuffle(codeIds, random);
-  const map = new Map(codeIds.map((code, index) => [code, shuffled[index] ?? code]));
-
-  return {
-    ...dataset,
-    people: dataset.people.map((person) => ({ ...person })),
-    interactions: dataset.interactions.map((interaction) => ({ ...interaction })),
-    utterances: dataset.utterances.map((utterance) => ({ ...utterance })),
-    codebook: dataset.codebook.map((code) => ({ ...code })),
-    coded_segments: dataset.coded_segments.map((segment) => ({
-      ...segment,
-      codes: Array.from(new Set(segment.codes.map((code) => map.get(code) ?? code)))
-    })),
-    warnings: dataset.warnings ? [...dataset.warnings] : undefined
-  };
-}
-
-function groupByStanza<T extends { stanzaId: string }>(items: T[]) {
-  const groups = new Map<string, T[]>();
-  for (const item of items) groups.set(item.stanzaId, [...(groups.get(item.stanzaId) ?? []), item]);
-  return groups;
-}
-
-function bootstrapStanzas(dataset: SenaDataset, random: () => number): SenaDataset {
-  const segmentGroups = groupByStanza(dataset.coded_segments);
-  const utteranceGroups = groupByStanza(dataset.utterances);
-  const stanzas = Array.from(segmentGroups.keys());
-  const coded_segments: SenaDataset["coded_segments"] = [];
-  const utterances: SenaDataset["utterances"] = [];
-
-  if (stanzas.length === 0) return { ...dataset, coded_segments, utterances };
-
-  for (let draw = 0; draw < stanzas.length; draw += 1) {
-    const stanzaId = stanzas[Math.floor(random() * stanzas.length)] ?? stanzas[0] ?? "";
-    const suffix = `boot-${draw + 1}`;
-    for (const utterance of utteranceGroups.get(stanzaId) ?? []) {
-      utterances.push({
-        ...utterance,
-        id: `${utterance.id}:${suffix}`,
-        stanzaId: `${utterance.stanzaId}:${suffix}`
-      });
-    }
-    for (const segment of segmentGroups.get(stanzaId) ?? []) {
-      coded_segments.push({
-        ...segment,
-        segmentId: `${segment.segmentId}:${suffix}`,
-        utteranceId: `${segment.utteranceId}:${suffix}`,
-        stanzaId: `${segment.stanzaId}:${suffix}`,
-        codes: [...segment.codes]
-      });
-    }
-  }
-
-  return {
-    ...dataset,
-    people: dataset.people.map((person) => ({ ...person })),
-    interactions: dataset.interactions.map((interaction) => ({ ...interaction })),
-    utterances,
-    codebook: dataset.codebook.map((code) => ({ ...code })),
-    coded_segments,
-    warnings: dataset.warnings ? [...dataset.warnings] : undefined
-  };
-}
-
-function buildNullModelChecks(model: SenaModel, iterations = defaultNullModelIterations): SenaNullModelCheck {
+// A global label permutation just reindexes W. Bootstrap draws of a fixed
+// pair add one indicator per sampled unit/stanza. Neither operation needs
+// another graph, layout or spectral decomposition.
+function buildNullModelChecks(model: SenaModel, iterations = defaultNullModelIterations, replay?: ReportReplay): SenaNullModelCheck {
   const target = targetConceptPair(model);
   const random = seededRandom(nullModelSeed);
   const sampleCount = Math.max(1, Math.round(iterations));
+  const ids = model.codes.map(code => code.id);
   const permutationSamples = Array.from({ length: sampleCount }, () => {
-    const variant = buildSenaModel(permuteCodeLabels(model.dataset, random), model.options);
-    return conceptPairWeight(variant, target.codeA, target.codeB);
+    const labels = shuffle(ids, random);
+    return model.matrices.W.raw[labels.indexOf(target.codeA)]?.[labels.indexOf(target.codeB)] ?? 0;
   });
+
+  const windows = new Map<string, { stanza: string; a: boolean; b: boolean }>();
+  const strata = new Map<string, number>();
+  for (const row of model.dataset.coded_segments) {
+    const key = buildSenaStanzaWindowId(row.unitId, row.stanzaId);
+    const stanza = replay ? row.stanzaId : key;
+    const entry = windows.get(key) ?? { stanza, a: false, b: false };
+    entry.a ||= row.codes.includes(target.codeA);
+    entry.b ||= row.codes.includes(target.codeB);
+    windows.set(key, entry);
+    strata.set(stanza, 0);
+  }
+  for (const { stanza, a, b } of windows.values()) {
+    if (a && b) strata.set(stanza, strata.get(stanza)! + 1);
+  }
+  const contributions = [...strata.values()];
   const bootstrapSamples = Array.from({ length: sampleCount }, () => {
-    const variant = buildSenaModel(bootstrapStanzas(model.dataset, random), model.options);
-    return conceptPairWeight(variant, target.codeA, target.codeB);
+    let value = 0;
+    for (let i = 0; i < contributions.length; i++) {
+      value += contributions[Math.floor(random() * contributions.length)];
+    }
+    return value;
   });
 
   return {
@@ -1850,25 +1802,31 @@ function buildNullModelChecks(model: SenaModel, iterations = defaultNullModelIte
     },
     notes: [
       "Permutation shuffles code labels globally and tests whether the target code-pair weight is unusually large under relabeling.",
-      "Bootstrap resamples stanzas with replacement and estimates uncertainty for the target code-pair weight.",
+      replay ? "Bootstrap resamples stanzas with replacement and estimates uncertainty for the target code-pair weight."
+        : "Bootstrap draws unit-scoped stanzas with replacement. The selected pair and its interval are exploratory.",
       "These checks are lightweight report-gate diagnostics, not a substitute for a study-specific preregistered inferential model."
     ]
   };
 }
 
-export function buildSenaValidation(model: SenaModel, options: SenaReportOptions = {}): SenaValidation {
-  const metricProvenance = metricProvenanceFor(model);
+export function buildSenaValidation(model: SenaModel, options: SenaReportOptions = {}, generation?: ReportGeneration): SenaValidation {
+  const replay = generation === "legacy-aggregation" ? generation : undefined;
+  const metricProvenance = metricProvenanceFor(model, generation !== undefined);
+  // Each normalization serves both sensitivity and community agreement.
+  const variants = SENA_ADMISSIBLE_NORMALIZATIONS.map(normalization =>
+    normalization === model.options.normalization ? model : buildVariantModel(model, { normalization }));
   return {
+    ...(replay ? {} : { aggregation: { layerTotals: "typed-edges" as const, stanzaKey: "unitId+stanzaId" as const } }),
     metricProvenance,
     sensitivity: {
-      layerWeights: buildLayerWeightSensitivity(model),
-      normalization: buildNormalizationSensitivity(model)
+      layerWeights: buildLayerWeightSensitivity(model, replay),
+      normalization: buildNormalizationSensitivity(model, variants, replay)
     },
     stability: {
-      community: buildCommunityStability(model),
-      temporal: buildTemporalStability(model)
+      community: buildCommunityStability(model, variants),
+      temporal: buildTemporalStability(model, replay)
     },
-    nullModels: buildNullModelChecks(model, options.nullModelIterations)
+    nullModels: buildNullModelChecks(model, options.nullModelIterations, replay)
   };
 }
 
@@ -1902,11 +1860,12 @@ export function buildSenaEvidenceLedger(model: SenaModel, options: SenaEvidenceL
   };
 }
 
-export function buildSenaReport(model: SenaModel, options: SenaReportOptions = {}): SenaReport {
+export function buildSenaReport(model: SenaModel, options: SenaReportOptions = {}, replay?: ReportGeneration): SenaReport {
   const runtimeProvenance = senaRuntimeProvenanceFor(model.options.numericalRuntime);
   const generatedAt = options.generatedAt ?? new Date().toISOString();
   const evidenceLimit = Math.max(1, Math.round(options.evidenceLimit ?? 40));
-  const enaManifest = buildSenaEnaManifest(model.dataset, { numericalRuntime: model.options.numericalRuntime });
+  const enaManifest = buildSenaEnaManifest(model.dataset, { numericalRuntime: model.options.numericalRuntime },
+    replay ? "jena-ridge" : undefined);
   const snaManifest = buildSenaSnaManifest(model);
   const dataContractAudit = buildSenaDataContractAudit(model.dataset, { modelWarnings: model.summary.warnings });
   const runtimeConsistencyAudit = buildSenaRuntimeConsistencyAudit({ model, enaManifest, snaManifest });
@@ -1932,7 +1891,7 @@ export function buildSenaReport(model: SenaModel, options: SenaReportOptions = {
     codingReliabilityGate,
     dataGovernance
   });
-  const validation = buildSenaValidation(model, options);
+  const validation = buildSenaValidation(model, options, replay ?? (enaManifest.outputs ? undefined : "jena-ridge"));
   const modelCard = buildSenaModelCard(model, {
     generatedAt,
     codingReliabilityGate,
@@ -2621,7 +2580,7 @@ export function buildSenaMetricProvenanceArtifact(
     .map(({ value, count }) => ({ source: value, count }));
   const byScope = countBy(metricProvenance.map((metric) => metric.scope))
     .map(({ value, count }) => ({ scope: value, count }));
-  const layerTotals = fusionLayerTotals(model);
+  const layerTotals = summarizeScaledEdges(model, model.options).totals;
 
   return {
     schemaVersion: SENA_SCHEMA_VERSIONS.metricProvenance,

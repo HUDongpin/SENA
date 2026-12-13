@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ChangeEvent } from "react";
 import {
   Download,
+  Layers,
   Sigma,
   Upload,
   Workflow
@@ -40,7 +41,10 @@ export function WorkspaceHeaderSection({
         <div className="whitespace-nowrap text-cyanGlow">{reportReadyPercent}% report ready</div>
       </div>
 
-      <div className="ml-auto flex shrink-0 gap-2">
+      <div className="ml-auto flex min-w-0 flex-wrap gap-2">
+        <a href="#view=fusion" data-testid="open-four-views" className={buttonStyles({ variant: "secondary", size: "sm", className: "border-white/20 bg-white/10 text-white hover:bg-white/15" })}>
+          <Layers className="h-4 w-4" aria-hidden="true" /> Four views
+        </a>
         <Link href="/workspace/sena/automation" className={buttonStyles({ variant: "secondary", size: "sm", className: "border-white/20 bg-white/10 text-white hover:bg-white/15" })}>
           <Workflow className="h-4 w-4" aria-hidden="true" /> Automation
         </Link>

@@ -10,6 +10,7 @@ import {
   runEnterpriseSsoPreflightAction,
   touchEnterprisePresenceAction
 } from "./enterprise-actions";
+import { useWorkspaceOperationScope, type WorkspaceOperationScope } from "./workspace-operation-scope";
 import type {
   EnterpriseClaimEvidencePackage,
   EnterpriseCollaborationState,
@@ -29,6 +30,7 @@ export type EnterpriseCollaborationSelectedTarget = {
 } | undefined;
 
 export type EnterpriseCollaborationActionsOptions = {
+  operationScope?: WorkspaceOperationScope;
   enterpriseUserPresent: boolean;
   activeEnterpriseProjectId: string;
   workspaceRailMode: WorkspaceRailMode;
@@ -59,6 +61,7 @@ function selectedTargetKind(selected: EnterpriseCollaborationSelectedTarget) {
 }
 
 export function useEnterpriseCollaborationActions({
+  operationScope,
   enterpriseUserPresent,
   activeEnterpriseProjectId,
   workspaceRailMode,
@@ -81,7 +84,9 @@ export function useEnterpriseCollaborationActions({
   setAdjudicationCodeId,
   setAdjudicationNotesQuick
 }: EnterpriseCollaborationActionsOptions) {
+  const operations = useWorkspaceOperationScope(operationScope);
   const refreshEnterpriseCollaboration = useCallback(async (projectId = activeEnterpriseProjectId) => {
+    const isCurrent = operations.capture();
     if (!projectId) {
       setEnterpriseCollaboration(null);
       setEnterpriseClaimPackage(null);
@@ -89,14 +94,17 @@ export function useEnterpriseCollaborationActions({
     }
     try {
       const payload = await refreshEnterpriseCollaborationAction({ projectId });
+      if (!isCurrent()) return;
       setEnterpriseCollaboration(payload);
       const claimPayload = await refreshEnterpriseClaimPackageAction({ projectId }).catch(() => null);
+      if (!isCurrent()) return;
       setEnterpriseClaimPackage(claimPayload);
     } catch (error) {
+      if (!isCurrent()) return;
       setEnterpriseClaimPackage(null);
       setEnterpriseMessage(error instanceof Error ? error.message : "Could not load collaboration state.");
     }
-  }, [activeEnterpriseProjectId, setEnterpriseClaimPackage, setEnterpriseCollaboration, setEnterpriseMessage]);
+  }, [activeEnterpriseProjectId, operations, setEnterpriseClaimPackage, setEnterpriseCollaboration, setEnterpriseMessage]);
 
   const runEnterpriseSsoPreflightFromWorkspace = useCallback(async (provider?: EnterpriseSsoProvider) => {
     if (!enterpriseUserPresent) {

@@ -165,6 +165,13 @@ await switchContext.addInitScript(instrument);
 const switchPage = await switchContext.newPage();
 await switchPage.goto(url, { waitUntil: "load", timeout: 30000 });
 await switchPage.waitForSelector(SETTLED, { timeout: 30000 });
+// Cold load measures the landing figure. The seven existing warm-switch
+// benchmarks exercise the Analysis studio plots on both old and new builds.
+const studio = switchPage.getByTestId("open-analysis-studio");
+if (await studio.count()) {
+  await studio.click();
+  await switchPage.getByTestId("workspace-primary-plot").waitFor();
+}
 
 for (let run = 0; run < RUNS; run += 1) {
   for (const view of VIEWS) {

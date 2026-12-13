@@ -1,0 +1,7176 @@
+{
+ "metadata": {
+  "datasetVersion": "sena-teachers-simulated-v2",
+  "consent": {
+   "instrument": "Simulation only. No participants were recruited or observed.",
+   "date": "2026-12-12",
+   "scope": "Synthetic five-table example calibrated to the Four Views manual. No empirical or assessment use."
+  },
+  "retention": {
+   "policy": "Generated with teacher-design.ts, alternating order, seed 20261212."
+  },
+  "pseudonymization": {
+   "personIdPolicy": "opaque",
+   "rosterMapping": "not-stored"
+  },
+  "codebook": {
+   "id": "teacher-simulation",
+   "version": "v2",
+   "contentHash": "7a020418f8f0bd14b0185634328c2bf7f530a6719138a93c0514cbb6f39d9db6"
+  }
+ },
+ "people": [
+  {
+   "id": "T01",
+   "label": "Teacher A",
+   "role": "Mathematics teacher, team lead",
+   "group": "Mathematics team",
+   "initials": "TA"
+  },
+  {
+   "id": "T02",
+   "label": "Teacher B",
+   "role": "Mathematics teacher",
+   "group": "Mathematics team",
+   "initials": "TB"
+  },
+  {
+   "id": "T03",
+   "label": "Teacher C",
+   "role": "Mathematics teacher",
+   "group": "Mathematics team",
+   "initials": "TC"
+  },
+  {
+   "id": "T04",
+   "label": "Teacher D",
+   "role": "Mathematics teacher",
+   "group": "Mathematics team",
+   "initials": "TD"
+  },
+  {
+   "id": "T05",
+   "label": "Teacher E",
+   "role": "Science teacher, team lead",
+   "group": "Science team",
+   "initials": "TE"
+  },
+  {
+   "id": "T06",
+   "label": "Teacher F",
+   "role": "Science teacher",
+   "group": "Science team",
+   "initials": "TF"
+  },
+  {
+   "id": "T07",
+   "label": "Teacher G",
+   "role": "Science teacher",
+   "group": "Science team",
+   "initials": "TG"
+  },
+  {
+   "id": "T08",
+   "label": "Teacher H",
+   "role": "Science teacher",
+   "group": "Science team",
+   "initials": "TH"
+  },
+  {
+   "id": "OB1",
+   "label": "Observer 1",
+   "role": "Research mentor",
+   "group": "Observers",
+   "initials": "O1"
+  },
+  {
+   "id": "OB2",
+   "label": "Observer 2",
+   "role": "Curriculum officer",
+   "group": "Observers",
+   "initials": "O2"
+  }
+ ],
+ "codebook": [
+  {
+   "id": "question",
+   "label": "Question",
+   "family": "Inquiry",
+   "color": "#8359ca",
+   "description": "Simulated example: What would help us check the fraction strips?"
+  },
+  {
+   "id": "hypothesis",
+   "label": "Hypothesis",
+   "family": "Inquiry",
+   "color": "#9164d5",
+   "description": "Simulated example: I expect pupils to disagree about the fraction strips."
+  },
+  {
+   "id": "evidence",
+   "label": "Evidence",
+   "family": "Reasoning",
+   "color": "#2d65be",
+   "description": "Simulated example: Three notebooks show the fraction strips."
+  },
+  {
+   "id": "explanation",
+   "label": "Explanation",
+   "family": "Reasoning",
+   "color": "#127c9b",
+   "description": "Simulated example: The change of scale explains the confusion over the fraction strips."
+  },
+  {
+   "id": "critique",
+   "label": "Critique",
+   "family": "Reasoning",
+   "color": "#c45452",
+   "description": "Simulated example: This leaves out another possible reading of the fraction strips."
+  },
+  {
+   "id": "reflection",
+   "label": "Reflection",
+   "family": "Metacognition",
+   "color": "#15796b",
+   "description": "Simulated example: I had underestimated the difficulty of the fraction strips."
+  },
+  {
+   "id": "coordination",
+   "label": "Coordination",
+   "family": "Collaboration",
+   "color": "#ae631e",
+   "description": "Simulated example: I will record the responses about the fraction strips."
+  },
+  {
+   "id": "student-thinking",
+   "label": "Student Thinking",
+   "family": "Pedagogy",
+   "color": "#9b447b",
+   "description": "Simulated example: One pupil tried to draw the fraction strips before answering."
+  },
+  {
+   "id": "revision",
+   "label": "Revision",
+   "family": "Design",
+   "color": "#475ca7",
+   "description": "Simulated example: Let's add a second prompt about the fraction strips."
+  }
+ ],
+ "interactions": [
+  {
+   "source": "T04",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 2,
+   "evidence": "Simulated address to Teacher A at turn 2"
+  },
+  {
+   "source": "OB1",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 3,
+   "evidence": "Simulated address to Teacher A at turn 3"
+  },
+  {
+   "source": "T01",
+   "target": "T04",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 5,
+   "evidence": "Simulated address to Teacher D at turn 5"
+  },
+  {
+   "source": "OB1",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 8,
+   "evidence": "Simulated address to Teacher A at turn 8"
+  },
+  {
+   "source": "T01",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 9,
+   "evidence": "Simulated address to Teacher B at turn 9"
+  },
+  {
+   "source": "T02",
+   "target": "T01",
+   "weight": 4,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 10,
+   "evidence": "Simulated address to Teacher A at turn 10"
+  },
+  {
+   "source": "T01",
+   "target": "OB1",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 11,
+   "evidence": "Simulated address to Observer 1 at turn 11"
+  },
+  {
+   "source": "T04",
+   "target": "T03",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 13,
+   "evidence": "Simulated address to Teacher C at turn 13"
+  },
+  {
+   "source": "OB1",
+   "target": "T04",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 14,
+   "evidence": "Simulated address to Teacher D at turn 14"
+  },
+  {
+   "source": "T03",
+   "target": "T04",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 15,
+   "evidence": "Simulated address to Teacher D at turn 15"
+  },
+  {
+   "source": "T02",
+   "target": "T08",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 18,
+   "evidence": "Simulated address to Teacher H at turn 18"
+  },
+  {
+   "source": "T03",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 21,
+   "evidence": "Simulated address to Teacher B at turn 21"
+  },
+  {
+   "source": "T02",
+   "target": "OB1",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 22,
+   "evidence": "Simulated address to Observer 1 at turn 22"
+  },
+  {
+   "source": "OB1",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 23,
+   "evidence": "Simulated address to Teacher E at turn 23"
+  },
+  {
+   "source": "OB1",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 25,
+   "evidence": "Simulated address to Teacher E at turn 25"
+  },
+  {
+   "source": "OB2",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 28,
+   "evidence": "Simulated address to Teacher A at turn 28"
+  },
+  {
+   "source": "OB2",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 31,
+   "evidence": "Simulated address to Teacher E at turn 31"
+  },
+  {
+   "source": "T06",
+   "target": "T07",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 33,
+   "evidence": "Simulated address to Teacher G at turn 33"
+  },
+  {
+   "source": "T08",
+   "target": "T07",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 35,
+   "evidence": "Simulated address to Teacher G at turn 35"
+  },
+  {
+   "source": "T06",
+   "target": "T07",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 37,
+   "evidence": "Simulated address to Teacher G at turn 37"
+  },
+  {
+   "source": "T08",
+   "target": "T07",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 39,
+   "evidence": "Simulated address to Teacher G at turn 39"
+  },
+  {
+   "source": "T08",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 40,
+   "evidence": "Simulated address to Teacher E at turn 40"
+  },
+  {
+   "source": "T08",
+   "target": "T06",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 43,
+   "evidence": "Simulated address to Teacher F at turn 43"
+  },
+  {
+   "source": "T06",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 44,
+   "evidence": "Simulated address to Teacher E at turn 44"
+  },
+  {
+   "source": "T08",
+   "target": "OB2",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 47,
+   "evidence": "Simulated address to Observer 2 at turn 47"
+  },
+  {
+   "source": "OB2",
+   "target": "T05",
+   "weight": 3,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 48,
+   "evidence": "Simulated address to Teacher E at turn 48"
+  },
+  {
+   "source": "T06",
+   "target": "T07",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 51,
+   "evidence": "Simulated address to Teacher G at turn 51"
+  },
+  {
+   "source": "T06",
+   "target": "T07",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 53,
+   "evidence": "Simulated address to Teacher G at turn 53"
+  },
+  {
+   "source": "OB2",
+   "target": "T07",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 54,
+   "evidence": "Simulated address to Teacher G at turn 54"
+  },
+  {
+   "source": "T05",
+   "target": "T06",
+   "weight": 4,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 58,
+   "evidence": "Simulated address to Teacher F at turn 58"
+  },
+  {
+   "source": "T06",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 59,
+   "evidence": "Simulated address to Teacher B at turn 59"
+  },
+  {
+   "source": "T01",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 60,
+   "evidence": "Simulated address to Teacher B at turn 60"
+  },
+  {
+   "source": "OB1",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 61,
+   "evidence": "Simulated address to Teacher A at turn 61"
+  },
+  {
+   "source": "T01",
+   "target": "T04",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 63,
+   "evidence": "Simulated address to Teacher D at turn 63"
+  },
+  {
+   "source": "T04",
+   "target": "OB2",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 64,
+   "evidence": "Simulated address to Observer 2 at turn 64"
+  },
+  {
+   "source": "T07",
+   "target": "T08",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 66,
+   "evidence": "Simulated address to Teacher H at turn 66"
+  },
+  {
+   "source": "OB2",
+   "target": "T07",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 69,
+   "evidence": "Simulated address to Teacher G at turn 69"
+  },
+  {
+   "source": "T07",
+   "target": "T05",
+   "weight": 3,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 74,
+   "evidence": "Simulated address to Teacher E at turn 74"
+  },
+  {
+   "source": "OB2",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 78,
+   "evidence": "Simulated address to Teacher A at turn 78"
+  },
+  {
+   "source": "T05",
+   "target": "T08",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 79,
+   "evidence": "Simulated address to Teacher H at turn 79"
+  },
+  {
+   "source": "T01",
+   "target": "T03",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 80,
+   "evidence": "Simulated address to Teacher C at turn 80"
+  },
+  {
+   "source": "T03",
+   "target": "T01",
+   "weight": 3,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 81,
+   "evidence": "Simulated address to Teacher A at turn 81"
+  },
+  {
+   "source": "T05",
+   "target": "T07",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 82,
+   "evidence": "Simulated address to Teacher G at turn 82"
+  },
+  {
+   "source": "T03",
+   "target": "T07",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 84,
+   "evidence": "Simulated address to Teacher G at turn 84"
+  },
+  {
+   "source": "T01",
+   "target": "T03",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Plan",
+   "turnIndex": 85,
+   "evidence": "Simulated address to Teacher C at turn 85"
+  },
+  {
+   "source": "OB1",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 87,
+   "evidence": "Simulated address to Teacher A at turn 87"
+  },
+  {
+   "source": "T02",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 88,
+   "evidence": "Simulated address to Teacher A at turn 88"
+  },
+  {
+   "source": "T01",
+   "target": "OB1",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 89,
+   "evidence": "Simulated address to Observer 1 at turn 89"
+  },
+  {
+   "source": "OB1",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 90,
+   "evidence": "Simulated address to Teacher B at turn 90"
+  },
+  {
+   "source": "T02",
+   "target": "T03",
+   "weight": 4,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 91,
+   "evidence": "Simulated address to Teacher C at turn 91"
+  },
+  {
+   "source": "T01",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 93,
+   "evidence": "Simulated address to Teacher B at turn 93"
+  },
+  {
+   "source": "T02",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 94,
+   "evidence": "Simulated address to Teacher A at turn 94"
+  },
+  {
+   "source": "T01",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 95,
+   "evidence": "Simulated address to Teacher B at turn 95"
+  },
+  {
+   "source": "T04",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 97,
+   "evidence": "Simulated address to Teacher B at turn 97"
+  },
+  {
+   "source": "T04",
+   "target": "T03",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 98,
+   "evidence": "Simulated address to Teacher C at turn 98"
+  },
+  {
+   "source": "T03",
+   "target": "T04",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 102,
+   "evidence": "Simulated address to Teacher D at turn 102"
+  },
+  {
+   "source": "T01",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 105,
+   "evidence": "Simulated address to Teacher B at turn 105"
+  },
+  {
+   "source": "T01",
+   "target": "T04",
+   "weight": 3,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 107,
+   "evidence": "Simulated address to Teacher D at turn 107"
+  },
+  {
+   "source": "T01",
+   "target": "T04",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 111,
+   "evidence": "Simulated address to Teacher D at turn 111"
+  },
+  {
+   "source": "T05",
+   "target": "T07",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 115,
+   "evidence": "Simulated address to Teacher G at turn 115"
+  },
+  {
+   "source": "T06",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 116,
+   "evidence": "Simulated address to Teacher E at turn 116"
+  },
+  {
+   "source": "T07",
+   "target": "T06",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 117,
+   "evidence": "Simulated address to Teacher F at turn 117"
+  },
+  {
+   "source": "T07",
+   "target": "T06",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 119,
+   "evidence": "Simulated address to Teacher F at turn 119"
+  },
+  {
+   "source": "OB2",
+   "target": "OB1",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 120,
+   "evidence": "Simulated address to Observer 1 at turn 120"
+  },
+  {
+   "source": "T07",
+   "target": "T06",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 122,
+   "evidence": "Simulated address to Teacher F at turn 122"
+  },
+  {
+   "source": "T05",
+   "target": "T06",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 123,
+   "evidence": "Simulated address to Teacher F at turn 123"
+  },
+  {
+   "source": "T05",
+   "target": "T06",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 125,
+   "evidence": "Simulated address to Teacher F at turn 125"
+  },
+  {
+   "source": "OB2",
+   "target": "T08",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 126,
+   "evidence": "Simulated address to Teacher H at turn 126"
+  },
+  {
+   "source": "T06",
+   "target": "T07",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 131,
+   "evidence": "Simulated address to Teacher G at turn 131"
+  },
+  {
+   "source": "T08",
+   "target": "T06",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 132,
+   "evidence": "Simulated address to Teacher F at turn 132"
+  },
+  {
+   "source": "T07",
+   "target": "T08",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 133,
+   "evidence": "Simulated address to Teacher H at turn 133"
+  },
+  {
+   "source": "T06",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 136,
+   "evidence": "Simulated address to Teacher B at turn 136"
+  },
+  {
+   "source": "T06",
+   "target": "T07",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 139,
+   "evidence": "Simulated address to Teacher G at turn 139"
+  },
+  {
+   "source": "T05",
+   "target": "T08",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 141,
+   "evidence": "Simulated address to Teacher H at turn 141"
+  },
+  {
+   "source": "T02",
+   "target": "OB1",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 147,
+   "evidence": "Simulated address to Observer 1 at turn 147"
+  },
+  {
+   "source": "T05",
+   "target": "T08",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 149,
+   "evidence": "Simulated address to Teacher H at turn 149"
+  },
+  {
+   "source": "T08",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 150,
+   "evidence": "Simulated address to Teacher E at turn 150"
+  },
+  {
+   "source": "T05",
+   "target": "OB1",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 152,
+   "evidence": "Simulated address to Observer 1 at turn 152"
+  },
+  {
+   "source": "OB2",
+   "target": "T08",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 154,
+   "evidence": "Simulated address to Teacher H at turn 154"
+  },
+  {
+   "source": "T03",
+   "target": "T07",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 155,
+   "evidence": "Simulated address to Teacher G at turn 155"
+  },
+  {
+   "source": "T01",
+   "target": "T03",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 157,
+   "evidence": "Simulated address to Teacher C at turn 157"
+  },
+  {
+   "source": "T08",
+   "target": "T03",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 158,
+   "evidence": "Simulated address to Teacher C at turn 158"
+  },
+  {
+   "source": "T07",
+   "target": "T08",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 159,
+   "evidence": "Simulated address to Teacher H at turn 159"
+  },
+  {
+   "source": "T05",
+   "target": "OB1",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 162,
+   "evidence": "Simulated address to Observer 1 at turn 162"
+  },
+  {
+   "source": "T03",
+   "target": "T01",
+   "weight": 6,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 163,
+   "evidence": "Simulated address to Teacher A at turn 163"
+  },
+  {
+   "source": "T05",
+   "target": "T07",
+   "weight": 5,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 166,
+   "evidence": "Simulated address to Teacher G at turn 166"
+  },
+  {
+   "source": "T07",
+   "target": "T05",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Teach",
+   "turnIndex": 170,
+   "evidence": "Simulated address to Teacher E at turn 170"
+  },
+  {
+   "source": "T02",
+   "target": "T03",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 173,
+   "evidence": "Simulated address to Teacher C at turn 173"
+  },
+  {
+   "source": "OB1",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 174,
+   "evidence": "Simulated address to Teacher E at turn 174"
+  },
+  {
+   "source": "T03",
+   "target": "T04",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 175,
+   "evidence": "Simulated address to Teacher D at turn 175"
+  },
+  {
+   "source": "T02",
+   "target": "T04",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 176,
+   "evidence": "Simulated address to Teacher D at turn 176"
+  },
+  {
+   "source": "T03",
+   "target": "T04",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 180,
+   "evidence": "Simulated address to Teacher D at turn 180"
+  },
+  {
+   "source": "T01",
+   "target": "T02",
+   "weight": 3,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 183,
+   "evidence": "Simulated address to Teacher B at turn 183"
+  },
+  {
+   "source": "OB2",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 184,
+   "evidence": "Simulated address to Teacher A at turn 184"
+  },
+  {
+   "source": "T01",
+   "target": "T03",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 186,
+   "evidence": "Simulated address to Teacher C at turn 186"
+  },
+  {
+   "source": "OB1",
+   "target": "T03",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 193,
+   "evidence": "Simulated address to Teacher C at turn 193"
+  },
+  {
+   "source": "T03",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 194,
+   "evidence": "Simulated address to Teacher B at turn 194"
+  },
+  {
+   "source": "T01",
+   "target": "T04",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 195,
+   "evidence": "Simulated address to Teacher D at turn 195"
+  },
+  {
+   "source": "OB1",
+   "target": "T03",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 197,
+   "evidence": "Simulated address to Teacher C at turn 197"
+  },
+  {
+   "source": "T01",
+   "target": "T04",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 198,
+   "evidence": "Simulated address to Teacher D at turn 198"
+  },
+  {
+   "source": "T04",
+   "target": "OB1",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 199,
+   "evidence": "Simulated address to Observer 1 at turn 199"
+  },
+  {
+   "source": "OB1",
+   "target": "T04",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 200,
+   "evidence": "Simulated address to Teacher D at turn 200"
+  },
+  {
+   "source": "T08",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 204,
+   "evidence": "Simulated address to Teacher E at turn 204"
+  },
+  {
+   "source": "T05",
+   "target": "T07",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 205,
+   "evidence": "Simulated address to Teacher G at turn 205"
+  },
+  {
+   "source": "T08",
+   "target": "T06",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 207,
+   "evidence": "Simulated address to Teacher F at turn 207"
+  },
+  {
+   "source": "OB2",
+   "target": "T06",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 209,
+   "evidence": "Simulated address to Teacher F at turn 209"
+  },
+  {
+   "source": "T08",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 212,
+   "evidence": "Simulated address to Teacher E at turn 212"
+  },
+  {
+   "source": "T05",
+   "target": "T07",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 215,
+   "evidence": "Simulated address to Teacher G at turn 215"
+  },
+  {
+   "source": "T08",
+   "target": "T05",
+   "weight": 3,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 216,
+   "evidence": "Simulated address to Teacher E at turn 216"
+  },
+  {
+   "source": "T05",
+   "target": "T07",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 219,
+   "evidence": "Simulated address to Teacher G at turn 219"
+  },
+  {
+   "source": "T07",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 222,
+   "evidence": "Simulated address to Teacher E at turn 222"
+  },
+  {
+   "source": "T05",
+   "target": "T08",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 225,
+   "evidence": "Simulated address to Teacher H at turn 225"
+  },
+  {
+   "source": "T06",
+   "target": "OB2",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 226,
+   "evidence": "Simulated address to Observer 2 at turn 226"
+  },
+  {
+   "source": "T08",
+   "target": "T05",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 228,
+   "evidence": "Simulated address to Teacher E at turn 228"
+  },
+  {
+   "source": "T07",
+   "target": "T08",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 233,
+   "evidence": "Simulated address to Teacher H at turn 233"
+  },
+  {
+   "source": "T07",
+   "target": "T06",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 235,
+   "evidence": "Simulated address to Teacher F at turn 235"
+  },
+  {
+   "source": "T08",
+   "target": "T07",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 238,
+   "evidence": "Simulated address to Teacher G at turn 238"
+  },
+  {
+   "source": "T06",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 240,
+   "evidence": "Simulated address to Teacher B at turn 240"
+  },
+  {
+   "source": "T07",
+   "target": "T08",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 241,
+   "evidence": "Simulated address to Teacher H at turn 241"
+  },
+  {
+   "source": "T04",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 245,
+   "evidence": "Simulated address to Teacher A at turn 245"
+  },
+  {
+   "source": "T01",
+   "target": "OB1",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 248,
+   "evidence": "Simulated address to Observer 1 at turn 248"
+  },
+  {
+   "source": "T08",
+   "target": "T03",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 249,
+   "evidence": "Simulated address to Teacher C at turn 249"
+  },
+  {
+   "source": "OB2",
+   "target": "T08",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 250,
+   "evidence": "Simulated address to Teacher H at turn 250"
+  },
+  {
+   "source": "OB1",
+   "target": "T02",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 251,
+   "evidence": "Simulated address to Teacher B at turn 251"
+  },
+  {
+   "source": "OB2",
+   "target": "T01",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 252,
+   "evidence": "Simulated address to Teacher A at turn 252"
+  },
+  {
+   "source": "T03",
+   "target": "T01",
+   "weight": 5,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 254,
+   "evidence": "Simulated address to Teacher A at turn 254"
+  },
+  {
+   "source": "T01",
+   "target": "T03",
+   "weight": 2,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 255,
+   "evidence": "Simulated address to Teacher C at turn 255"
+  },
+  {
+   "source": "T05",
+   "target": "OB1",
+   "weight": 1,
+   "channel": "simulated-address",
+   "stage": "Reflect",
+   "turnIndex": 260,
+   "evidence": "Simulated address to Observer 1 at turn 260"
+  }
+ ],
+ "utterances": [
+  {
+   "id": "utterance-1",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 1,
+   "text": "A second example might change how they interpret the fraction strips."
+  },
+  {
+   "id": "utterance-2",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 2,
+   "text": "What would help us check the fraction strips?"
+  },
+  {
+   "id": "utterance-3",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 3,
+   "text": "Can you lead the discussion about the fraction strips while I take notes? One pupil tried to draw the fraction strips before answering."
+  },
+  {
+   "id": "utterance-4",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 4,
+   "text": "What would help us check the fraction strips?"
+  },
+  {
+   "id": "utterance-5",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 5,
+   "text": "What did the class notice about the fraction strips?"
+  },
+  {
+   "id": "utterance-6",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 6,
+   "text": "I will record the responses about the equal parts."
+  },
+  {
+   "id": "utterance-7",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 7,
+   "text": "A second example might change how they interpret the equal parts."
+  },
+  {
+   "id": "utterance-8",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 8,
+   "text": "A second example might change how they interpret the equal parts. The comparison works because both groups can see the equal parts. Can you lead the discussion about the equal parts while I take notes?"
+  },
+  {
+   "id": "utterance-9",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 9,
+   "text": "How should we introduce the equal parts? A second example might change how they interpret the equal parts."
+  },
+  {
+   "id": "utterance-10",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 10,
+   "text": "I expect pupils to disagree about the equal parts."
+  },
+  {
+   "id": "utterance-11",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 11,
+   "text": "A second example might change how they interpret the equal parts. Can you lead the discussion about the equal parts while I take notes?"
+  },
+  {
+   "id": "utterance-12",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 12,
+   "text": "What would help us check the number line? I expect pupils to disagree about the number line."
+  },
+  {
+   "id": "utterance-13",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 13,
+   "text": "Can you lead the discussion about the number line while I take notes?"
+  },
+  {
+   "id": "utterance-14",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 14,
+   "text": "A second example might change how they interpret the number line. The comparison works because both groups can see the number line."
+  },
+  {
+   "id": "utterance-15",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 15,
+   "text": "How should we introduce the number line? A second example might change how they interpret the number line."
+  },
+  {
+   "id": "utterance-16",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 16,
+   "text": "I expect pupils to disagree about the number line. I will record the responses about the number line."
+  },
+  {
+   "id": "utterance-17",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 17,
+   "text": "A second example might change how they interpret the ratio table."
+  },
+  {
+   "id": "utterance-18",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 18,
+   "text": "The change of scale explains the confusion over the ratio table. One pupil tried to draw the ratio table before answering."
+  },
+  {
+   "id": "utterance-19",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 19,
+   "text": "I expect pupils to disagree about the ratio table. The pair at the back reasoned aloud about the ratio table."
+  },
+  {
+   "id": "utterance-20",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 20,
+   "text": "A second example might change how they interpret the ratio table. The change of scale explains the confusion over the ratio table."
+  },
+  {
+   "id": "utterance-21",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 21,
+   "text": "One pupil tried to draw the ratio table before answering."
+  },
+  {
+   "id": "utterance-22",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 22,
+   "text": "One answer alone cannot settle the question about the final estimate. The pair at the back reasoned aloud about the final estimate."
+  },
+  {
+   "id": "utterance-23",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 23,
+   "text": "What would help us check the final estimate? A second example might change how they interpret the final estimate."
+  },
+  {
+   "id": "utterance-24",
+   "personId": "T08",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 24,
+   "text": "Looking back, we moved too quickly past the final estimate."
+  },
+  {
+   "id": "utterance-25",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 25,
+   "text": "How should we introduce the final estimate? I expect pupils to disagree about the final estimate."
+  },
+  {
+   "id": "utterance-26",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 26,
+   "text": "What would help us check the final estimate? A second example might change how they interpret the final estimate."
+  },
+  {
+   "id": "utterance-27",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 27,
+   "text": "A second example might change how they interpret the first reading. Can you lead the discussion about the first reading while I take notes?"
+  },
+  {
+   "id": "utterance-28",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 28,
+   "text": "The change of scale explains the confusion over the first reading."
+  },
+  {
+   "id": "utterance-29",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 29,
+   "text": "I expect pupils to disagree about the first reading. Can you lead the discussion about the first reading while I take notes?"
+  },
+  {
+   "id": "utterance-30",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 30,
+   "text": "Can you lead the discussion about the first reading while I take notes?"
+  },
+  {
+   "id": "utterance-31",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 31,
+   "text": "I will record the responses about the first reading. One pupil tried to draw the first reading before answering."
+  },
+  {
+   "id": "utterance-32",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 32,
+   "text": "Can you lead the discussion about the first reading while I take notes?"
+  },
+  {
+   "id": "utterance-33",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 33,
+   "text": "What would help us check the size of the sample? Our observation notes mention the size of the sample twice."
+  },
+  {
+   "id": "utterance-34",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 34,
+   "text": "A second example might change how they interpret the size of the sample."
+  },
+  {
+   "id": "utterance-35",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 35,
+   "text": "One answer alone cannot settle the question about the size of the sample. The pair at the back reasoned aloud about the size of the sample."
+  },
+  {
+   "id": "utterance-36",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 36,
+   "text": "A second example might change how they interpret the size of the sample."
+  },
+  {
+   "id": "utterance-37",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 37,
+   "text": "The comparison works because both groups can see the size of the sample."
+  },
+  {
+   "id": "utterance-38",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 38,
+   "text": "I expect pupils to disagree about the size of the sample. The comparison works because both groups can see the size of the sample."
+  },
+  {
+   "id": "utterance-39",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 39,
+   "text": "What would help us check the size of the sample? I will record the responses about the size of the sample."
+  },
+  {
+   "id": "utterance-40",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 40,
+   "text": "What did the class notice about the change in temperature?"
+  },
+  {
+   "id": "utterance-41",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 41,
+   "text": "Our observation notes mention the change in temperature twice. Can you lead the discussion about the change in temperature while I take notes?"
+  },
+  {
+   "id": "utterance-42",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 42,
+   "text": "What would help us check the change in temperature? I expect pupils to disagree about the change in temperature."
+  },
+  {
+   "id": "utterance-43",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 43,
+   "text": "I expect pupils to disagree about the change in temperature. Can you lead the discussion about the change in temperature while I take notes?"
+  },
+  {
+   "id": "utterance-44",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 44,
+   "text": "What did the class notice about the change in temperature?"
+  },
+  {
+   "id": "utterance-45",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 45,
+   "text": "A second example might change how they interpret the control group. One answer alone cannot settle the question about the control group."
+  },
+  {
+   "id": "utterance-46",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 46,
+   "text": "I will record the responses about the control group."
+  },
+  {
+   "id": "utterance-47",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 47,
+   "text": "One answer alone cannot settle the question about the control group. Can you lead the discussion about the control group while I take notes?"
+  },
+  {
+   "id": "utterance-48",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 48,
+   "text": "What did the class notice about the control group? I expect pupils to disagree about the control group."
+  },
+  {
+   "id": "utterance-49",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 49,
+   "text": "How should we introduce the control group? Can you lead the discussion about the control group while I take notes?"
+  },
+  {
+   "id": "utterance-50",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 50,
+   "text": "How should we introduce the second trial? I expect pupils to disagree about the second trial."
+  },
+  {
+   "id": "utterance-51",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 51,
+   "text": "How should we introduce the second trial?"
+  },
+  {
+   "id": "utterance-52",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 52,
+   "text": "The pair at the back reasoned aloud about the second trial."
+  },
+  {
+   "id": "utterance-53",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 53,
+   "text": "What did the class notice about the second trial?"
+  },
+  {
+   "id": "utterance-54",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 54,
+   "text": "What did the class notice about the second trial? Can you lead the discussion about the second trial while I take notes?"
+  },
+  {
+   "id": "utterance-55",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 55,
+   "text": "The change of scale explains the confusion over the shared graph. I will record the responses about the shared graph."
+  },
+  {
+   "id": "utterance-56",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 56,
+   "text": "What did the class notice about the shared graph? A second example might change how they interpret the shared graph."
+  },
+  {
+   "id": "utterance-57",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 57,
+   "text": "We have two different responses about the shared graph. This leaves out another possible reading of the shared graph."
+  },
+  {
+   "id": "utterance-58",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 58,
+   "text": "The change of scale explains the confusion over the shared graph. Can you lead the discussion about the shared graph while I take notes?"
+  },
+  {
+   "id": "utterance-59",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 59,
+   "text": "One pupil tried to draw the shared graph before answering."
+  },
+  {
+   "id": "utterance-60",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 60,
+   "text": "How should we introduce the shared graph? A second example might change how they interpret the shared graph."
+  },
+  {
+   "id": "utterance-61",
+   "personId": "OB1",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 61,
+   "text": "A second example might change how they interpret the units on the axes. Three notebooks show the units on the axes. I will record the responses about the units on the axes."
+  },
+  {
+   "id": "utterance-62",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 62,
+   "text": "I expect pupils to disagree about the units on the axes. We have two different responses about the units on the axes."
+  },
+  {
+   "id": "utterance-63",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 63,
+   "text": "I expect pupils to disagree about the units on the axes. We have two different responses about the units on the axes."
+  },
+  {
+   "id": "utterance-64",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 64,
+   "text": "Our observation notes mention the units on the axes twice."
+  },
+  {
+   "id": "utterance-65",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 65,
+   "text": "I will record the responses about the units on the axes."
+  },
+  {
+   "id": "utterance-66",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 66,
+   "text": "How should we introduce the surprising result?"
+  },
+  {
+   "id": "utterance-67",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 67,
+   "text": "Can you lead the discussion about the surprising result while I take notes?"
+  },
+  {
+   "id": "utterance-68",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 68,
+   "text": "The change of scale explains the confusion over the surprising result."
+  },
+  {
+   "id": "utterance-69",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 69,
+   "text": "Can you lead the discussion about the surprising result while I take notes?"
+  },
+  {
+   "id": "utterance-70",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 70,
+   "text": "What would help us check the surprising result?"
+  },
+  {
+   "id": "utterance-71",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 71,
+   "text": "The change of scale explains the confusion over the surprising result. One pupil tried to draw the surprising result before answering."
+  },
+  {
+   "id": "utterance-72",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 72,
+   "text": "What did the class notice about the surprising result? I will record the responses about the surprising result."
+  },
+  {
+   "id": "utterance-73",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 73,
+   "text": "What did the class notice about the written prediction? Can you lead the discussion about the written prediction while I take notes?"
+  },
+  {
+   "id": "utterance-74",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 74,
+   "text": "How should we introduce the written prediction? One pupil tried to draw the written prediction before answering."
+  },
+  {
+   "id": "utterance-75",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 75,
+   "text": "What did the class notice about the written prediction? Can you lead the discussion about the written prediction while I take notes?"
+  },
+  {
+   "id": "utterance-76",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 76,
+   "text": "I expect pupils to disagree about the written prediction. Can you lead the discussion about the written prediction while I take notes?"
+  },
+  {
+   "id": "utterance-77",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 77,
+   "text": "A second example might change how they interpret the written prediction."
+  },
+  {
+   "id": "utterance-78",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 78,
+   "text": "I expect pupils to disagree about the written prediction. I will record the responses about the written prediction."
+  },
+  {
+   "id": "utterance-79",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 79,
+   "text": "A second example might change how they interpret the written prediction."
+  },
+  {
+   "id": "utterance-80",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 80,
+   "text": "What did the class notice about the exit question? Can you lead the discussion about the exit question while I take notes?"
+  },
+  {
+   "id": "utterance-81",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 81,
+   "text": "What would help us check the exit question?"
+  },
+  {
+   "id": "utterance-82",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 82,
+   "text": "What would help us check the exit question? I expect pupils to disagree about the exit question."
+  },
+  {
+   "id": "utterance-83",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 83,
+   "text": "One answer alone cannot settle the question about the exit question."
+  },
+  {
+   "id": "utterance-84",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 84,
+   "text": "How should we introduce the exit question?"
+  },
+  {
+   "id": "utterance-85",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 85,
+   "text": "What did the class notice about the exit question? I will record the responses about the exit question."
+  },
+  {
+   "id": "utterance-86",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 86,
+   "text": "We have two different responses about the fraction strips."
+  },
+  {
+   "id": "utterance-87",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 87,
+   "text": "What would help us check the fraction strips? The pair at the back reasoned aloud about the fraction strips."
+  },
+  {
+   "id": "utterance-88",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 88,
+   "text": "Our observation notes mention the fraction strips twice."
+  },
+  {
+   "id": "utterance-89",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 89,
+   "text": "How should we introduce the fraction strips? Looking back, we moved too quickly past the fraction strips."
+  },
+  {
+   "id": "utterance-90",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 90,
+   "text": "What would help us check the fraction strips? Three notebooks show the fraction strips."
+  },
+  {
+   "id": "utterance-91",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 91,
+   "text": "The comparison works because both groups can see the equal parts. The pair at the back reasoned aloud about the equal parts."
+  },
+  {
+   "id": "utterance-92",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 92,
+   "text": "Three notebooks show the equal parts. The pair at the back reasoned aloud about the equal parts."
+  },
+  {
+   "id": "utterance-93",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 93,
+   "text": "Three notebooks show the equal parts."
+  },
+  {
+   "id": "utterance-94",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 94,
+   "text": "One answer alone cannot settle the question about the equal parts."
+  },
+  {
+   "id": "utterance-95",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 95,
+   "text": "We have two different responses about the equal parts."
+  },
+  {
+   "id": "utterance-96",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 96,
+   "text": "Three notebooks show the equal parts. The pair at the back reasoned aloud about the equal parts."
+  },
+  {
+   "id": "utterance-97",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 97,
+   "text": "Three notebooks show the equal parts. Let's add a second prompt about the equal parts."
+  },
+  {
+   "id": "utterance-98",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 98,
+   "text": "What would help us check the number line? Our observation notes mention the number line twice."
+  },
+  {
+   "id": "utterance-99",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 99,
+   "text": "The comparison works because both groups can see the number line. One pupil tried to draw the number line before answering."
+  },
+  {
+   "id": "utterance-100",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 100,
+   "text": "The change of scale explains the confusion over the number line."
+  },
+  {
+   "id": "utterance-101",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 101,
+   "text": "The change of scale explains the confusion over the number line."
+  },
+  {
+   "id": "utterance-102",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 102,
+   "text": "The change of scale explains the confusion over the number line."
+  },
+  {
+   "id": "utterance-103",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 103,
+   "text": "The change of scale explains the confusion over the number line. One pupil tried to draw the number line before answering."
+  },
+  {
+   "id": "utterance-104",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 104,
+   "text": "The pair at the back reasoned aloud about the ratio table."
+  },
+  {
+   "id": "utterance-105",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 105,
+   "text": "The change of scale explains the confusion over the ratio table. One pupil tried to draw the ratio table before answering."
+  },
+  {
+   "id": "utterance-106",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 106,
+   "text": "We have two different responses about the ratio table. One pupil tried to draw the ratio table before answering."
+  },
+  {
+   "id": "utterance-107",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 107,
+   "text": "The comparison works because both groups can see the ratio table. One pupil tried to draw the ratio table before answering."
+  },
+  {
+   "id": "utterance-108",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 108,
+   "text": "I expect pupils to disagree about the ratio table. One pupil tried to draw the ratio table before answering."
+  },
+  {
+   "id": "utterance-109",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 109,
+   "text": "One answer alone cannot settle the question about the final estimate. The pair at the back reasoned aloud about the final estimate."
+  },
+  {
+   "id": "utterance-110",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 110,
+   "text": "One pupil tried to draw the final estimate before answering."
+  },
+  {
+   "id": "utterance-111",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 111,
+   "text": "What did the class notice about the final estimate? We have two different responses about the final estimate."
+  },
+  {
+   "id": "utterance-112",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 112,
+   "text": "This leaves out another possible reading of the final estimate. One pupil tried to draw the final estimate before answering."
+  },
+  {
+   "id": "utterance-113",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 113,
+   "text": "The pair at the back reasoned aloud about the final estimate."
+  },
+  {
+   "id": "utterance-114",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 114,
+   "text": "We have two different responses about the first reading. The change of scale explains the confusion over the first reading."
+  },
+  {
+   "id": "utterance-115",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 115,
+   "text": "One pupil tried to draw the first reading before answering."
+  },
+  {
+   "id": "utterance-116",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 116,
+   "text": "We have two different responses about the first reading. The change of scale explains the confusion over the first reading."
+  },
+  {
+   "id": "utterance-117",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 117,
+   "text": "Can you lead the discussion about the first reading while I take notes?"
+  },
+  {
+   "id": "utterance-118",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 118,
+   "text": "Our observation notes mention the first reading twice."
+  },
+  {
+   "id": "utterance-119",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 119,
+   "text": "What did the class notice about the first reading? Our observation notes mention the first reading twice."
+  },
+  {
+   "id": "utterance-120",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 120,
+   "text": "Three notebooks show the first reading. I had underestimated the difficulty of the first reading."
+  },
+  {
+   "id": "utterance-121",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 121,
+   "text": "The change of scale explains the confusion over the size of the sample."
+  },
+  {
+   "id": "utterance-122",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 122,
+   "text": "Our observation notes mention the size of the sample twice."
+  },
+  {
+   "id": "utterance-123",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 123,
+   "text": "The pair at the back reasoned aloud about the size of the sample."
+  },
+  {
+   "id": "utterance-124",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 124,
+   "text": "Three notebooks show the size of the sample."
+  },
+  {
+   "id": "utterance-125",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 125,
+   "text": "Our observation notes mention the size of the sample twice."
+  },
+  {
+   "id": "utterance-126",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 126,
+   "text": "The pair at the back reasoned aloud about the change in temperature."
+  },
+  {
+   "id": "utterance-127",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 127,
+   "text": "The change of scale explains the confusion over the change in temperature. The pair at the back reasoned aloud about the change in temperature."
+  },
+  {
+   "id": "utterance-128",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 128,
+   "text": "The pair at the back reasoned aloud about the change in temperature."
+  },
+  {
+   "id": "utterance-129",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 129,
+   "text": "Our observation notes mention the change in temperature twice. The pair at the back reasoned aloud about the change in temperature."
+  },
+  {
+   "id": "utterance-130",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 130,
+   "text": "The comparison works because both groups can see the change in temperature. One pupil tried to draw the change in temperature before answering."
+  },
+  {
+   "id": "utterance-131",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 131,
+   "text": "Three notebooks show the control group."
+  },
+  {
+   "id": "utterance-132",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 132,
+   "text": "Three notebooks show the control group."
+  },
+  {
+   "id": "utterance-133",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 133,
+   "text": "Our observation notes mention the control group twice."
+  },
+  {
+   "id": "utterance-134",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 134,
+   "text": "We have two different responses about the control group."
+  },
+  {
+   "id": "utterance-135",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 135,
+   "text": "The pair at the back reasoned aloud about the control group."
+  },
+  {
+   "id": "utterance-136",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 136,
+   "text": "What would help us check the second trial? The comparison works because both groups can see the second trial."
+  },
+  {
+   "id": "utterance-137",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 137,
+   "text": "The pair at the back reasoned aloud about the second trial."
+  },
+  {
+   "id": "utterance-138",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 138,
+   "text": "What did the class notice about the second trial? The pair at the back reasoned aloud about the second trial."
+  },
+  {
+   "id": "utterance-139",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 139,
+   "text": "We have two different responses about the second trial. The pair at the back reasoned aloud about the second trial."
+  },
+  {
+   "id": "utterance-140",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 140,
+   "text": "How should we introduce the second trial? The pair at the back reasoned aloud about the second trial."
+  },
+  {
+   "id": "utterance-141",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 141,
+   "text": "We have two different responses about the shared graph. One answer alone cannot settle the question about the shared graph."
+  },
+  {
+   "id": "utterance-142",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 142,
+   "text": "Three notebooks show the shared graph. The change of scale explains the confusion over the shared graph."
+  },
+  {
+   "id": "utterance-143",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 143,
+   "text": "Three notebooks show the shared graph. Let's add a second prompt about the shared graph."
+  },
+  {
+   "id": "utterance-144",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 144,
+   "text": "The comparison works because both groups can see the shared graph. The pair at the back reasoned aloud about the shared graph."
+  },
+  {
+   "id": "utterance-145",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 145,
+   "text": "We have two different responses about the shared graph. One answer alone cannot settle the question about the shared graph."
+  },
+  {
+   "id": "utterance-146",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 146,
+   "text": "One pupil tried to draw the shared graph before answering."
+  },
+  {
+   "id": "utterance-147",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 147,
+   "text": "Our observation notes mention the units on the axes twice. This leaves out another possible reading of the units on the axes."
+  },
+  {
+   "id": "utterance-148",
+   "personId": "OB1",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 148,
+   "text": "What did the class notice about the units on the axes? The change of scale explains the confusion over the units on the axes."
+  },
+  {
+   "id": "utterance-149",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 149,
+   "text": "One pupil tried to draw the units on the axes before answering."
+  },
+  {
+   "id": "utterance-150",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 150,
+   "text": "We have two different responses about the units on the axes."
+  },
+  {
+   "id": "utterance-151",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 151,
+   "text": "One pupil tried to draw the units on the axes before answering."
+  },
+  {
+   "id": "utterance-152",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 152,
+   "text": "The pair at the back reasoned aloud about the units on the axes."
+  },
+  {
+   "id": "utterance-153",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 153,
+   "text": "The change of scale explains the confusion over the units on the axes. The pair at the back reasoned aloud about the units on the axes."
+  },
+  {
+   "id": "utterance-154",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 154,
+   "text": "Our observation notes mention the surprising result twice."
+  },
+  {
+   "id": "utterance-155",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 155,
+   "text": "We have two different responses about the surprising result. One pupil tried to draw the surprising result before answering."
+  },
+  {
+   "id": "utterance-156",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 156,
+   "text": "Three notebooks show the surprising result."
+  },
+  {
+   "id": "utterance-157",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 157,
+   "text": "We have two different responses about the surprising result. Can you lead the discussion about the surprising result while I take notes?"
+  },
+  {
+   "id": "utterance-158",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 158,
+   "text": "A second example might change how they interpret the surprising result."
+  },
+  {
+   "id": "utterance-159",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 159,
+   "text": "A second example might change how they interpret the surprising result."
+  },
+  {
+   "id": "utterance-160",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 160,
+   "text": "One pupil tried to draw the surprising result before answering."
+  },
+  {
+   "id": "utterance-161",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 161,
+   "text": "Three notebooks show the written prediction."
+  },
+  {
+   "id": "utterance-162",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 162,
+   "text": "What would help us check the written prediction?"
+  },
+  {
+   "id": "utterance-163",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 163,
+   "text": "The pair at the back reasoned aloud about the written prediction."
+  },
+  {
+   "id": "utterance-164",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 164,
+   "text": "What did the class notice about the written prediction?"
+  },
+  {
+   "id": "utterance-165",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 165,
+   "text": "Three notebooks show the written prediction."
+  },
+  {
+   "id": "utterance-166",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 166,
+   "text": "We have two different responses about the exit question. The pair at the back reasoned aloud about the exit question."
+  },
+  {
+   "id": "utterance-167",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 167,
+   "text": "How should we introduce the exit question? One pupil tried to draw the exit question before answering."
+  },
+  {
+   "id": "utterance-168",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 168,
+   "text": "Three notebooks show the exit question. The pair at the back reasoned aloud about the exit question."
+  },
+  {
+   "id": "utterance-169",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 169,
+   "text": "Our observation notes mention the exit question twice. The comparison works because both groups can see the exit question."
+  },
+  {
+   "id": "utterance-170",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 170,
+   "text": "How should we introduce the exit question? One pupil tried to draw the exit question before answering."
+  },
+  {
+   "id": "utterance-171",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 171,
+   "text": "Our observation notes mention the exit question twice. The comparison works because both groups can see the exit question."
+  },
+  {
+   "id": "utterance-172",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 172,
+   "text": "This leaves out another possible reading of the fraction strips."
+  },
+  {
+   "id": "utterance-173",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 173,
+   "text": "This leaves out another possible reading of the fraction strips. Looking back, we moved too quickly past the fraction strips."
+  },
+  {
+   "id": "utterance-174",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 174,
+   "text": "Looking back, we moved too quickly past the fraction strips."
+  },
+  {
+   "id": "utterance-175",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 175,
+   "text": "I expect pupils to disagree about the fraction strips. One answer alone cannot settle the question about the fraction strips."
+  },
+  {
+   "id": "utterance-176",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 176,
+   "text": "The comparison works because both groups can see the fraction strips. Let's add a second prompt about the fraction strips."
+  },
+  {
+   "id": "utterance-177",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 177,
+   "text": "A second example might change how they interpret the fraction strips. One answer alone cannot settle the question about the fraction strips. We should allow more time for the fraction strips in the next lesson."
+  },
+  {
+   "id": "utterance-178",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 178,
+   "text": "Let's add a second prompt about the equal parts."
+  },
+  {
+   "id": "utterance-179",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 179,
+   "text": "I had underestimated the difficulty of the equal parts. Let's add a second prompt about the equal parts."
+  },
+  {
+   "id": "utterance-180",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 180,
+   "text": "Three notebooks show the equal parts."
+  },
+  {
+   "id": "utterance-181",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 181,
+   "text": "We should allow more time for the equal parts in the next lesson."
+  },
+  {
+   "id": "utterance-182",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 182,
+   "text": "A second example might change how they interpret the equal parts. I had underestimated the difficulty of the equal parts."
+  },
+  {
+   "id": "utterance-183",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 183,
+   "text": "We should allow more time for the number line in the next lesson."
+  },
+  {
+   "id": "utterance-184",
+   "personId": "OB2",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 184,
+   "text": "What did the class notice about the number line?"
+  },
+  {
+   "id": "utterance-185",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 185,
+   "text": "We have two different responses about the number line. Looking back, we moved too quickly past the number line."
+  },
+  {
+   "id": "utterance-186",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 186,
+   "text": "The pair at the back reasoned aloud about the number line. Let's add a second prompt about the number line."
+  },
+  {
+   "id": "utterance-187",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 187,
+   "text": "The change of scale explains the confusion over the number line. Looking back, we moved too quickly past the number line."
+  },
+  {
+   "id": "utterance-188",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 188,
+   "text": "I had underestimated the difficulty of the number line."
+  },
+  {
+   "id": "utterance-189",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 189,
+   "text": "A second example might change how they interpret the ratio table. This leaves out another possible reading of the ratio table. I had underestimated the difficulty of the ratio table."
+  },
+  {
+   "id": "utterance-190",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 190,
+   "text": "Our observation notes mention the ratio table twice."
+  },
+  {
+   "id": "utterance-191",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 191,
+   "text": "This leaves out another possible reading of the ratio table."
+  },
+  {
+   "id": "utterance-192",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 192,
+   "text": "I expect pupils to disagree about the ratio table. This leaves out another possible reading of the ratio table."
+  },
+  {
+   "id": "utterance-193",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 193,
+   "text": "This leaves out another possible reading of the ratio table."
+  },
+  {
+   "id": "utterance-194",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 194,
+   "text": "One answer alone cannot settle the question about the ratio table. Let's add a second prompt about the ratio table."
+  },
+  {
+   "id": "utterance-195",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 195,
+   "text": "This leaves out another possible reading of the final estimate. Looking back, we moved too quickly past the final estimate."
+  },
+  {
+   "id": "utterance-196",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 196,
+   "text": "This leaves out another possible reading of the final estimate. I had underestimated the difficulty of the final estimate."
+  },
+  {
+   "id": "utterance-197",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 197,
+   "text": "One answer alone cannot settle the question about the final estimate. One pupil tried to draw the final estimate before answering."
+  },
+  {
+   "id": "utterance-198",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 198,
+   "text": "What would help us check the final estimate? I had underestimated the difficulty of the final estimate."
+  },
+  {
+   "id": "utterance-199",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 199,
+   "text": "This leaves out another possible reading of the final estimate. Looking back, we moved too quickly past the final estimate."
+  },
+  {
+   "id": "utterance-200",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 200,
+   "text": "The comparison works because both groups can see the final estimate. We should allow more time for the final estimate in the next lesson."
+  },
+  {
+   "id": "utterance-201",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 201,
+   "text": "One answer alone cannot settle the question about the final estimate."
+  },
+  {
+   "id": "utterance-202",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 202,
+   "text": "We should allow more time for the first reading in the next lesson."
+  },
+  {
+   "id": "utterance-203",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 203,
+   "text": "What would help us check the first reading?"
+  },
+  {
+   "id": "utterance-204",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 204,
+   "text": "We should allow more time for the first reading in the next lesson."
+  },
+  {
+   "id": "utterance-205",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 205,
+   "text": "We have two different responses about the first reading. Looking back, we moved too quickly past the first reading."
+  },
+  {
+   "id": "utterance-206",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 206,
+   "text": "We have two different responses about the first reading. One answer alone cannot settle the question about the first reading."
+  },
+  {
+   "id": "utterance-207",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 207,
+   "text": "One pupil tried to draw the size of the sample before answering."
+  },
+  {
+   "id": "utterance-208",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 208,
+   "text": "The comparison works because both groups can see the size of the sample."
+  },
+  {
+   "id": "utterance-209",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 209,
+   "text": "Three notebooks show the size of the sample."
+  },
+  {
+   "id": "utterance-210",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 210,
+   "text": "The change of scale explains the confusion over the size of the sample. I will record the responses about the size of the sample."
+  },
+  {
+   "id": "utterance-211",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 211,
+   "text": "The change of scale explains the confusion over the size of the sample. This leaves out another possible reading of the size of the sample."
+  },
+  {
+   "id": "utterance-212",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 212,
+   "text": "The pair at the back reasoned aloud about the size of the sample."
+  },
+  {
+   "id": "utterance-213",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 213,
+   "text": "We should allow more time for the change in temperature in the next lesson."
+  },
+  {
+   "id": "utterance-214",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 214,
+   "text": "I had underestimated the difficulty of the change in temperature."
+  },
+  {
+   "id": "utterance-215",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 215,
+   "text": "We should allow more time for the change in temperature in the next lesson."
+  },
+  {
+   "id": "utterance-216",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 216,
+   "text": "We have two different responses about the change in temperature. Let's add a second prompt about the change in temperature."
+  },
+  {
+   "id": "utterance-217",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 217,
+   "text": "This leaves out another possible reading of the change in temperature. Looking back, we moved too quickly past the change in temperature."
+  },
+  {
+   "id": "utterance-218",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 218,
+   "text": "We should allow more time for the control group in the next lesson."
+  },
+  {
+   "id": "utterance-219",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 219,
+   "text": "This leaves out another possible reading of the control group. I had underestimated the difficulty of the control group."
+  },
+  {
+   "id": "utterance-220",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 220,
+   "text": "Looking back, we moved too quickly past the control group."
+  },
+  {
+   "id": "utterance-221",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 221,
+   "text": "We should allow more time for the control group in the next lesson."
+  },
+  {
+   "id": "utterance-222",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 222,
+   "text": "Let's add a second prompt about the control group."
+  },
+  {
+   "id": "utterance-223",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 223,
+   "text": "Our observation notes mention the second trial twice. I had underestimated the difficulty of the second trial."
+  },
+  {
+   "id": "utterance-224",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 224,
+   "text": "This leaves out another possible reading of the second trial."
+  },
+  {
+   "id": "utterance-225",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 225,
+   "text": "A second example might change how they interpret the second trial. We should allow more time for the second trial in the next lesson."
+  },
+  {
+   "id": "utterance-226",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 226,
+   "text": "One pupil tried to draw the second trial before answering."
+  },
+  {
+   "id": "utterance-227",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 227,
+   "text": "I expect pupils to disagree about the second trial. We should allow more time for the second trial in the next lesson."
+  },
+  {
+   "id": "utterance-228",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 228,
+   "text": "A second example might change how they interpret the second trial."
+  },
+  {
+   "id": "utterance-229",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 229,
+   "text": "The change of scale explains the confusion over the shared graph."
+  },
+  {
+   "id": "utterance-230",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 230,
+   "text": "The comparison works because both groups can see the shared graph. Let's add a second prompt about the shared graph."
+  },
+  {
+   "id": "utterance-231",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 231,
+   "text": "The comparison works because both groups can see the shared graph. We should allow more time for the shared graph in the next lesson."
+  },
+  {
+   "id": "utterance-232",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 232,
+   "text": "I had underestimated the difficulty of the shared graph."
+  },
+  {
+   "id": "utterance-233",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 233,
+   "text": "I had underestimated the difficulty of the shared graph."
+  },
+  {
+   "id": "utterance-234",
+   "personId": "OB1",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 234,
+   "text": "The pair at the back reasoned aloud about the units on the axes. We should allow more time for the units on the axes in the next lesson."
+  },
+  {
+   "id": "utterance-235",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 235,
+   "text": "Looking back, we moved too quickly past the units on the axes."
+  },
+  {
+   "id": "utterance-236",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 236,
+   "text": "Looking back, we moved too quickly past the units on the axes."
+  },
+  {
+   "id": "utterance-237",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 237,
+   "text": "We should allow more time for the units on the axes in the next lesson."
+  },
+  {
+   "id": "utterance-238",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 238,
+   "text": "I had underestimated the difficulty of the units on the axes."
+  },
+  {
+   "id": "utterance-239",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 239,
+   "text": "The comparison works because both groups can see the units on the axes. Let's add a second prompt about the units on the axes."
+  },
+  {
+   "id": "utterance-240",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 240,
+   "text": "Let's add a second prompt about the units on the axes."
+  },
+  {
+   "id": "utterance-241",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 241,
+   "text": "What did the class notice about the surprising result? I had underestimated the difficulty of the surprising result."
+  },
+  {
+   "id": "utterance-242",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 242,
+   "text": "Let's add a second prompt about the surprising result."
+  },
+  {
+   "id": "utterance-243",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 243,
+   "text": "This leaves out another possible reading of the surprising result. We should allow more time for the surprising result in the next lesson."
+  },
+  {
+   "id": "utterance-244",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 244,
+   "text": "Our observation notes mention the surprising result twice. One pupil tried to draw the surprising result before answering."
+  },
+  {
+   "id": "utterance-245",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 245,
+   "text": "This leaves out another possible reading of the surprising result. Let's add a second prompt about the surprising result."
+  },
+  {
+   "id": "utterance-246",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 246,
+   "text": "We should allow more time for the surprising result in the next lesson."
+  },
+  {
+   "id": "utterance-247",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 247,
+   "text": "We have two different responses about the surprising result. I will record the responses about the surprising result."
+  },
+  {
+   "id": "utterance-248",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 248,
+   "text": "One answer alone cannot settle the question about the written prediction."
+  },
+  {
+   "id": "utterance-249",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 249,
+   "text": "Looking back, we moved too quickly past the written prediction. We should allow more time for the written prediction in the next lesson."
+  },
+  {
+   "id": "utterance-250",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 250,
+   "text": "This leaves out another possible reading of the written prediction. I had underestimated the difficulty of the written prediction."
+  },
+  {
+   "id": "utterance-251",
+   "personId": "OB1",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 251,
+   "text": "This leaves out another possible reading of the written prediction. I had underestimated the difficulty of the written prediction."
+  },
+  {
+   "id": "utterance-252",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 252,
+   "text": "The comparison works because both groups can see the written prediction. I had underestimated the difficulty of the written prediction."
+  },
+  {
+   "id": "utterance-253",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 253,
+   "text": "Looking back, we moved too quickly past the written prediction. Can you lead the discussion about the written prediction while I take notes?"
+  },
+  {
+   "id": "utterance-254",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 254,
+   "text": "We should allow more time for the exit question in the next lesson."
+  },
+  {
+   "id": "utterance-255",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 255,
+   "text": "The change of scale explains the confusion over the exit question."
+  },
+  {
+   "id": "utterance-256",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 256,
+   "text": "Three notebooks show the exit question."
+  },
+  {
+   "id": "utterance-257",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 257,
+   "text": "We have two different responses about the exit question."
+  },
+  {
+   "id": "utterance-258",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 258,
+   "text": "We should allow more time for the exit question in the next lesson."
+  },
+  {
+   "id": "utterance-259",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 259,
+   "text": "Three notebooks show the exit question."
+  },
+  {
+   "id": "utterance-260",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 260,
+   "text": "The comparison works because both groups can see the exit question."
+  }
+ ],
+ "coded_segments": [
+  {
+   "segmentId": "segment-1",
+   "utteranceId": "utterance-1",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 1,
+   "text": "A second example might change how they interpret the fraction strips.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-2",
+   "utteranceId": "utterance-2",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 2,
+   "text": "What would help us check the fraction strips?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-3",
+   "utteranceId": "utterance-3",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 3,
+   "text": "Can you lead the discussion about the fraction strips while I take notes? One pupil tried to draw the fraction strips before answering.",
+   "codes": [
+    "coordination",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-4",
+   "utteranceId": "utterance-4",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 4,
+   "text": "What would help us check the fraction strips?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-5",
+   "utteranceId": "utterance-5",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 5,
+   "text": "What did the class notice about the fraction strips?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-6",
+   "utteranceId": "utterance-6",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 6,
+   "text": "I will record the responses about the equal parts.",
+   "codes": [
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-7",
+   "utteranceId": "utterance-7",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 7,
+   "text": "A second example might change how they interpret the equal parts.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-8",
+   "utteranceId": "utterance-8",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 8,
+   "text": "A second example might change how they interpret the equal parts. The comparison works because both groups can see the equal parts. Can you lead the discussion about the equal parts while I take notes?",
+   "codes": [
+    "hypothesis",
+    "explanation",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-9",
+   "utteranceId": "utterance-9",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 9,
+   "text": "How should we introduce the equal parts? A second example might change how they interpret the equal parts.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-10",
+   "utteranceId": "utterance-10",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 10,
+   "text": "I expect pupils to disagree about the equal parts.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-11",
+   "utteranceId": "utterance-11",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 11,
+   "text": "A second example might change how they interpret the equal parts. Can you lead the discussion about the equal parts while I take notes?",
+   "codes": [
+    "hypothesis",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-12",
+   "utteranceId": "utterance-12",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 12,
+   "text": "What would help us check the number line? I expect pupils to disagree about the number line.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-13",
+   "utteranceId": "utterance-13",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 13,
+   "text": "Can you lead the discussion about the number line while I take notes?",
+   "codes": [
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-14",
+   "utteranceId": "utterance-14",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 14,
+   "text": "A second example might change how they interpret the number line. The comparison works because both groups can see the number line.",
+   "codes": [
+    "hypothesis",
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-15",
+   "utteranceId": "utterance-15",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 15,
+   "text": "How should we introduce the number line? A second example might change how they interpret the number line.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-16",
+   "utteranceId": "utterance-16",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 16,
+   "text": "I expect pupils to disagree about the number line. I will record the responses about the number line.",
+   "codes": [
+    "hypothesis",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-17",
+   "utteranceId": "utterance-17",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 17,
+   "text": "A second example might change how they interpret the ratio table.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-18",
+   "utteranceId": "utterance-18",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 18,
+   "text": "The change of scale explains the confusion over the ratio table. One pupil tried to draw the ratio table before answering.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-19",
+   "utteranceId": "utterance-19",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 19,
+   "text": "I expect pupils to disagree about the ratio table. The pair at the back reasoned aloud about the ratio table.",
+   "codes": [
+    "hypothesis",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-20",
+   "utteranceId": "utterance-20",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 20,
+   "text": "A second example might change how they interpret the ratio table. The change of scale explains the confusion over the ratio table.",
+   "codes": [
+    "hypothesis",
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-21",
+   "utteranceId": "utterance-21",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 21,
+   "text": "One pupil tried to draw the ratio table before answering.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-22",
+   "utteranceId": "utterance-22",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 22,
+   "text": "One answer alone cannot settle the question about the final estimate. The pair at the back reasoned aloud about the final estimate.",
+   "codes": [
+    "critique",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-23",
+   "utteranceId": "utterance-23",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 23,
+   "text": "What would help us check the final estimate? A second example might change how they interpret the final estimate.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-24",
+   "utteranceId": "utterance-24",
+   "personId": "T08",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 24,
+   "text": "Looking back, we moved too quickly past the final estimate.",
+   "codes": [
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-25",
+   "utteranceId": "utterance-25",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 25,
+   "text": "How should we introduce the final estimate? I expect pupils to disagree about the final estimate.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-26",
+   "utteranceId": "utterance-26",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 26,
+   "text": "What would help us check the final estimate? A second example might change how they interpret the final estimate.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-27",
+   "utteranceId": "utterance-27",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 27,
+   "text": "A second example might change how they interpret the first reading. Can you lead the discussion about the first reading while I take notes?",
+   "codes": [
+    "hypothesis",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-28",
+   "utteranceId": "utterance-28",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 28,
+   "text": "The change of scale explains the confusion over the first reading.",
+   "codes": [
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-29",
+   "utteranceId": "utterance-29",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 29,
+   "text": "I expect pupils to disagree about the first reading. Can you lead the discussion about the first reading while I take notes?",
+   "codes": [
+    "hypothesis",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-30",
+   "utteranceId": "utterance-30",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 30,
+   "text": "Can you lead the discussion about the first reading while I take notes?",
+   "codes": [
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-31",
+   "utteranceId": "utterance-31",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 31,
+   "text": "I will record the responses about the first reading. One pupil tried to draw the first reading before answering.",
+   "codes": [
+    "coordination",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-32",
+   "utteranceId": "utterance-32",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 32,
+   "text": "Can you lead the discussion about the first reading while I take notes?",
+   "codes": [
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-33",
+   "utteranceId": "utterance-33",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 33,
+   "text": "What would help us check the size of the sample? Our observation notes mention the size of the sample twice.",
+   "codes": [
+    "question",
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-34",
+   "utteranceId": "utterance-34",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 34,
+   "text": "A second example might change how they interpret the size of the sample.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-35",
+   "utteranceId": "utterance-35",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 35,
+   "text": "One answer alone cannot settle the question about the size of the sample. The pair at the back reasoned aloud about the size of the sample.",
+   "codes": [
+    "critique",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-36",
+   "utteranceId": "utterance-36",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 36,
+   "text": "A second example might change how they interpret the size of the sample.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-37",
+   "utteranceId": "utterance-37",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 37,
+   "text": "The comparison works because both groups can see the size of the sample.",
+   "codes": [
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-38",
+   "utteranceId": "utterance-38",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 38,
+   "text": "I expect pupils to disagree about the size of the sample. The comparison works because both groups can see the size of the sample.",
+   "codes": [
+    "hypothesis",
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-39",
+   "utteranceId": "utterance-39",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 39,
+   "text": "What would help us check the size of the sample? I will record the responses about the size of the sample.",
+   "codes": [
+    "question",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-40",
+   "utteranceId": "utterance-40",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 40,
+   "text": "What did the class notice about the change in temperature?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-41",
+   "utteranceId": "utterance-41",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 41,
+   "text": "Our observation notes mention the change in temperature twice. Can you lead the discussion about the change in temperature while I take notes?",
+   "codes": [
+    "evidence",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-42",
+   "utteranceId": "utterance-42",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 42,
+   "text": "What would help us check the change in temperature? I expect pupils to disagree about the change in temperature.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-43",
+   "utteranceId": "utterance-43",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 43,
+   "text": "I expect pupils to disagree about the change in temperature. Can you lead the discussion about the change in temperature while I take notes?",
+   "codes": [
+    "hypothesis",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-44",
+   "utteranceId": "utterance-44",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 44,
+   "text": "What did the class notice about the change in temperature?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-45",
+   "utteranceId": "utterance-45",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 45,
+   "text": "A second example might change how they interpret the control group. One answer alone cannot settle the question about the control group.",
+   "codes": [
+    "hypothesis",
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-46",
+   "utteranceId": "utterance-46",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 46,
+   "text": "I will record the responses about the control group.",
+   "codes": [
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-47",
+   "utteranceId": "utterance-47",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 47,
+   "text": "One answer alone cannot settle the question about the control group. Can you lead the discussion about the control group while I take notes?",
+   "codes": [
+    "critique",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-48",
+   "utteranceId": "utterance-48",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 48,
+   "text": "What did the class notice about the control group? I expect pupils to disagree about the control group.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-49",
+   "utteranceId": "utterance-49",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 49,
+   "text": "How should we introduce the control group? Can you lead the discussion about the control group while I take notes?",
+   "codes": [
+    "question",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-50",
+   "utteranceId": "utterance-50",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 50,
+   "text": "How should we introduce the second trial? I expect pupils to disagree about the second trial.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-51",
+   "utteranceId": "utterance-51",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 51,
+   "text": "How should we introduce the second trial?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-52",
+   "utteranceId": "utterance-52",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 52,
+   "text": "The pair at the back reasoned aloud about the second trial.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-53",
+   "utteranceId": "utterance-53",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 53,
+   "text": "What did the class notice about the second trial?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-54",
+   "utteranceId": "utterance-54",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 54,
+   "text": "What did the class notice about the second trial? Can you lead the discussion about the second trial while I take notes?",
+   "codes": [
+    "question",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-55",
+   "utteranceId": "utterance-55",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 55,
+   "text": "The change of scale explains the confusion over the shared graph. I will record the responses about the shared graph.",
+   "codes": [
+    "explanation",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-56",
+   "utteranceId": "utterance-56",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 56,
+   "text": "What did the class notice about the shared graph? A second example might change how they interpret the shared graph.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-57",
+   "utteranceId": "utterance-57",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 57,
+   "text": "We have two different responses about the shared graph. This leaves out another possible reading of the shared graph.",
+   "codes": [
+    "evidence",
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-58",
+   "utteranceId": "utterance-58",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 58,
+   "text": "The change of scale explains the confusion over the shared graph. Can you lead the discussion about the shared graph while I take notes?",
+   "codes": [
+    "explanation",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-59",
+   "utteranceId": "utterance-59",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 59,
+   "text": "One pupil tried to draw the shared graph before answering.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-60",
+   "utteranceId": "utterance-60",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-1",
+   "stage": "Plan",
+   "turnIndex": 60,
+   "text": "How should we introduce the shared graph? A second example might change how they interpret the shared graph.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-61",
+   "utteranceId": "utterance-61",
+   "personId": "OB1",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 61,
+   "text": "A second example might change how they interpret the units on the axes. Three notebooks show the units on the axes. I will record the responses about the units on the axes.",
+   "codes": [
+    "hypothesis",
+    "evidence",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-62",
+   "utteranceId": "utterance-62",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 62,
+   "text": "I expect pupils to disagree about the units on the axes. We have two different responses about the units on the axes.",
+   "codes": [
+    "hypothesis",
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-63",
+   "utteranceId": "utterance-63",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 63,
+   "text": "I expect pupils to disagree about the units on the axes. We have two different responses about the units on the axes.",
+   "codes": [
+    "hypothesis",
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-64",
+   "utteranceId": "utterance-64",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 64,
+   "text": "Our observation notes mention the units on the axes twice.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-65",
+   "utteranceId": "utterance-65",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-2",
+   "stage": "Plan",
+   "turnIndex": 65,
+   "text": "I will record the responses about the units on the axes.",
+   "codes": [
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-66",
+   "utteranceId": "utterance-66",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 66,
+   "text": "How should we introduce the surprising result?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-67",
+   "utteranceId": "utterance-67",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 67,
+   "text": "Can you lead the discussion about the surprising result while I take notes?",
+   "codes": [
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-68",
+   "utteranceId": "utterance-68",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 68,
+   "text": "The change of scale explains the confusion over the surprising result.",
+   "codes": [
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-69",
+   "utteranceId": "utterance-69",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 69,
+   "text": "Can you lead the discussion about the surprising result while I take notes?",
+   "codes": [
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-70",
+   "utteranceId": "utterance-70",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 70,
+   "text": "What would help us check the surprising result?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-71",
+   "utteranceId": "utterance-71",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 71,
+   "text": "The change of scale explains the confusion over the surprising result. One pupil tried to draw the surprising result before answering.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-72",
+   "utteranceId": "utterance-72",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-3",
+   "stage": "Plan",
+   "turnIndex": 72,
+   "text": "What did the class notice about the surprising result? I will record the responses about the surprising result.",
+   "codes": [
+    "question",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-73",
+   "utteranceId": "utterance-73",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 73,
+   "text": "What did the class notice about the written prediction? Can you lead the discussion about the written prediction while I take notes?",
+   "codes": [
+    "question",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-74",
+   "utteranceId": "utterance-74",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 74,
+   "text": "How should we introduce the written prediction? One pupil tried to draw the written prediction before answering.",
+   "codes": [
+    "question",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-75",
+   "utteranceId": "utterance-75",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 75,
+   "text": "What did the class notice about the written prediction? Can you lead the discussion about the written prediction while I take notes?",
+   "codes": [
+    "question",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-76",
+   "utteranceId": "utterance-76",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 76,
+   "text": "I expect pupils to disagree about the written prediction. Can you lead the discussion about the written prediction while I take notes?",
+   "codes": [
+    "hypothesis",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-77",
+   "utteranceId": "utterance-77",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 77,
+   "text": "A second example might change how they interpret the written prediction.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-78",
+   "utteranceId": "utterance-78",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 78,
+   "text": "I expect pupils to disagree about the written prediction. I will record the responses about the written prediction.",
+   "codes": [
+    "hypothesis",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-79",
+   "utteranceId": "utterance-79",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-4",
+   "stage": "Plan",
+   "turnIndex": 79,
+   "text": "A second example might change how they interpret the written prediction.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-80",
+   "utteranceId": "utterance-80",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 80,
+   "text": "What did the class notice about the exit question? Can you lead the discussion about the exit question while I take notes?",
+   "codes": [
+    "question",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-81",
+   "utteranceId": "utterance-81",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 81,
+   "text": "What would help us check the exit question?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-82",
+   "utteranceId": "utterance-82",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 82,
+   "text": "What would help us check the exit question? I expect pupils to disagree about the exit question.",
+   "codes": [
+    "question",
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-83",
+   "utteranceId": "utterance-83",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 83,
+   "text": "One answer alone cannot settle the question about the exit question.",
+   "codes": [
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-84",
+   "utteranceId": "utterance-84",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 84,
+   "text": "How should we introduce the exit question?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-85",
+   "utteranceId": "utterance-85",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Plan-5",
+   "stage": "Plan",
+   "turnIndex": 85,
+   "text": "What did the class notice about the exit question? I will record the responses about the exit question.",
+   "codes": [
+    "question",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-86",
+   "utteranceId": "utterance-86",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 86,
+   "text": "We have two different responses about the fraction strips.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-87",
+   "utteranceId": "utterance-87",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 87,
+   "text": "What would help us check the fraction strips? The pair at the back reasoned aloud about the fraction strips.",
+   "codes": [
+    "question",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-88",
+   "utteranceId": "utterance-88",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 88,
+   "text": "Our observation notes mention the fraction strips twice.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-89",
+   "utteranceId": "utterance-89",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 89,
+   "text": "How should we introduce the fraction strips? Looking back, we moved too quickly past the fraction strips.",
+   "codes": [
+    "question",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-90",
+   "utteranceId": "utterance-90",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 90,
+   "text": "What would help us check the fraction strips? Three notebooks show the fraction strips.",
+   "codes": [
+    "question",
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-91",
+   "utteranceId": "utterance-91",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 91,
+   "text": "The comparison works because both groups can see the equal parts. The pair at the back reasoned aloud about the equal parts.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-92",
+   "utteranceId": "utterance-92",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 92,
+   "text": "Three notebooks show the equal parts. The pair at the back reasoned aloud about the equal parts.",
+   "codes": [
+    "evidence",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-93",
+   "utteranceId": "utterance-93",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 93,
+   "text": "Three notebooks show the equal parts.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-94",
+   "utteranceId": "utterance-94",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 94,
+   "text": "One answer alone cannot settle the question about the equal parts.",
+   "codes": [
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-95",
+   "utteranceId": "utterance-95",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 95,
+   "text": "We have two different responses about the equal parts.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-96",
+   "utteranceId": "utterance-96",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 96,
+   "text": "Three notebooks show the equal parts. The pair at the back reasoned aloud about the equal parts.",
+   "codes": [
+    "evidence",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-97",
+   "utteranceId": "utterance-97",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 97,
+   "text": "Three notebooks show the equal parts. Let's add a second prompt about the equal parts.",
+   "codes": [
+    "evidence",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-98",
+   "utteranceId": "utterance-98",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 98,
+   "text": "What would help us check the number line? Our observation notes mention the number line twice.",
+   "codes": [
+    "question",
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-99",
+   "utteranceId": "utterance-99",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 99,
+   "text": "The comparison works because both groups can see the number line. One pupil tried to draw the number line before answering.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-100",
+   "utteranceId": "utterance-100",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 100,
+   "text": "The change of scale explains the confusion over the number line.",
+   "codes": [
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-101",
+   "utteranceId": "utterance-101",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 101,
+   "text": "The change of scale explains the confusion over the number line.",
+   "codes": [
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-102",
+   "utteranceId": "utterance-102",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 102,
+   "text": "The change of scale explains the confusion over the number line.",
+   "codes": [
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-103",
+   "utteranceId": "utterance-103",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 103,
+   "text": "The change of scale explains the confusion over the number line. One pupil tried to draw the number line before answering.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-104",
+   "utteranceId": "utterance-104",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 104,
+   "text": "The pair at the back reasoned aloud about the ratio table.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-105",
+   "utteranceId": "utterance-105",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 105,
+   "text": "The change of scale explains the confusion over the ratio table. One pupil tried to draw the ratio table before answering.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-106",
+   "utteranceId": "utterance-106",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 106,
+   "text": "We have two different responses about the ratio table. One pupil tried to draw the ratio table before answering.",
+   "codes": [
+    "evidence",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-107",
+   "utteranceId": "utterance-107",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 107,
+   "text": "The comparison works because both groups can see the ratio table. One pupil tried to draw the ratio table before answering.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-108",
+   "utteranceId": "utterance-108",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 108,
+   "text": "I expect pupils to disagree about the ratio table. One pupil tried to draw the ratio table before answering.",
+   "codes": [
+    "hypothesis",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-109",
+   "utteranceId": "utterance-109",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 109,
+   "text": "One answer alone cannot settle the question about the final estimate. The pair at the back reasoned aloud about the final estimate.",
+   "codes": [
+    "critique",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-110",
+   "utteranceId": "utterance-110",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 110,
+   "text": "One pupil tried to draw the final estimate before answering.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-111",
+   "utteranceId": "utterance-111",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 111,
+   "text": "What did the class notice about the final estimate? We have two different responses about the final estimate.",
+   "codes": [
+    "question",
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-112",
+   "utteranceId": "utterance-112",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 112,
+   "text": "This leaves out another possible reading of the final estimate. One pupil tried to draw the final estimate before answering.",
+   "codes": [
+    "critique",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-113",
+   "utteranceId": "utterance-113",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 113,
+   "text": "The pair at the back reasoned aloud about the final estimate.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-114",
+   "utteranceId": "utterance-114",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 114,
+   "text": "We have two different responses about the first reading. The change of scale explains the confusion over the first reading.",
+   "codes": [
+    "evidence",
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-115",
+   "utteranceId": "utterance-115",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 115,
+   "text": "One pupil tried to draw the first reading before answering.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-116",
+   "utteranceId": "utterance-116",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 116,
+   "text": "We have two different responses about the first reading. The change of scale explains the confusion over the first reading.",
+   "codes": [
+    "evidence",
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-117",
+   "utteranceId": "utterance-117",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 117,
+   "text": "Can you lead the discussion about the first reading while I take notes?",
+   "codes": [
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-118",
+   "utteranceId": "utterance-118",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 118,
+   "text": "Our observation notes mention the first reading twice.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-119",
+   "utteranceId": "utterance-119",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 119,
+   "text": "What did the class notice about the first reading? Our observation notes mention the first reading twice.",
+   "codes": [
+    "question",
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-120",
+   "utteranceId": "utterance-120",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 120,
+   "text": "Three notebooks show the first reading. I had underestimated the difficulty of the first reading.",
+   "codes": [
+    "evidence",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-121",
+   "utteranceId": "utterance-121",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 121,
+   "text": "The change of scale explains the confusion over the size of the sample.",
+   "codes": [
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-122",
+   "utteranceId": "utterance-122",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 122,
+   "text": "Our observation notes mention the size of the sample twice.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-123",
+   "utteranceId": "utterance-123",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 123,
+   "text": "The pair at the back reasoned aloud about the size of the sample.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-124",
+   "utteranceId": "utterance-124",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 124,
+   "text": "Three notebooks show the size of the sample.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-125",
+   "utteranceId": "utterance-125",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 125,
+   "text": "Our observation notes mention the size of the sample twice.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-126",
+   "utteranceId": "utterance-126",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 126,
+   "text": "The pair at the back reasoned aloud about the change in temperature.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-127",
+   "utteranceId": "utterance-127",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 127,
+   "text": "The change of scale explains the confusion over the change in temperature. The pair at the back reasoned aloud about the change in temperature.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-128",
+   "utteranceId": "utterance-128",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 128,
+   "text": "The pair at the back reasoned aloud about the change in temperature.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-129",
+   "utteranceId": "utterance-129",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 129,
+   "text": "Our observation notes mention the change in temperature twice. The pair at the back reasoned aloud about the change in temperature.",
+   "codes": [
+    "evidence",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-130",
+   "utteranceId": "utterance-130",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 130,
+   "text": "The comparison works because both groups can see the change in temperature. One pupil tried to draw the change in temperature before answering.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-131",
+   "utteranceId": "utterance-131",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 131,
+   "text": "Three notebooks show the control group.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-132",
+   "utteranceId": "utterance-132",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 132,
+   "text": "Three notebooks show the control group.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-133",
+   "utteranceId": "utterance-133",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 133,
+   "text": "Our observation notes mention the control group twice.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-134",
+   "utteranceId": "utterance-134",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 134,
+   "text": "We have two different responses about the control group.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-135",
+   "utteranceId": "utterance-135",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 135,
+   "text": "The pair at the back reasoned aloud about the control group.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-136",
+   "utteranceId": "utterance-136",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 136,
+   "text": "What would help us check the second trial? The comparison works because both groups can see the second trial.",
+   "codes": [
+    "question",
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-137",
+   "utteranceId": "utterance-137",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 137,
+   "text": "The pair at the back reasoned aloud about the second trial.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-138",
+   "utteranceId": "utterance-138",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 138,
+   "text": "What did the class notice about the second trial? The pair at the back reasoned aloud about the second trial.",
+   "codes": [
+    "question",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-139",
+   "utteranceId": "utterance-139",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 139,
+   "text": "We have two different responses about the second trial. The pair at the back reasoned aloud about the second trial.",
+   "codes": [
+    "evidence",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-140",
+   "utteranceId": "utterance-140",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 140,
+   "text": "How should we introduce the second trial? The pair at the back reasoned aloud about the second trial.",
+   "codes": [
+    "question",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-141",
+   "utteranceId": "utterance-141",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 141,
+   "text": "We have two different responses about the shared graph. One answer alone cannot settle the question about the shared graph.",
+   "codes": [
+    "evidence",
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-142",
+   "utteranceId": "utterance-142",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 142,
+   "text": "Three notebooks show the shared graph. The change of scale explains the confusion over the shared graph.",
+   "codes": [
+    "evidence",
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-143",
+   "utteranceId": "utterance-143",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 143,
+   "text": "Three notebooks show the shared graph. Let's add a second prompt about the shared graph.",
+   "codes": [
+    "evidence",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-144",
+   "utteranceId": "utterance-144",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 144,
+   "text": "The comparison works because both groups can see the shared graph. The pair at the back reasoned aloud about the shared graph.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-145",
+   "utteranceId": "utterance-145",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 145,
+   "text": "We have two different responses about the shared graph. One answer alone cannot settle the question about the shared graph.",
+   "codes": [
+    "evidence",
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-146",
+   "utteranceId": "utterance-146",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-1",
+   "stage": "Teach",
+   "turnIndex": 146,
+   "text": "One pupil tried to draw the shared graph before answering.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-147",
+   "utteranceId": "utterance-147",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 147,
+   "text": "Our observation notes mention the units on the axes twice. This leaves out another possible reading of the units on the axes.",
+   "codes": [
+    "evidence",
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-148",
+   "utteranceId": "utterance-148",
+   "personId": "OB1",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 148,
+   "text": "What did the class notice about the units on the axes? The change of scale explains the confusion over the units on the axes.",
+   "codes": [
+    "question",
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-149",
+   "utteranceId": "utterance-149",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 149,
+   "text": "One pupil tried to draw the units on the axes before answering.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-150",
+   "utteranceId": "utterance-150",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 150,
+   "text": "We have two different responses about the units on the axes.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-151",
+   "utteranceId": "utterance-151",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 151,
+   "text": "One pupil tried to draw the units on the axes before answering.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-152",
+   "utteranceId": "utterance-152",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 152,
+   "text": "The pair at the back reasoned aloud about the units on the axes.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-153",
+   "utteranceId": "utterance-153",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-2",
+   "stage": "Teach",
+   "turnIndex": 153,
+   "text": "The change of scale explains the confusion over the units on the axes. The pair at the back reasoned aloud about the units on the axes.",
+   "codes": [
+    "explanation",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-154",
+   "utteranceId": "utterance-154",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 154,
+   "text": "Our observation notes mention the surprising result twice.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-155",
+   "utteranceId": "utterance-155",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 155,
+   "text": "We have two different responses about the surprising result. One pupil tried to draw the surprising result before answering.",
+   "codes": [
+    "evidence",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-156",
+   "utteranceId": "utterance-156",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 156,
+   "text": "Three notebooks show the surprising result.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-157",
+   "utteranceId": "utterance-157",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 157,
+   "text": "We have two different responses about the surprising result. Can you lead the discussion about the surprising result while I take notes?",
+   "codes": [
+    "evidence",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-158",
+   "utteranceId": "utterance-158",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 158,
+   "text": "A second example might change how they interpret the surprising result.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-159",
+   "utteranceId": "utterance-159",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 159,
+   "text": "A second example might change how they interpret the surprising result.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-160",
+   "utteranceId": "utterance-160",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-3",
+   "stage": "Teach",
+   "turnIndex": 160,
+   "text": "One pupil tried to draw the surprising result before answering.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-161",
+   "utteranceId": "utterance-161",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 161,
+   "text": "Three notebooks show the written prediction.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-162",
+   "utteranceId": "utterance-162",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 162,
+   "text": "What would help us check the written prediction?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-163",
+   "utteranceId": "utterance-163",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 163,
+   "text": "The pair at the back reasoned aloud about the written prediction.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-164",
+   "utteranceId": "utterance-164",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 164,
+   "text": "What did the class notice about the written prediction?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-165",
+   "utteranceId": "utterance-165",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-4",
+   "stage": "Teach",
+   "turnIndex": 165,
+   "text": "Three notebooks show the written prediction.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-166",
+   "utteranceId": "utterance-166",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 166,
+   "text": "We have two different responses about the exit question. The pair at the back reasoned aloud about the exit question.",
+   "codes": [
+    "evidence",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-167",
+   "utteranceId": "utterance-167",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 167,
+   "text": "How should we introduce the exit question? One pupil tried to draw the exit question before answering.",
+   "codes": [
+    "question",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-168",
+   "utteranceId": "utterance-168",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 168,
+   "text": "Three notebooks show the exit question. The pair at the back reasoned aloud about the exit question.",
+   "codes": [
+    "evidence",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-169",
+   "utteranceId": "utterance-169",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 169,
+   "text": "Our observation notes mention the exit question twice. The comparison works because both groups can see the exit question.",
+   "codes": [
+    "evidence",
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-170",
+   "utteranceId": "utterance-170",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 170,
+   "text": "How should we introduce the exit question? One pupil tried to draw the exit question before answering.",
+   "codes": [
+    "question",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-171",
+   "utteranceId": "utterance-171",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Teach-5",
+   "stage": "Teach",
+   "turnIndex": 171,
+   "text": "Our observation notes mention the exit question twice. The comparison works because both groups can see the exit question.",
+   "codes": [
+    "evidence",
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-172",
+   "utteranceId": "utterance-172",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 172,
+   "text": "This leaves out another possible reading of the fraction strips.",
+   "codes": [
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-173",
+   "utteranceId": "utterance-173",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 173,
+   "text": "This leaves out another possible reading of the fraction strips. Looking back, we moved too quickly past the fraction strips.",
+   "codes": [
+    "critique",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-174",
+   "utteranceId": "utterance-174",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 174,
+   "text": "Looking back, we moved too quickly past the fraction strips.",
+   "codes": [
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-175",
+   "utteranceId": "utterance-175",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 175,
+   "text": "I expect pupils to disagree about the fraction strips. One answer alone cannot settle the question about the fraction strips.",
+   "codes": [
+    "hypothesis",
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-176",
+   "utteranceId": "utterance-176",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 176,
+   "text": "The comparison works because both groups can see the fraction strips. Let's add a second prompt about the fraction strips.",
+   "codes": [
+    "explanation",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-177",
+   "utteranceId": "utterance-177",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 177,
+   "text": "A second example might change how they interpret the fraction strips. One answer alone cannot settle the question about the fraction strips. We should allow more time for the fraction strips in the next lesson.",
+   "codes": [
+    "hypothesis",
+    "critique",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-178",
+   "utteranceId": "utterance-178",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 178,
+   "text": "Let's add a second prompt about the equal parts.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-179",
+   "utteranceId": "utterance-179",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 179,
+   "text": "I had underestimated the difficulty of the equal parts. Let's add a second prompt about the equal parts.",
+   "codes": [
+    "reflection",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-180",
+   "utteranceId": "utterance-180",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 180,
+   "text": "Three notebooks show the equal parts.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-181",
+   "utteranceId": "utterance-181",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 181,
+   "text": "We should allow more time for the equal parts in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-182",
+   "utteranceId": "utterance-182",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 182,
+   "text": "A second example might change how they interpret the equal parts. I had underestimated the difficulty of the equal parts.",
+   "codes": [
+    "hypothesis",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-183",
+   "utteranceId": "utterance-183",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 183,
+   "text": "We should allow more time for the number line in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-184",
+   "utteranceId": "utterance-184",
+   "personId": "OB2",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 184,
+   "text": "What did the class notice about the number line?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-185",
+   "utteranceId": "utterance-185",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 185,
+   "text": "We have two different responses about the number line. Looking back, we moved too quickly past the number line.",
+   "codes": [
+    "evidence",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-186",
+   "utteranceId": "utterance-186",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 186,
+   "text": "The pair at the back reasoned aloud about the number line. Let's add a second prompt about the number line.",
+   "codes": [
+    "student-thinking",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-187",
+   "utteranceId": "utterance-187",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 187,
+   "text": "The change of scale explains the confusion over the number line. Looking back, we moved too quickly past the number line.",
+   "codes": [
+    "explanation",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-188",
+   "utteranceId": "utterance-188",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 188,
+   "text": "I had underestimated the difficulty of the number line.",
+   "codes": [
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-189",
+   "utteranceId": "utterance-189",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 189,
+   "text": "A second example might change how they interpret the ratio table. This leaves out another possible reading of the ratio table. I had underestimated the difficulty of the ratio table.",
+   "codes": [
+    "hypothesis",
+    "critique",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-190",
+   "utteranceId": "utterance-190",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 190,
+   "text": "Our observation notes mention the ratio table twice.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-191",
+   "utteranceId": "utterance-191",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 191,
+   "text": "This leaves out another possible reading of the ratio table.",
+   "codes": [
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-192",
+   "utteranceId": "utterance-192",
+   "personId": "T02",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 192,
+   "text": "I expect pupils to disagree about the ratio table. This leaves out another possible reading of the ratio table.",
+   "codes": [
+    "hypothesis",
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-193",
+   "utteranceId": "utterance-193",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 193,
+   "text": "This leaves out another possible reading of the ratio table.",
+   "codes": [
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-194",
+   "utteranceId": "utterance-194",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 194,
+   "text": "One answer alone cannot settle the question about the ratio table. Let's add a second prompt about the ratio table.",
+   "codes": [
+    "critique",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-195",
+   "utteranceId": "utterance-195",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 195,
+   "text": "This leaves out another possible reading of the final estimate. Looking back, we moved too quickly past the final estimate.",
+   "codes": [
+    "critique",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-196",
+   "utteranceId": "utterance-196",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 196,
+   "text": "This leaves out another possible reading of the final estimate. I had underestimated the difficulty of the final estimate.",
+   "codes": [
+    "critique",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-197",
+   "utteranceId": "utterance-197",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 197,
+   "text": "One answer alone cannot settle the question about the final estimate. One pupil tried to draw the final estimate before answering.",
+   "codes": [
+    "critique",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-198",
+   "utteranceId": "utterance-198",
+   "personId": "T01",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 198,
+   "text": "What would help us check the final estimate? I had underestimated the difficulty of the final estimate.",
+   "codes": [
+    "question",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-199",
+   "utteranceId": "utterance-199",
+   "personId": "T04",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 199,
+   "text": "This leaves out another possible reading of the final estimate. Looking back, we moved too quickly past the final estimate.",
+   "codes": [
+    "critique",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-200",
+   "utteranceId": "utterance-200",
+   "personId": "OB1",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 200,
+   "text": "The comparison works because both groups can see the final estimate. We should allow more time for the final estimate in the next lesson.",
+   "codes": [
+    "explanation",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-201",
+   "utteranceId": "utterance-201",
+   "personId": "T03",
+   "unitId": "lesson-1",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 201,
+   "text": "One answer alone cannot settle the question about the final estimate.",
+   "codes": [
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-202",
+   "utteranceId": "utterance-202",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 202,
+   "text": "We should allow more time for the first reading in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-203",
+   "utteranceId": "utterance-203",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 203,
+   "text": "What would help us check the first reading?",
+   "codes": [
+    "question"
+   ]
+  },
+  {
+   "segmentId": "segment-204",
+   "utteranceId": "utterance-204",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 204,
+   "text": "We should allow more time for the first reading in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-205",
+   "utteranceId": "utterance-205",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 205,
+   "text": "We have two different responses about the first reading. Looking back, we moved too quickly past the first reading.",
+   "codes": [
+    "evidence",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-206",
+   "utteranceId": "utterance-206",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 206,
+   "text": "We have two different responses about the first reading. One answer alone cannot settle the question about the first reading.",
+   "codes": [
+    "evidence",
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-207",
+   "utteranceId": "utterance-207",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 207,
+   "text": "One pupil tried to draw the size of the sample before answering.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-208",
+   "utteranceId": "utterance-208",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 208,
+   "text": "The comparison works because both groups can see the size of the sample.",
+   "codes": [
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-209",
+   "utteranceId": "utterance-209",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 209,
+   "text": "Three notebooks show the size of the sample.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-210",
+   "utteranceId": "utterance-210",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 210,
+   "text": "The change of scale explains the confusion over the size of the sample. I will record the responses about the size of the sample.",
+   "codes": [
+    "explanation",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-211",
+   "utteranceId": "utterance-211",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 211,
+   "text": "The change of scale explains the confusion over the size of the sample. This leaves out another possible reading of the size of the sample.",
+   "codes": [
+    "explanation",
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-212",
+   "utteranceId": "utterance-212",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 212,
+   "text": "The pair at the back reasoned aloud about the size of the sample.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-213",
+   "utteranceId": "utterance-213",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 213,
+   "text": "We should allow more time for the change in temperature in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-214",
+   "utteranceId": "utterance-214",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 214,
+   "text": "I had underestimated the difficulty of the change in temperature.",
+   "codes": [
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-215",
+   "utteranceId": "utterance-215",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 215,
+   "text": "We should allow more time for the change in temperature in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-216",
+   "utteranceId": "utterance-216",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 216,
+   "text": "We have two different responses about the change in temperature. Let's add a second prompt about the change in temperature.",
+   "codes": [
+    "evidence",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-217",
+   "utteranceId": "utterance-217",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 217,
+   "text": "This leaves out another possible reading of the change in temperature. Looking back, we moved too quickly past the change in temperature.",
+   "codes": [
+    "critique",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-218",
+   "utteranceId": "utterance-218",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 218,
+   "text": "We should allow more time for the control group in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-219",
+   "utteranceId": "utterance-219",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 219,
+   "text": "This leaves out another possible reading of the control group. I had underestimated the difficulty of the control group.",
+   "codes": [
+    "critique",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-220",
+   "utteranceId": "utterance-220",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 220,
+   "text": "Looking back, we moved too quickly past the control group.",
+   "codes": [
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-221",
+   "utteranceId": "utterance-221",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 221,
+   "text": "We should allow more time for the control group in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-222",
+   "utteranceId": "utterance-222",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 222,
+   "text": "Let's add a second prompt about the control group.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-223",
+   "utteranceId": "utterance-223",
+   "personId": "OB2",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 223,
+   "text": "Our observation notes mention the second trial twice. I had underestimated the difficulty of the second trial.",
+   "codes": [
+    "evidence",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-224",
+   "utteranceId": "utterance-224",
+   "personId": "T07",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 224,
+   "text": "This leaves out another possible reading of the second trial.",
+   "codes": [
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-225",
+   "utteranceId": "utterance-225",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 225,
+   "text": "A second example might change how they interpret the second trial. We should allow more time for the second trial in the next lesson.",
+   "codes": [
+    "hypothesis",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-226",
+   "utteranceId": "utterance-226",
+   "personId": "T06",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 226,
+   "text": "One pupil tried to draw the second trial before answering.",
+   "codes": [
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-227",
+   "utteranceId": "utterance-227",
+   "personId": "T05",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 227,
+   "text": "I expect pupils to disagree about the second trial. We should allow more time for the second trial in the next lesson.",
+   "codes": [
+    "hypothesis",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-228",
+   "utteranceId": "utterance-228",
+   "personId": "T08",
+   "unitId": "lesson-2",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 228,
+   "text": "A second example might change how they interpret the second trial.",
+   "codes": [
+    "hypothesis"
+   ]
+  },
+  {
+   "segmentId": "segment-229",
+   "utteranceId": "utterance-229",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 229,
+   "text": "The change of scale explains the confusion over the shared graph.",
+   "codes": [
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-230",
+   "utteranceId": "utterance-230",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 230,
+   "text": "The comparison works because both groups can see the shared graph. Let's add a second prompt about the shared graph.",
+   "codes": [
+    "explanation",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-231",
+   "utteranceId": "utterance-231",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 231,
+   "text": "The comparison works because both groups can see the shared graph. We should allow more time for the shared graph in the next lesson.",
+   "codes": [
+    "explanation",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-232",
+   "utteranceId": "utterance-232",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 232,
+   "text": "I had underestimated the difficulty of the shared graph.",
+   "codes": [
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-233",
+   "utteranceId": "utterance-233",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-1",
+   "stage": "Reflect",
+   "turnIndex": 233,
+   "text": "I had underestimated the difficulty of the shared graph.",
+   "codes": [
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-234",
+   "utteranceId": "utterance-234",
+   "personId": "OB1",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 234,
+   "text": "The pair at the back reasoned aloud about the units on the axes. We should allow more time for the units on the axes in the next lesson.",
+   "codes": [
+    "student-thinking",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-235",
+   "utteranceId": "utterance-235",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 235,
+   "text": "Looking back, we moved too quickly past the units on the axes.",
+   "codes": [
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-236",
+   "utteranceId": "utterance-236",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 236,
+   "text": "Looking back, we moved too quickly past the units on the axes.",
+   "codes": [
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-237",
+   "utteranceId": "utterance-237",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 237,
+   "text": "We should allow more time for the units on the axes in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-238",
+   "utteranceId": "utterance-238",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 238,
+   "text": "I had underestimated the difficulty of the units on the axes.",
+   "codes": [
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-239",
+   "utteranceId": "utterance-239",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 239,
+   "text": "The comparison works because both groups can see the units on the axes. Let's add a second prompt about the units on the axes.",
+   "codes": [
+    "explanation",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-240",
+   "utteranceId": "utterance-240",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-2",
+   "stage": "Reflect",
+   "turnIndex": 240,
+   "text": "Let's add a second prompt about the units on the axes.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-241",
+   "utteranceId": "utterance-241",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 241,
+   "text": "What did the class notice about the surprising result? I had underestimated the difficulty of the surprising result.",
+   "codes": [
+    "question",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-242",
+   "utteranceId": "utterance-242",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 242,
+   "text": "Let's add a second prompt about the surprising result.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-243",
+   "utteranceId": "utterance-243",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 243,
+   "text": "This leaves out another possible reading of the surprising result. We should allow more time for the surprising result in the next lesson.",
+   "codes": [
+    "critique",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-244",
+   "utteranceId": "utterance-244",
+   "personId": "T07",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 244,
+   "text": "Our observation notes mention the surprising result twice. One pupil tried to draw the surprising result before answering.",
+   "codes": [
+    "evidence",
+    "student-thinking"
+   ]
+  },
+  {
+   "segmentId": "segment-245",
+   "utteranceId": "utterance-245",
+   "personId": "T04",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 245,
+   "text": "This leaves out another possible reading of the surprising result. Let's add a second prompt about the surprising result.",
+   "codes": [
+    "critique",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-246",
+   "utteranceId": "utterance-246",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 246,
+   "text": "We should allow more time for the surprising result in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-247",
+   "utteranceId": "utterance-247",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-3",
+   "stage": "Reflect",
+   "turnIndex": 247,
+   "text": "We have two different responses about the surprising result. I will record the responses about the surprising result.",
+   "codes": [
+    "evidence",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-248",
+   "utteranceId": "utterance-248",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 248,
+   "text": "One answer alone cannot settle the question about the written prediction.",
+   "codes": [
+    "critique"
+   ]
+  },
+  {
+   "segmentId": "segment-249",
+   "utteranceId": "utterance-249",
+   "personId": "T08",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 249,
+   "text": "Looking back, we moved too quickly past the written prediction. We should allow more time for the written prediction in the next lesson.",
+   "codes": [
+    "reflection",
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-250",
+   "utteranceId": "utterance-250",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 250,
+   "text": "This leaves out another possible reading of the written prediction. I had underestimated the difficulty of the written prediction.",
+   "codes": [
+    "critique",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-251",
+   "utteranceId": "utterance-251",
+   "personId": "OB1",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 251,
+   "text": "This leaves out another possible reading of the written prediction. I had underestimated the difficulty of the written prediction.",
+   "codes": [
+    "critique",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-252",
+   "utteranceId": "utterance-252",
+   "personId": "OB2",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 252,
+   "text": "The comparison works because both groups can see the written prediction. I had underestimated the difficulty of the written prediction.",
+   "codes": [
+    "explanation",
+    "reflection"
+   ]
+  },
+  {
+   "segmentId": "segment-253",
+   "utteranceId": "utterance-253",
+   "personId": "T02",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-4",
+   "stage": "Reflect",
+   "turnIndex": 253,
+   "text": "Looking back, we moved too quickly past the written prediction. Can you lead the discussion about the written prediction while I take notes?",
+   "codes": [
+    "reflection",
+    "coordination"
+   ]
+  },
+  {
+   "segmentId": "segment-254",
+   "utteranceId": "utterance-254",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 254,
+   "text": "We should allow more time for the exit question in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-255",
+   "utteranceId": "utterance-255",
+   "personId": "T01",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 255,
+   "text": "The change of scale explains the confusion over the exit question.",
+   "codes": [
+    "explanation"
+   ]
+  },
+  {
+   "segmentId": "segment-256",
+   "utteranceId": "utterance-256",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 256,
+   "text": "Three notebooks show the exit question.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-257",
+   "utteranceId": "utterance-257",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 257,
+   "text": "We have two different responses about the exit question.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-258",
+   "utteranceId": "utterance-258",
+   "personId": "T03",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 258,
+   "text": "We should allow more time for the exit question in the next lesson.",
+   "codes": [
+    "revision"
+   ]
+  },
+  {
+   "segmentId": "segment-259",
+   "utteranceId": "utterance-259",
+   "personId": "T06",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 259,
+   "text": "Three notebooks show the exit question.",
+   "codes": [
+    "evidence"
+   ]
+  },
+  {
+   "segmentId": "segment-260",
+   "utteranceId": "utterance-260",
+   "personId": "T05",
+   "unitId": "lesson-3",
+   "stanzaId": "Reflect-5",
+   "stage": "Reflect",
+   "turnIndex": 260,
+   "text": "The comparison works because both groups can see the exit question.",
+   "codes": [
+    "explanation"
+   ]
+  }
+ ]
+}

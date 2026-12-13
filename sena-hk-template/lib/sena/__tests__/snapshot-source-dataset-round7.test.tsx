@@ -81,7 +81,7 @@ function mountWorkspaceRestore(onDataset: () => void) {
   let restore: ((snapshot: SenaProjectSnapshot, fileName: string) => Promise<void>) | undefined;
   const noop = () => undefined;
   const setters = new Proxy({}, {
-    get: (_target, property) => property === "setDataset" ? onDataset : noop
+    get: (_target, property) => property === "operationScope" ? undefined : property === "setDataset" ? onDataset : noop
   }) as ProjectSnapshotRestoreActionOptions;
 
   function Harness() {

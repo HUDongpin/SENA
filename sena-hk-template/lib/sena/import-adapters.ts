@@ -188,8 +188,9 @@ function normalizeSubtitleTranscriptText(text: string) {
   return normalized.join("\n");
 }
 
-function cleanTranscriptText(text: string, name: string): { dataset: SenaDataset; warnings: string[] } {
+function cleanTranscriptText(text: string, name: string, sourcePrefix = ""): { dataset: SenaDataset; warnings: string[] } {
   const warnings: string[] = [];
+  const unitId = `${sourcePrefix}${name.replace(/\W+/g, "-").toLowerCase() || "transcript"}`;
   const lines = text
     .replace(/^\uFEFF/, "")
     .split(/\r?\n/)
@@ -217,10 +218,10 @@ function cleanTranscriptText(text: string, name: string): { dataset: SenaDataset
       return;
     }
     const speaker = match[2].trim();
-    const personId = speakerIds.get(speaker) ?? `p-${speakerIds.size + 1}`;
+    const personId = speakerIds.get(speaker) ?? `${sourcePrefix}p-${speakerIds.size + 1}`;
     speakerIds.set(speaker, personId);
     const turnIndex = utterances.length + 1;
-    const utteranceId = `u-${turnIndex}`;
+    const utteranceId = `${sourcePrefix}u-${turnIndex}`;
     const rawText = match[3].trim();
     const lineCodes = extractCodes(rawText);
     const stage = turnIndex <= Math.ceil(parsedTurnCount / 3)
@@ -232,7 +233,7 @@ function cleanTranscriptText(text: string, name: string): { dataset: SenaDataset
     utterances.push({
       id: utteranceId,
       personId,
-      unitId: name.replace(/\W+/g, "-").toLowerCase() || "transcript",
+      unitId,
       stanzaId: `stanza-${Math.ceil(turnIndex / 3)}`,
       stage,
       turnIndex,
@@ -255,10 +256,10 @@ function cleanTranscriptText(text: string, name: string): { dataset: SenaDataset
 
     if (lineCodes.length > 0) {
       coded_segments.push({
-        segmentId: `cs-${turnIndex}`,
+        segmentId: `${sourcePrefix}cs-${turnIndex}`,
         utteranceId,
         personId,
-        unitId: name.replace(/\W+/g, "-").toLowerCase() || "transcript",
+        unitId,
         stanzaId: `stanza-${Math.ceil(turnIndex / 3)}`,
         stage,
         turnIndex,
@@ -637,6 +638,7 @@ function transformationsForProfile(profile: SenaImportAdapterSource["profile"]) 
     return [
       "subtitle cue normalization",
       "speaker-turn parsing",
+      "source-scoped generated identities when combining uploaded files",
       "hashtag/{{code}} marker extraction",
       "adjacent-speaker interaction derivation",
       "Plan/Teach/Reflect stage heuristic"
@@ -760,11 +762,12 @@ function buildCleaningManifest(
 
 export async function importSenaEnterpriseFiles(files: UploadLike[]): Promise<SenaEnterpriseImportResult> {
   const tables: SenaMappedTable[] = [];
+  const generatedTranscriptTables = new Set<SenaMappedTable>();
   const sources: SenaImportAdapterSource[] = [];
   const warnings: string[] = [];
   let datasetMetadata: SenaDatasetMetadata | undefined;
 
-  for (const file of files) {
+  for (const [fileIndex, file] of files.entries()) {
     const lowerName = file.name.toLowerCase();
     if (lowerName.endsWith(".xlsx")) {
       const excelImport = await readExcelImport(await file.arrayBuffer(), file.name);
@@ -827,16 +830,24 @@ export async function importSenaEnterpriseFiles(files: UploadLike[]): Promise<Se
     }
 
     if (lowerName.endsWith(".txt") || lowerName.endsWith(".md")) {
-      const adapted = cleanTranscriptText(text, file.name);
-      tables.push(...datasetToTables(adapted.dataset, file.name));
+      // Synthesized identities are local to each transcript, not evidence that
+      // its first speaker/turn is the same actor/row as another source's first.
+      // Keep the historical IDs for single-file imports; scope multi-file IDs
+      // by upload position so repeated or sanitization-colliding names are safe.
+      const adapted = cleanTranscriptText(text, file.name, files.length > 1 ? `transcript-${fileIndex + 1}-` : "");
+      const transcriptTables = datasetToTables(adapted.dataset, file.name);
+      transcriptTables.forEach((table) => generatedTranscriptTables.add(table));
+      tables.push(...transcriptTables);
       sources.push({ name: file.name, profile: "cleaned-transcript", rows: adapted.dataset.utterances.length, warnings: adapted.warnings });
       warnings.push(...adapted.warnings);
       continue;
     }
 
     if (lowerName.endsWith(".srt") || lowerName.endsWith(".vtt")) {
-      const adapted = cleanTranscriptText(normalizeSubtitleTranscriptText(text), file.name);
-      tables.push(...datasetToTables(adapted.dataset, file.name));
+      const adapted = cleanTranscriptText(normalizeSubtitleTranscriptText(text), file.name, files.length > 1 ? `transcript-${fileIndex + 1}-` : "");
+      const transcriptTables = datasetToTables(adapted.dataset, file.name);
+      transcriptTables.forEach((table) => generatedTranscriptTables.add(table));
+      tables.push(...transcriptTables);
       sources.push({ name: file.name, profile: "cleaned-transcript", rows: adapted.dataset.utterances.length, warnings: adapted.warnings });
       warnings.push(...adapted.warnings);
       continue;
@@ -864,6 +875,36 @@ export async function importSenaEnterpriseFiles(files: UploadLike[]): Promise<Se
   }
 
   if (tables.length === 0) throw new Error("No supported SENA import tables were found.");
+  // Generated transcript IDs do not prove identity with an analyst-declared
+  // row. Check after reading every source so upload order cannot erase an
+  // actor/evidence row or join unrelated units during merged de-duplication.
+  if (generatedTranscriptTables.size > 0) {
+    const generatedIdentities = new Map<string, { name: string; label: string; id: string }>();
+    const declaredIdentities = new Set<string>();
+    for (const table of tables) {
+      const fields: Array<[string, string]> = table.table === "people" ? [["id", "person"]]
+        : table.table === "utterances" ? [["id", "utterance"], ["unitId", "unit"]]
+        : table.table === "coded_segments" ? [["segmentId", "segment"], ["unitId", "unit"]]
+        : [];
+      for (const row of table.rows) {
+        for (const [field, label] of fields) {
+          const id = scalar(row[table.mapping[field]]);
+          if (!id) continue;
+          const key = `${label}:${id}`;
+          if (generatedTranscriptTables.has(table)) generatedIdentities.set(key, { name: table.name, label, id });
+          else declaredIdentities.add(key);
+        }
+      }
+    }
+    for (const [key, generated] of generatedIdentities) {
+      if (declaredIdentities.has(key)) {
+        throw new Error(
+          `${generated.name}: Generated transcript ${generated.label} ID "${generated.id}" collides with a declared identity in another uploaded file. ` +
+          "Rename the declared ID or import these sources separately."
+        );
+      }
+    }
+  }
   const result = buildSenaDatasetFromTables(tables);
   if (datasetMetadata) result.dataset.metadata = datasetMetadata;
   // Adapter-level cleaning notes (ragged-row repairs, transcript/forum cleaning)
@@ -903,7 +944,7 @@ export async function importSenaEnterpriseFiles(files: UploadLike[]): Promise<Se
 export type SenaImportDataGovernance = SenaAnalysisRunInput["dataGovernance"];
 
 function hasOpaquePersonIds(dataset: SenaDataset) {
-  return dataset.people.length > 0 && dataset.people.every((person) => /^p-\d+$/i.test(person.id));
+  return dataset.people.length > 0 && dataset.people.every((person) => /^(?:transcript-\d+-)?p-\d+$/i.test(person.id));
 }
 
 /**

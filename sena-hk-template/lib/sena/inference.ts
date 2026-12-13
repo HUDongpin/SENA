@@ -1,4 +1,5 @@
 import { SENA_LEGACY_SCHEMA_VERSIONS, SENA_SCHEMA_VERSIONS } from "./schema-registry";
+import { buildSenaStanzaWindowId } from "./stanza-window";
 import { buildSenaModel } from "./model";
 import { SENA_DETERMINISTIC_NUMERICAL_RUNTIME } from "./runtime-constants";
 import {
@@ -105,6 +106,8 @@ export type SenaGroupComparisonResult = {
   permutation: {
     iterations: number;
     seed: number;
+    /** Historical results without a marker use the original strict comparison. */
+    tieRule?: "scaled-epsilon";
     pTwoSided: number;
     nullLower: number;
     nullUpper: number;
@@ -408,6 +411,7 @@ function computeSenaGroupComparisonDeterministicFields(input: {
   groupB: string;
   permutationIterations: number;
   permutationSeed: number;
+  tieRule?: "scaled-epsilon";
   bootstrapIterations: number;
 }) {
   const a = input.metricUniverse
@@ -432,8 +436,14 @@ function computeSenaGroupComparisonDeterministicFields(input: {
     }
     return mean(shuffled.slice(0, a.length)) - mean(shuffled.slice(a.length));
   });
+  // Reordering the same observations changes a floating-point sum by a
+  // few ulps. Bound roundoff for two mean differences at the observed scale.
+  // No absolute floor: small but genuine effects on small scales stay distinct.
+  const tolerance = input.tieRule === "scaled-epsilon"
+    ? 4 * Number.EPSILON * combined.length * combined.reduce((max, x) => Math.max(max, Math.abs(x)), 0)
+    : 0;
   const pTwoSided = (
-    permutationSamples.filter((sample) => Math.abs(sample) >= Math.abs(observedDifference)).length + 1
+    permutationSamples.filter((sample) => Math.abs(sample) >= Math.abs(observedDifference) - tolerance).length + 1
   ) / (permutationSamples.length + 1);
   const bootstrapSeed = addCanonicalUint32(input.permutationSeed, 7919);
   const bootstrapRandom = seededRandom(bootstrapSeed);
@@ -451,6 +461,7 @@ function computeSenaGroupComparisonDeterministicFields(input: {
     permutation: {
       iterations: input.permutationIterations,
       seed: input.permutationSeed,
+      ...(input.tieRule ? { tieRule: input.tieRule } : {}),
       pTwoSided: round(pTwoSided),
       nullLower: round(quantile(permutationSamples, 0.025)),
       nullUpper: round(quantile(permutationSamples, 0.975)),
@@ -517,6 +528,7 @@ function buildSenaGroupComparisonFromCanonicalSource(
     groupB: input.groupB,
     permutationIterations: iterations,
     permutationSeed: seed,
+    tieRule: "scaled-epsilon",
     bootstrapIterations
   });
 
@@ -1017,7 +1029,10 @@ function admitComparisonCarrier(
 
   if (!hasExactCarrierKeys(value.permutation, [
     "iterations", "seed", "pTwoSided", "nullLower", "nullUpper", "samplesPreview"
-  ]) || !hasExactCarrierKeys(value.bootstrap, [
+  ], currentSource ? ["tieRule"] : []) ||
+    (Object.hasOwn(value.permutation, "tieRule") &&
+      (value.permutation.tieRule !== "scaled-epsilon" || !admitCarrierText(value.permutation.tieRule, budget))) ||
+    !hasExactCarrierKeys(value.bootstrap, [
     "iterations", "seed", "meanDifferenceLower", "meanDifferenceUpper", "samplesPreview"
   ]) || !hasExactCarrierKeys(value.diagnostics, [
     "totalPeople", "comparedPeople", "minGroupSize", "balancedDesign", "smallSample", "metricScale"
@@ -1346,6 +1361,7 @@ function isCanonicalGroupComparisonSourceEvidence(
       groupB: comparison.groupB as string,
       permutationIterations: permutation.iterations,
       permutationSeed: permutation.seed,
+      tieRule: permutation.tieRule,
       bootstrapIterations: bootstrap.iterations
     });
   } catch {
@@ -2507,7 +2523,7 @@ function estimateAdmittedSenaGroupComparisonSourceModelWorkUnits(
     if (typeof segment.unitId === "string" && typeof segment.stanzaId === "string") {
       reserveSourceText(segment.unitId);
       reserveSourceText(segment.stanzaId);
-      participationWindows.add(`${segment.unitId}::${segment.stanzaId}`);
+      participationWindows.add(buildSenaStanzaWindowId(segment.unitId, segment.stanzaId));
     }
   }
   const activeCodes = Math.min(codes, referencedCodes.size);
@@ -2617,6 +2633,7 @@ function currentComparisonVerificationKeyBody(
     permutation: {
       iterations: permutation.iterations,
       seed: permutation.seed,
+      ...(permutation.tieRule ? { tieRule: permutation.tieRule } : {}),
       pTwoSided: permutation.pTwoSided,
       nullLower: permutation.nullLower,
       nullUpper: permutation.nullUpper,

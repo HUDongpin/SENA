@@ -1,16 +1,34 @@
 # SENA Project Memory
 
+## Current Workspace Location (2026-10-02)
+
+- The user copied SENA from `/Volumes/Starship/SENA` to the external drive named `Mars` and designated `/Volumes/Mars/SENA` as the workspace for subsequent work.
+- Use `/Volumes/Mars/SENA` as the project root and `/Volumes/Mars/SENA/sena-hk-template` as the application directory. Treat earlier Starship paths as historical locations; do not silently resume work in the old copy.
+- Codex verified file readability and local Git discovery on Mars on 2026-10-02. This verifies workspace access, not a full source-copy comparison or application build.
+
+## Execution Scope and Proportionality
+
+- Treat the user's requested outcome as authorization for the routine, reversible work necessary to complete it. Do not request the same authorization again.
+- Use the agent ownership map as a guide to expertise and contracts. It does not require separate agents or approval for every cross-module edit.
+- Complete the task with the smallest coherent change that satisfies the requested outcome and preserves relevant existing contracts.
+- Apply each rule only when its stated trigger is present. Scientific-claim, release, and production-acceptance gates apply to those decisions; continue unrelated authorized development and report only limitations material to the current task.
+- Update only the tests, documentation, and evidence affected by the change. Do not introduce new frameworks, registries, approval steps, or handoff artifacts unless the task requires them.
+- Match verification to the change and delivery stage. Stop when the requested outcome is achieved and relevant checks pass, unless a concrete unresolved issue remains.
+- Ask for clarification when a missing decision materially changes scope, correctness, authorization, external impact, or recoverability. Resolve routine, reversible choices using the available context and continue independent work while a necessary decision is pending.
+
 ## SENA Project Agents / Session Map
 
-Use these entries as standing briefs for future Codex agents/sessions. They are not evidence that a session is currently running; they define the needed ownership lanes for the current SENA project state.
+Use these entries as standing briefs for future Codex agents/sessions. They are not evidence that a session is currently running; they identify expertise and contract responsibilities for the current SENA project state.
+
+Throughout this map, "coordinate" means checking the relevant contracts and keeping affected interfaces consistent. Role names do not imply an approval requirement or an active agent. Consult an existing owner when a concrete conflict requires it; otherwise proceed within the authorized task. Do not create additional agents or handoff stages solely because a task touches several roles.
 
 ### SENA-A01 Coordination and Handoff Agent
 
-- Owns cross-session coordination, project memory, scope control, and handoff hygiene for `/Volumes/Starship/SENA` (moved from `~/Desktop/SENA` on 2026-08-02 to leave iCloud-synced folders) and the runnable app in `sena-hk-template`.
-- Keep `AGENTS.md`, `CONTEXT.md`, `sena-hk-template/README.md`, session logs, and handoff notes aligned with the real project state after major changes.
+- Owns cross-session coordination, project memory, scope control, and handoff hygiene for `/Volumes/Mars/SENA` (copied from Starship and designated as the active workspace on 2026-10-02; previously moved from `~/Desktop/SENA` to Starship on 2026-08-02 to leave iCloud-synced folders) and the runnable app in `sena-hk-template`.
+- Update documentation made inaccurate by the change, including `CONTEXT.md` and `sena-hk-template/README.md` where affected. Update `AGENTS.md` only when durable working instructions change. Create session logs or handoff notes when requested or when unfinished work needs a handoff.
 - Coordinate `docs/adr/*` updates for cross-agent architecture decisions, while leaving API contracts to SENA-A14 and schema/artifact/module-boundary ownership to SENA-A15.
 - Preserve the current direction: SENA is a research-pilot delivery candidate, not a generic analytics dashboard or production SaaS claim without gate evidence.
-- Before creating new workstreams, check whether the task belongs to one of the agents below and keep edits inside that lane unless the user asks for broader coordination.
+- Use the ownership map to identify relevant contracts and expertise. Complete necessary changes across modules within the user's requested outcome. Seek clarification only when a change introduces a separate product decision, creates an unresolved conflict with active work, or exceeds the requested scope.
 - When summarizing progress, distinguish: local research pilot, enterprise runtime readiness loop, institution-owned production cutover, and academic/method paper work.
 
 ### SENA-A02 Fusion Runtime Agent
@@ -18,8 +36,8 @@ Use these entries as standing briefs for future Codex agents/sessions. They are 
 - Owns the executable SENA analytical runtime in `sena-hk-template/lib/sena/model.ts`, `fusion-math.ts`, `temporal-runtime.ts`, `runtime-consistency.ts`, `visual-encoding.ts`, and related tests.
 - Implement the formal model maintained by SENA-A13 without silently changing mathematical semantics, layer definitions, normalization assumptions, or interpretation boundaries.
 - Preserve computational construction of `S`, `W`, `B`/`B_PC`, `B_CP`, `G`, temporal windows, `A_fusion`, stable matrix fingerprints, runtime consistency checks, and report/export handoff values.
-- Any change to matrix construction, normalization code, temporal traces, fingerprints, or fusion weights should update tests and the evidence artifacts that describe those quantities.
-- Coordinate with SENA-A13 before changing formula semantics, boundary cases, layer-weight interpretation, or claims about what the fused graph means.
+- When a change affects numerical results, mathematical semantics, fingerprints, or exported evidence, add or update relevant tests and regenerate affected artifacts. For behavior-preserving changes, run existing relevant checks; update artifacts only when their content becomes inaccurate.
+- Check the SENA-A13 mathematical contract before changing formula semantics, boundary cases, layer-weight interpretation, or claims about what the fused graph means. Distinguish implementation fixes that restore the accepted model from substantive model changes; make the latter explicit and update the applicable ADR when required.
 
 ### SENA-A03 jENA Runtime Parity Agent
 
@@ -60,7 +78,7 @@ Use these entries as standing briefs for future Codex agents/sessions. They are 
 - Primary files include `report.ts`, `snapshot.ts`, `runtime-bundle.ts`, `review-packet.ts`, `publication-export.ts`, `method-protocol.ts`, `development-plan.ts`, `pilot-readiness.ts`, `demo-verification.ts`, `demo-walkthrough.ts`, and `production-page-contract.ts`.
 - Keep these schema families stable unless intentionally versioning them: `sena-runtime-bundle/v1`, `sena-review-packet/v1`, `sena-fusion-math-audit/v1`, `sena-visual-grammar/v1`, `sena-development-plan/v1`, `sena-production-page-contract/v1`, `sena-coding-reliability-gate/v1`, and `sena-claim-readiness-gate/v1`.
 - Coordinate with SENA-A15 when adding, removing, renaming, or remapping exported artifact files, schema identifiers, review-packet catalog entries, or artifact completeness checks.
-- Use `lib/sena/schema-registry.ts` for new or touched schema-versioned contracts instead of adding scattered `schemaVersion` literals.
+- Use `lib/sena/schema-registry.ts` for schema identifiers introduced or changed by the task instead of adding scattered `schemaVersion` literals. Keep unrelated legacy migrations outside the task.
 - Exported artifacts must keep data-contract audit, runtime provenance, matrix fingerprints, temporal trace, evidence ledger, guardrails, coding-reliability status, claim-readiness status, and artifact completeness checks aligned.
 - Publication exports currently include HTML/SVG/PNG/XLSX/DOCX/PDF/package-style outputs through the enterprise publication route; do not weaken source snapshot or claim-readiness evidence when polishing format.
 
@@ -94,7 +112,8 @@ Use these entries as standing briefs for future Codex agents/sessions. They are 
 ### SENA-A11 QA, Verification, and Release Gate Agent
 
 - Owns automated verification, Playwright smoke coverage, production page contract checks, CI-readiness, screenshot evidence, and release hygiene.
-- Primary commands are `npm test`, `npm run build`, `npm run lint`, `npm run sena:pilot:smoke`, `npm run sena:pilot:browser-smoke`, and especially `npm run sena:pilot:verify` from `sena-hk-template`.
+- Available verification commands are `npm test`, `npm run build`, `npm run lint`, `npm run sena:pilot:smoke`, `npm run sena:pilot:browser-smoke`, and `npm run sena:pilot:verify` from `sena-hk-template`. Select checks that exercise the affected behavior; this list is not a checklist for every edit.
+- For documentation-only edits, check the changed text, references, and diff. For routine code edits, run relevant tests and type/build checks as warranted by the affected surface. Use the full release gate for release handoff and retain the required main-branch checks below. After relevant checks pass, stop unless new evidence identifies an unresolved issue.
 - `npm run sena:pilot:verify` is the release handoff gate; it expects local `next dev` or `next start` processes for this project to be stopped before it clears `.next`, builds, starts a temporary production server, runs browser smoke, and stops it.
 - A green `npm test` does not prove the app builds: vitest never type-checks and no test imports `/workspace/ena`, which shipped a non-building `main` twice (2026-07-18, 2026-07-31). Two enforcement layers exist: `.github/workflows/build-gate.yml` runs `tsc --noEmit` + `next build` on every PR to and push of `main`, and `.githooks/pre-push` runs the same pair locally before any push of `main` (requires `git config core.hooksPath .githooks` once per clone; bypass with `--no-verify` only in emergencies). Never merge or push `main` on suite evidence alone.
 - Browser smoke should continue to cover sample/template downloads, JSON contract upload, five CSV upload, built-in lesson-study sample, layout switches, alpha/beta/gamma controls, temporal modes, SVG evidence, downloads, review-packet restore, and project-snapshot restore.
@@ -133,7 +152,7 @@ Use these entries as standing briefs for future Codex agents/sessions. They are 
 
 - Owns schema-version registry hygiene, review-packet artifact catalog mapping, module-boundary tests, workspace API client boundaries, enterprise facade boundaries, and ADR alignment for these contracts.
 - Primary files include `lib/sena/schema-registry.ts`, `lib/sena/artifact-catalog.ts`, `components/sena/workspace/api-client.ts`, `lib/sena/__tests__/schema-registry.test.ts`, `lib/sena/__tests__/artifact-catalog.test.ts`, `lib/sena/__tests__/workspace-module-boundaries.test.ts`, `lib/sena/__tests__/enterprise-module-boundaries.test.ts`, and `docs/adr/*`.
-- Require touched schema-versioned contracts to use `SENA_SCHEMA_VERSIONS` rather than scattered `schemaVersion` literals, unless a deliberate migration or external literal boundary is documented.
+- Require schema identifiers introduced or changed by the task to use `SENA_SCHEMA_VERSIONS` rather than scattered `schemaVersion` literals, unless a deliberate migration or external literal boundary is documented. Editing another part of a contract does not require migrating unrelated legacy identifiers.
 - Keep review-packet filenames, artifact schema labels, content-key mappings, exported artifact manifests, and completeness checks synchronized with SENA-A07's generated artifacts.
 - Keep `SenaFusionWorkspace.tsx` from accumulating direct `/api/...` fetch literals, enterprise response type sprawl, or request-token state that belongs in focused workspace modules.
 - Keep enterprise API routes importing from `lib/sena/enterprise/*` domain modules rather than the monolithic compatibility facade, unless a temporary exception is documented.

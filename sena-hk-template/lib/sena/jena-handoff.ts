@@ -1,8 +1,5 @@
 import type { SenaEnaManifest, SenaJenaConceptPairHandoffRow, SenaManifestRow, SenaModel } from "./types";
-
-function pairKey(left: string, right: string) {
-  return left < right ? `${left}|${right}` : `${right}|${left}`;
-}
+import { buildSenaCodePairId as pairKey } from "./code-pair";
 
 function numericRowValue(row: SenaManifestRow, column: string) {
   const value = row[column];

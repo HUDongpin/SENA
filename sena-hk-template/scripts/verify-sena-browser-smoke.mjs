@@ -256,6 +256,89 @@ async function closeResearchDetailsDrawer(page) {
   }
 }
 
+async function verifyFourViews(page) {
+  const plot = page.getByTestId("sena-four-views");
+  const scene = plot.locator("#scene");
+  const expectView = async (view, expected) => {
+    await plot.locator(`#scene[data-view="${view}"][data-moving="false"]`).waitFor({ timeout: defaultTimeout });
+    const counts = await scene.evaluate(svg => ["s", "w", "b"].map(layer => svg.querySelectorAll(".edge-" + layer).length));
+    if (counts.join() !== expected.join()) throw new Error(`Four views ${view} drew ${counts}, expected ${expected}.`);
+  };
+  await expectView("fusion", [28, 34, 83]);
+  await plot.getByRole("radio", { name: "Plan" }).check();
+  await expectView("fusion", [9, 15, 33]);
+  assertTextIncludes(await plot.locator("#caption").innerText(), "W 15 of 25", "Plan corpus threshold");
+  await plot.getByRole("radio", { name: "Full conversation" }).check();
+  await plot.getByRole("tab", { name: "SNA layer" }).click();
+  await expectView("sna", [28, 0, 0]);
+  await page.keyboard.press("3");
+  await expectView("ena", [0, 34, 0]);
+  const examples = plot.getByLabel("Plot dataset");
+  const landing = await scene.textContent();
+  assertTextIncludes(landing, "22.2%", "simulated teacher SVD1");
+  assertTextIncludes(landing, "21.3%", "simulated teacher SVD2");
+  assertTextIncludes(await plot.locator("#provenance").textContent(), "sena-teachers-simulated-v2", "teacher source");
+  const [download] = await Promise.all([
+    page.waitForEvent("download", { timeout: defaultTimeout }),
+    plot.locator("#provenance a[download]").click()
+  ]);
+  const teacherFile = new URL("../public/sena-examples/sena-showcase-contract.json", import.meta.url);
+  if (!(await readFile(await download.path())).equals(await readFile(teacherFile))) {
+    throw new Error("The teacher preview download differs from the five-table fixture.");
+  }
+  await examples.selectOption("manual");
+  await expectView("ena", [0, 34, 0]);
+  assertTextIncludes(await scene.textContent(), "32.9%", "original manual SVD1");
+  assertTextIncludes(await scene.textContent(), "16.7%", "original manual SVD2");
+  await examples.selectOption("showcase");
+  await expectView("ena", [0, 34, 0]);
+  assertTextIncludes(await scene.textContent(), "22.2%", "restored teacher SVD1");
+  await plot.locator("#plot").focus();
+  await page.keyboard.press("4");
+  await expectView("between", [0, 0, 83]);
+  await scene.getByRole("button", { name: /^Teacher A,/ }).press("Enter");
+  assertTextIncludes(await plot.locator("#selection").innerText(), "sends 26", "pinned person");
+  await page.keyboard.press("Escape");
+  if (await plot.locator(".pinned").count()) throw new Error("Escape did not clear the four-view selection.");
+  await plot.locator("#table-details summary").click();
+  assertNumber(await plot.locator("#table-scroll tbody tr").count(), 88, "complete B table");
+  assertNumber(await plot.locator("#table-scroll tbody tr:not(.off)").count(), 83, "drawn B table");
+  await plot.locator("#table-details summary").click();
+  await page.keyboard.press("1");
+  await expectView("fusion", [28, 34, 83]);
+}
+
+async function verifyFourViewWorkbook(page) {
+  // Read the five pilot CSVs into a workbook in memory. Exercise the actual
+  // browser ExcelJS build through the landing page's existing Upload path.
+  const { default: ExcelJS } = await import("exceljs");
+  const workbook = new ExcelJS.Workbook();
+  for (const path of sampleCsvPaths) {
+    const name = path.split("lesson-study-").pop().replace(/\.csv$/, "");
+    const source = await new ExcelJS.Workbook().csv.readFile(path, { map: value => value });
+    const sheet = workbook.addWorksheet(name);
+    source.eachRow(row => sheet.addRow(row.values));
+  }
+  await page.getByTestId("sena-upload-input").setInputFiles({
+    name: "pilot.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    buffer: await workbook.xlsx.writeBuffer()
+  });
+  await waitForVisibleText(page, "excel-workbook:");
+  const plot = page.locator('[data-testid="sena-four-views"][data-source="project"]');
+  await plot.locator('#scene[data-moving="false"]').waitFor({ timeout: defaultTimeout });
+  const facts = () => plot.locator("#scene").evaluate(svg => ({
+    axes: Array.from(svg.querySelectorAll(".axis-title"), node => node.textContent),
+    weights: Array.from(svg.querySelectorAll(".edge"), edge => [edge.getAttribute("class"), edge.dataset.weight])
+  }));
+  const workbookFacts = await facts();
+  assertTextIncludes(await plot.locator("#caption").innerText(), "4 people · 7 codes · 10 coded segments", "XLSX project");
+  await uploadFilesByTestId(page, "sena-upload-input", sampleCsvPaths);
+  await waitForVisibleText(page, "5 mapped tables loaded.");
+  if (JSON.stringify(await facts()) !== JSON.stringify(workbookFacts)) {
+    throw new Error("Four views produced different axes or raw edge weights for the same XLSX and CSV data.");
+  }
+}
+
 async function verifyResponsiveWorkspaceShell(browser, url) {
   for (const width of [375, 768, 1024, 1440]) {
     const height = width >= 1280 ? 1100 : 900;
@@ -263,6 +346,16 @@ async function verifyResponsiveWorkspaceShell(browser, url) {
     const page = await context.newPage();
     try {
       await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
+      await page.getByTestId("sena-four-views").locator("#scene").waitFor({ timeout: defaultTimeout });
+      if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) {
+        throw new Error(`Four views overflow horizontally at ${width}px.`);
+      }
+      await page.locator("#table-details summary").click();
+      if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) {
+        throw new Error(`Expanded four-view table overflows the page at ${width}px.`);
+      }
+      await page.locator("#table-details summary").click();
+      await clickByTestId(page, "open-analysis-studio");
       await page.locator(width < 1280
         ? '[data-testid="workspace-mobile-figure-composition"]'
         : '[data-testid="workspace-desktop-figure-composition"]').waitFor({ state: "visible", timeout: defaultTimeout });
@@ -349,6 +442,10 @@ async function verifyResponsiveWorkspaceShell(browser, url) {
         await page.locator('[data-testid="workspace-secondary-plot"]').waitFor({ state: "visible", timeout: defaultTimeout });
       }
 
+      if (width === 1440) {
+        await clickByTestId(page, "open-four-views");
+        await verifyFourViewWorkbook(page);
+      }
       if (width === 1024) {
         await page.setViewportSize({ width: 1440, height });
         await page.locator('[data-testid="workspace-desktop-figure-composition"]').waitFor({ state: "visible", timeout: defaultTimeout });
@@ -859,7 +956,6 @@ async function verifyPilotAssetLinks(page, url) {
   await page.locator('[data-testid="pilot-asset-integrity"]').waitFor({ state: "visible", timeout: defaultTimeout });
   await page.locator('[data-visual-role="pilot-asset-integrity"]').first().waitFor({ state: "attached", timeout: defaultTimeout });
   const integritySignal = await page.locator('[data-testid="pilot-asset-integrity"]').first().innerText({ timeout: defaultTimeout });
-  assertTextIncludes(integritySignal, "14 manifest fingerprints", "pilot asset integrity signal");
 
   const links = await page.locator('[data-testid="pilot-asset-link"]').evaluateAll((anchors) => anchors.map((anchor) => ({
     href: anchor.getAttribute("href") ?? "",
@@ -867,9 +963,6 @@ async function verifyPilotAssetLinks(page, url) {
     kind: anchor.getAttribute("data-asset-kind") ?? "",
     label: anchor.textContent?.replace(/\s+/g, " ").trim() ?? ""
   })));
-  if (links.length !== 15) {
-    throw new Error(`Expected 15 pilot asset links, received ${links.length}.`);
-  }
   for (const link of links) {
     if (link.href !== link.dataHref) {
       throw new Error(`Pilot asset link data href mismatch for ${link.label}: href=${link.href}; data=${link.dataHref}.`);
@@ -882,9 +975,7 @@ async function verifyPilotAssetLinks(page, url) {
   const manifestLinks = links.filter((link) => link.kind === "manifest");
   const sampleLinks = links.filter((link) => link.kind === "sample");
   const templateLinks = links.filter((link) => link.kind === "template");
-  if (manifestLinks.length !== 1 || sampleLinks.length !== 6 || templateLinks.length !== 8) {
-    throw new Error(`Unexpected pilot asset counts: manifest=${manifestLinks.length}; sample=${sampleLinks.length}; template=${templateLinks.length}.`);
-  }
+  if (manifestLinks.length !== 1) throw new Error(`Expected one pilot manifest link, received ${manifestLinks.length}.`);
 
   const manifest = JSON.parse(await fetchPilotAssetText(page, url, manifestLinks[0].href));
   if (manifest.schemaVersion !== "sena-pilot-package-manifest/v1") {
@@ -899,6 +990,9 @@ async function verifyPilotAssetLinks(page, url) {
     throw new Error("Pilot template links do not match package manifest assets.templates.");
   }
   const integrityEntries = manifest.assetIntegrity ?? [];
+  assertTextIncludes(integritySignal, `${integrityEntries.length} manifest fingerprints`, "pilot asset integrity signal");
+  const expectedLinks = 1 + manifest.assets.sample.length + manifest.assets.templates.length;
+  if (links.length !== expectedLinks) throw new Error(`Expected ${expectedLinks} pilot asset links, received ${links.length}.`);
   if (integrityEntries.length !== sampleLinks.length + templateLinks.length) {
     throw new Error(`Pilot manifest assetIntegrity should cover ${sampleLinks.length + templateLinks.length} assets, received ${integrityEntries.length}.`);
   }
@@ -1036,6 +1130,7 @@ async function prepareArtifactDownloadPage(browser, url) {
   });
   const page = await context.newPage();
   await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
+  await clickByTestId(page, "open-analysis-studio");
   // A fresh context opens on the default Fusion figure, not the Diagnostic
   // Canvas — this page never switches layout.
   await page.locator('[data-testid="sena-fusion-plane-orbit"]').first().waitFor({ state: "visible", timeout: defaultTimeout });
@@ -2250,6 +2345,8 @@ export async function verifySenaBrowserSmoke(url = smokeUrlFromCli()) {
   try {
     await verifyResponsiveWorkspaceShell(browser, url);
     await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
+    await verifyFourViews(page);
+    await clickByTestId(page, "open-analysis-studio");
     await page.locator('[data-testid="sena-fusion-plane-orbit"]').first().waitFor({ state: "visible", timeout: defaultTimeout });
     await verifyWorkspaceShellAndPlotViews(page);
     await verifyDiagnosticFusionCanvasLayouts(page);

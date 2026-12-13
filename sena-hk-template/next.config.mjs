@@ -9,6 +9,9 @@ const nextConfig = {
   reactStrictMode: true,
   generateBuildId: async () => generateSenaNextBuildId(projectRoot),
   webpack(config, { dev, isServer }) {
+    // Workspace XLSX import needs the workbook API only. Modern browsers
+    // already supply the ES primitives bundled again in ExcelJS's default build.
+    if (!isServer && config.resolve?.alias) config.resolve.alias["exceljs$"] = "exceljs/dist/exceljs.bare.min.js";
     if (dev || isServer) return config;
     const splitChunks = config.optimization?.splitChunks;
     if (!splitChunks || typeof splitChunks !== "object") {

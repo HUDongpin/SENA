@@ -1177,7 +1177,7 @@ describe("SENA workspace module boundaries", () => {
     expect(mappedTableHookSource).toContain("setLocalEnterpriseValidationResult(null)");
     expect(mappedTableHookSource).toContain("mapped table${tables.length === 1 ? \"\" : \"s\"} loaded");
     expect(mappedTableHookSource).toContain("updateUploadedTable");
-    expect(mappedTableHookSource).toContain("uploadedTables.map");
+    expect(mappedTableHookSource).toContain("commitUploadedTables((tables) => tables.map");
     expect(mappedTableHookSource).toContain("updateTableContract");
     expect(mappedTableHookSource).toContain("updateTableField");
     expect(mappedTableHookSource).toContain("const mapping = { ...current.mapping }");
@@ -1223,7 +1223,7 @@ describe("SENA workspace module boundaries", () => {
     expect(uploadHookSource).toContain("SENA_SCHEMA_VERSIONS.reviewPacket");
     expect(uploadHookSource).toContain("SENA_SCHEMA_VERSIONS.demoVerification");
     expect(uploadHookSource).toContain("parseSenaCsv");
-    expect(uploadHookSource).toContain("importFilesViaEnterpriseApi(files)");
+    expect(uploadHookSource).toContain("importFilesViaEnterpriseApi(files, isCurrent)");
     expect(workspaceSource).not.toContain("async function handleContractUpload");
     expect(workspaceSource).not.toContain("SENA_SCHEMA_VERSIONS.projectSnapshot");
     expect(workspaceSource).not.toContain("parseSenaCsv(text)");

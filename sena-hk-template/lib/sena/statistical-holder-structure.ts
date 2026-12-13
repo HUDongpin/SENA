@@ -692,6 +692,9 @@ function assertEnaManifest(value: unknown, context: string) {
     if (outputs.rotationVariance !== undefined) {
       finiteNumberRecord(outputs.rotationVariance, `${context}.outputs.rotationVariance`);
     }
+    if (outputs.retainedVariance !== undefined) {
+      finiteNumberRecord(outputs.retainedVariance, `${context}.outputs.retainedVariance`);
+    }
     if (outputs.goodnessOfFit !== undefined) {
       recordArrayField(outputs, "goodnessOfFit", `${context}.outputs`, [
         "dimension", "pearson", "spearman", "pearsonLower", "pearsonUpper"
@@ -709,11 +712,15 @@ function assertEnaManifest(value: unknown, context: string) {
       enumField(rotation, "method", `${context}.outputs.rotation`, ["svd", "mean"]);
       stringArrayField(rotation, "columns", `${context}.outputs.rotation`);
       assertNumberMatrix(rotation.matrix, `${context}.outputs.rotation.matrix`);
+      if (rotation.retainedBasis !== undefined && rotation.retainedBasis !== null) {
+        assertNumberMatrix(rotation.retainedBasis, `${context}.outputs.rotation.retainedBasis`);
+      }
       numberArrayField(rotation, "eigenvalues", `${context}.outputs.rotation`);
       numberArrayField(rotation, "centerVector", `${context}.outputs.rotation`);
     }
     for (const field of [
-      "connectionCounts", "lineWeights", "pointsForProjection", "points", "nodePositions", "centroids"
+      "connectionCounts", "lineWeights", "pointsForProjection", "points", "nodePositions", "centroids",
+      ...(outputs.jenaRidgeNodePositions === undefined ? [] : ["jenaRidgeNodePositions"])
     ]) {
       arrayField(outputs, field, `${context}.outputs`).forEach((entry, index) => {
         manifestRow(entry, `${context}.outputs.${field}[${index}]`);
@@ -843,6 +850,11 @@ function assertPairReport(value: JsonRecord, field: string, context: string) {
 function assertValidation(value: unknown, context: string) {
   const validation = record(value, context);
   requiredFields(validation, context, ["metricProvenance", "sensitivity", "stability", "nullModels"]);
+  if (validation.aggregation !== undefined) {
+    const basis = recordField(validation, "aggregation", context, ["layerTotals", "stanzaKey"]);
+    enumField(basis, "layerTotals", `${context}.aggregation`, ["typed-edges"]);
+    enumField(basis, "stanzaKey", `${context}.aggregation`, ["unitId+stanzaId"]);
+  }
   recordArrayField(validation, "metricProvenance", context, [
     "id", "label", "scope", "source", "implementation", "parityStatus", "interpretationLimit"
   ]).forEach((entry, index) => {

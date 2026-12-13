@@ -117,7 +117,12 @@ describe("A01 protected G registration successor", () => {
     }
     expect(candidate.workItems.filter((item: any) => item.taskId === gTaskId)).toHaveLength(1);
     expect(candidate.branches.filter((branch: any) => branch.name === gBranch)).toHaveLength(1);
-    expect(rules.validateRegistry(candidate).errors).toEqual([]);
+    const candidateClock = vi.spyOn(Date, "now").mockReturnValue(Date.parse(candidate.updatedAt));
+    try {
+      expect(rules.validateRegistry(candidate).errors).toEqual([]);
+    } finally {
+      candidateClock.mockRestore();
+    }
     expect(rules.postPr83ProtectedLaneShapeAllowed(
       candidate.workItems.find((item: any) => item.taskId === "SENA-BRANCH-RETIREMENT-20260829"),
       candidate

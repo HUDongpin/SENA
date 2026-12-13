@@ -252,8 +252,10 @@ export function useEnterpriseRefreshActions({
         undefined,
         { errorMessage: "Could not load enterprise session." }
       ).catch(() => null);
+      // A successful refresh can reveal a cross-tab login/session replacement;
+      // the previous token is bound to the old session even when both have users.
+      resetEnterpriseCsrfToken();
       if (!me?.user) {
-        resetEnterpriseCsrfToken();
         clearEnterpriseSessionState();
         return;
       }

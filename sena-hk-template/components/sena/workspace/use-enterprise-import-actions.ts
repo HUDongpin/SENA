@@ -9,6 +9,7 @@ import type {
   SenaDemoVerificationCheck,
   SenaProjectSnapshot
 } from "@/lib/sena/types";
+import { useWorkspaceOperationScope, type WorkspaceOperationScope } from "./workspace-operation-scope";
 import { importEnterpriseFilesAction } from "./enterprise-actions";
 import type {
   EnterpriseAnalysisRun,
@@ -51,6 +52,7 @@ function withImportWarnings(dataset: SenaDataset, warnings: string[] | undefined
 }
 
 export type EnterpriseImportActionsOptions = {
+  operationScope?: WorkspaceOperationScope;
   enterpriseUserPresent: boolean;
   activeEnterpriseTeamId: string;
   enterpriseCsrfHeaders: () => Promise<Record<string, string>>;
@@ -70,13 +72,14 @@ export type EnterpriseImportActionsOptions = {
   setEnterpriseImportRuns: StateSetter<EnterpriseImportRun[]>;
   setEnterpriseProjects: StateSetter<EnterpriseProjectSummary[]>;
   setEnterpriseAnalysisRuns: StateSetter<EnterpriseAnalysisRun[]>;
-  restoreProjectSnapshot: (snapshot: SenaProjectSnapshot, fileName: string) => void | Promise<void>;
+  restoreProjectSnapshot: (snapshot: SenaProjectSnapshot, fileName: string, isCurrent?: () => boolean) => void | Promise<void>;
   refreshEnterpriseState: () => Promise<void>;
   refreshEnterpriseCollaboration: (projectId?: string) => Promise<void>;
   touchEnterprisePresence: (projectId?: string, options?: { quiet?: boolean }) => Promise<void>;
 };
 
 export function useEnterpriseImportActions({
+  operationScope,
   enterpriseUserPresent,
   activeEnterpriseTeamId,
   enterpriseCsrfHeaders,
@@ -101,12 +104,14 @@ export function useEnterpriseImportActions({
   refreshEnterpriseCollaboration,
   touchEnterprisePresence
 }: EnterpriseImportActionsOptions) {
-  const importFilesLocallyWithEnterpriseAdapters = useCallback(async (files: File[]) => {
-    setEnterpriseBusy(true);
+  const operations = useWorkspaceOperationScope(operationScope);
+  const importFilesLocallyWithEnterpriseAdapters = useCallback(async (files: File[], isCurrent = operations.begin()) => {
+    const releaseBusy = operations.acquireBusy(setEnterpriseBusy);
     setWorkspaceRailMode("sets");
     try {
       const { importSenaEnterpriseFiles } = await import("@/lib/sena/import-adapters");
       const result = await importSenaEnterpriseFiles(files);
+      if (!isCurrent()) return;
       setDataset(withImportWarnings(result.dataset, result.warnings));
       setUploadedTables([]);
       setDemoManualReviews({});
@@ -120,11 +125,13 @@ export function useEnterpriseImportActions({
       setImportError(null);
       setEnterpriseMessage(`Local import completed without sign-in: ${result.dataset.people.length} people, ${result.dataset.utterances.length} utterances, ${result.warnings.length} warnings. Sign in to persist uploads, import runs, and saved projects.`);
     } catch (error) {
+      if (!isCurrent()) return;
       setImportError(formatResearcherImportError(error, "Local enterprise import failed."));
     } finally {
-      setEnterpriseBusy(false);
+      releaseBusy();
     }
   }, [
+    operations,
     setDataset,
     setDemoManualReviews,
     setEnterpriseBusy,
@@ -139,12 +146,12 @@ export function useEnterpriseImportActions({
     setWorkspaceRailMode
   ]);
 
-  const importFilesViaEnterpriseApi = useCallback(async (files: File[]) => {
+  const importFilesViaEnterpriseApi = useCallback(async (files: File[], isCurrent = operations.begin()) => {
     if (!enterpriseUserPresent) {
-      await importFilesLocallyWithEnterpriseAdapters(files);
+      await importFilesLocallyWithEnterpriseAdapters(files, isCurrent);
       return;
     }
-    setEnterpriseBusy(true);
+    const releaseBusy = operations.acquireBusy(setEnterpriseBusy);
     setWorkspaceRailMode("sets");
     try {
       const importTitle = files.length === 1
@@ -160,8 +167,13 @@ export function useEnterpriseImportActions({
           title: importTitle,
           description: `Created from enterprise import of ${files.map((file) => file.name).join(", ")}.`
         },
-        { csrfHeaders: enterpriseCsrfHeaders }
+        { csrfHeaders: async () => {
+          const headers = await enterpriseCsrfHeaders();
+          if (!isCurrent()) throw new Error("Workspace changed before the import request was sent.");
+          return headers;
+        } }
       );
+      if (!isCurrent()) return;
       if (!payload.dataset) {
         // A queued 202 returns a server-job receipt, not an import result;
         // leave the current workspace dataset untouched instead of clobbering
@@ -171,7 +183,8 @@ export function useEnterpriseImportActions({
         return;
       }
       if (payload.persistedProject?.snapshot) {
-        await restoreProjectSnapshot(payload.persistedProject.snapshot, payload.persistedProject.title);
+        await restoreProjectSnapshot(payload.persistedProject.snapshot, payload.persistedProject.title, isCurrent);
+        if (!isCurrent()) return;
         setActiveEnterpriseProjectId(payload.persistedProject.id);
       } else {
         setDataset(payload.dataset);
@@ -213,15 +226,19 @@ export function useEnterpriseImportActions({
       setLocalEnterpriseValidationResult(null);
       if (payload.persistedProject?.id) {
         await refreshEnterpriseState();
+        if (!isCurrent()) return;
         await refreshEnterpriseCollaboration(payload.persistedProject.id);
+        if (!isCurrent()) return;
         await touchEnterprisePresence(payload.persistedProject.id, { quiet: true });
       }
     } catch (error) {
+      if (!isCurrent()) return;
       setImportError(formatResearcherImportError(error, "Enterprise import failed."));
     } finally {
-      setEnterpriseBusy(false);
+      releaseBusy();
     }
   }, [
+    operations,
     activeEnterpriseTeamId,
     enterpriseCsrfHeaders,
     enterpriseUserPresent,

@@ -258,12 +258,9 @@ export function buildSenaEnaPlotComposition(
     network,
     units,
     codePositions,
-    // A manifest emitted before `rotationVariance` existed carries only the
-    // renormalized shares; titling from those is the bug this fixes, but a
-    // rotation basis cannot be invented from them (the missing normalizer is
-    // the variance mass outside the drawn axes), so an old manifest keeps its
-    // old titles rather than a fabricated correction.
-    variance: manifest.outputs.rotationVariance ?? manifest.outputs.variance,
+    // Borrowed SVD axes use the source's retained subspace. Independent fits
+    // use the full rotation. Old manifests may carry only displayed shares.
+    variance: manifest.outputs.retainedVariance ?? manifest.outputs.rotationVariance ?? manifest.outputs.variance,
     displayedVariance: manifest.outputs.variance,
     // The audit's unit count is the projection's, not the plot's: a point row
     // whose person id or coordinates are unusable is dropped above, and counting

@@ -1,4 +1,6 @@
 import { SENA_SCHEMA_VERSIONS } from "./schema-registry";
+import { buildSenaStanzaWindowId } from "./stanza-window";
+import { buildSenaCodePairId as pairKey } from "./code-pair";
 import type {
   SenaEnaManifest,
   SenaModel,
@@ -30,10 +32,6 @@ function sameNumbers(left: number[][], right: number[][], epsilon = 1e-12) {
       row.length === (right[rowIndex]?.length ?? -1) &&
       row.every((value, columnIndex) => Math.abs(value - (right[rowIndex]?.[columnIndex] ?? Number.NaN)) <= epsilon)
     ));
-}
-
-function pairKey(left: string, right: string) {
-  return left < right ? `${left}|${right}` : `${right}|${left}`;
 }
 
 function setEquals(left: Set<string>, right: Set<string>) {
@@ -165,7 +163,7 @@ export function buildSenaRuntimeConsistencyAudit({
   const deterministic = model.options.numericalRuntime !== undefined;
   const codedSegments = model.dataset.coded_segments;
   const expectedEnaUnits = uniqueCount(codedSegments.map((segment) => segment.personId));
-  const expectedEnaConversations = uniqueCount(codedSegments.map((segment) => `${segment.unitId}::${segment.stanzaId}`));
+  const expectedEnaConversations = uniqueCount(codedSegments.map((segment) => buildSenaStanzaWindowId(segment.unitId, segment.stanzaId)));
   const expectedCodeColumns = model.dataset.codebook.map((code) => code.id);
   const jenaComputedIfPossible = model.dataset.codebook.length >= 2 && codedSegments.length > 0;
   const jenaConceptPairAudit = buildJenaConceptPairAudit(model, enaManifest);

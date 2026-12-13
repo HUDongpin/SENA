@@ -498,12 +498,14 @@ describe("enterprise claim evidence package integrity", () => {
       const {
         sourceSchemaVersion: _sourceSchemaVersion,
         sourceEvidence: _sourceEvidence,
+        permutation: { tieRule: _v2TieRule, ...permutation },
         effectSize,
         ...rest
       } = entry;
       return {
         ...rest,
         schemaVersion: SENA_LEGACY_SCHEMA_VERSIONS.groupComparison,
+        permutation,
         effectSize: {
           cohenD: effectSize.cohenD ?? 0,
           hedgesG: effectSize.hedgesG ?? 0,
