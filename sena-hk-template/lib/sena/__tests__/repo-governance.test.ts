@@ -2409,8 +2409,12 @@ describe("SENA repository governance", () => {
       (item: { taskId?: string }) =>
         item.taskId === PROTECTED_CURRENTNESS_REPAIR_TASK_FOR_TEST
     );
-    const activeWriterCount = registry.workItems.filter((item: { disposition: string }) =>
-      ["active", "ready-for-pr"].includes(item.disposition)
+    const preservation = JSON.parse(readFileSync(
+      join(root, "coordination", "repo-governance", "september-q-preservation.json"),
+      "utf8"
+    )) as { taskId: string };
+    const activeWriterCount = registry.workItems.filter((item: { taskId: string; disposition: string }) =>
+      item.taskId !== preservation.taskId && ["active", "ready-for-pr"].includes(item.disposition)
     ).length;
     // The repository-security workflow always runs this command. Fresh clones
     // lack the local-only H tree, and the verifier test process does not
@@ -2436,14 +2440,14 @@ describe("SENA repository governance", () => {
     expect(result.stdout).toContain("SENA_REPO_REGISTRY pass");
     expect(result.stdout).toContain(`activeWriters=${activeWriterCount}`);
 
-    // Preserve the summaries while corrupting a field that the full registry
-    // validation must still reject in the current candidate bytes.
+    // The live preservation record binds the historical registry bytes. An
+    // altered registry must be refused before any operational writer is counted.
     const invalid = structuredClone(registry);
     invalid.policy.remoteIdentity.owner = "untrusted-fixture-owner";
     writeFileSync(join(root, registryRelativePath), JSON.stringify(invalid));
     const rejected = runNode(script, ["registry"], options);
     expect(rejected.status).not.toBe(0);
-    expect(rejected.stderr).toContain("policy.remoteIdentity must match");
+    expect(rejected.stderr).toContain("september-q-preservation-registry-mismatch");
   });
 
   it("rejects an expired active heartbeat identically on reconstruction and the physical path", () => {
