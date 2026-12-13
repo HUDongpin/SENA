@@ -2409,8 +2409,12 @@ describe("SENA repository governance", () => {
       (item: { taskId?: string }) =>
         item.taskId === PROTECTED_CURRENTNESS_REPAIR_TASK_FOR_TEST
     );
-    const activeWriterCount = registry.workItems.filter((item: { disposition: string }) =>
-      ["active", "ready-for-pr"].includes(item.disposition)
+    const preservation = JSON.parse(readFileSync(
+      join(root, "coordination", "repo-governance", "september-q-preservation.json"),
+      "utf8"
+    )) as { taskId: string };
+    const activeWriterCount = registry.workItems.filter((item: { taskId: string; disposition: string }) =>
+      item.taskId !== preservation.taskId && ["active", "ready-for-pr"].includes(item.disposition)
     ).length;
     // The repository-security workflow always runs this command. Fresh clones
     // lack the local-only H tree, and the verifier test process does not

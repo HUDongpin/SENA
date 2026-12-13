@@ -11,38 +11,27 @@
       "push",
       "pr"
     ],
-    "authorizedAt": "2026-12-13T09:18:55.854Z"
+    "authorizedAt": "2026-12-13T09:31:58.453Z"
   },
   "task": {
-    "taskId": "SENA-STATIC-JS-RESERVE-20261213",
+    "taskId": "SENA-Q-FREEZE-RELEASE-TEST-20261213",
     "threadId": "01a26e05-0c98-7761-ac5e-7847114fc1fa",
     "ownerKey": "Codex-release-01a26e05-0c98-7761-ac5e-7847114fc1fa",
-    "branch": "codex/sena-static-js-reserve",
-    "worktreePath": "/Users/dongpinhu/.codex/worktrees/sena-static-js-reserve/SENA",
-    "baseSha": "9fd5d641509380e7bf14b99107b41d51683ede5b",
-    "commitBaseSha": "9fd5d641509380e7bf14b99107b41d51683ede5b",
+    "branch": "codex/sena-q-freeze-release-test",
+    "worktreePath": "/Users/dongpinhu/.codex/worktrees/sena-q-freeze-release-test/SENA",
+    "baseSha": "f93177c680c206a977283f28d1305e8d0b08bdf2",
+    "commitBaseSha": "f93177c680c206a977283f28d1305e8d0b08bdf2",
     "allowedPaths": [
       "coordination/repo-governance/local-workspace.json",
-      "sena-hk-template/app/layout.tsx",
-      "sena-hk-template/components/AnalyticsGallery.tsx",
-      "sena-hk-template/components/EthicsSection.tsx",
-      "sena-hk-template/components/Hero.tsx",
-      "sena-hk-template/components/MethodSection.tsx",
-      "sena-hk-template/components/MotionProvider.tsx",
-      "sena-hk-template/components/NavBar.tsx",
-      "sena-hk-template/components/NetworkVisualization.tsx",
-      "sena-hk-template/components/ResearchCases.tsx",
-      "sena-hk-template/components/Workflow.tsx",
-      "sena-hk-template/components/WorkspacePreview.tsx",
-      "sena-hk-template/components/sena/docs/DocsCardsClient.tsx"
+      "sena-hk-template/lib/sena/__tests__/repo-governance.test.ts"
     ],
     "disposition": "active",
-    "noPrReason": "Restore the fixed release reserve by limiting the client to animation capabilities already used by the frontend."
+    "noPrReason": "Align the full release test with the authorized operational exclusion of the frozen Q writer."
   },
   "historicalSource": {
     "repo": "/Volumes/Starship/SENA",
-    "commit": "9fd5d641509380e7bf14b99107b41d51683ede5b",
-    "tree": "4d8a58a29a47f020c5c1f1a08d9830a2aaa6e7d2",
+    "commit": "f93177c680c206a977283f28d1305e8d0b08bdf2",
+    "tree": "5c11dc980c7f22023ec3d3a77e89c1b943ebe9c5",
     "registryPath": "coordination/repo-governance/active-work.json",
     "registryBlob": "114b5970659ef139f5f02000330c8dd2399ec508",
     "registrySha256": "7a9fabfc42270ed5d7ef11bb536282d73fbdbe7307fbb9eb07d5458de275e39f"
@@ -72,6 +61,7 @@
       "refs/heads/codex/sena-a01-repo-governance-20260827 1cc64c17a6b1d562fee0bdb8b9737da50e25678a",
       "refs/heads/codex/sena-branch-retirement-20260829 e24c635d1f53fccb2264c6be002aec2775de127c",
       "refs/heads/codex/sena-coding-scope-mars-20261020 1d1478b5c8f35961b36281ca2dc984a80b05a2f2",
+      "refs/heads/codex/sena-conference-preview-final fa9c4192080ad999818b067e8491cb2f47af6f90",
       "refs/heads/codex/sena-conference-preview-rehearsal c728b18ae798e53dcd2b09e26e2dd2a2cd29df86",
       "refs/heads/codex/sena-convergence-currentness-20260907 b9c25385453ee4da26e261c945dd125b0cd856ab",
       "refs/heads/codex/sena-convergence-integration-20260906 c782aa03940028a2c19db18dfddec55370c797b1",
@@ -99,6 +89,7 @@
       "refs/heads/codex/sena-release-g7-repair-20261021 65c257bcb3b2304880331564b7c52fa24fdb9cf7",
       "refs/heads/codex/sena-release-worker-20261213 64d3f84f9203abf1ff3546ecef43b6e2e28a11d8",
       "refs/heads/codex/sena-september-q-preservation 553ba77340608f32bf3f74811de49ff697c55d1e",
+      "refs/heads/codex/sena-static-js-reserve cf558727811193bdf83fa16f7d3b4beb2919948e",
       "refs/heads/codex/sena-statistical-integrity-v2 c81e6b337f7dc4fcac8baca49517b2f42c3eb774",
       "refs/heads/codex/sena-worker-proof-20261028 db3033acad2d72d5535ab208e4da8d1fc57f6f9d",
       "refs/heads/codex/sena-worker-proof-after-q-freeze 57146c2e05238d1c8c9116863362a9a90a0e66f5",
@@ -114,11 +105,12 @@
       "refs/preserve/sena-evidenceflow-autostash-20260828T211255 ea2ef23babd57c4f0cbf5cfe8b9cf6fd290bf972",
       "refs/preserve/sena-evidenceflow-autostash-20260828T233440 20337a8d9286d09ed3ff42f4c67f1b103e221fb8",
       "refs/quarantine/sena-branch-retirement-20260829/ledger-reconciliation-2026-08-19 18d542f707e56aa9d043dd497e0efe48b540db20",
-      "refs/remotes/origin/HEAD 9fd5d641509380e7bf14b99107b41d51683ede5b",
+      "refs/remotes/origin/HEAD f93177c680c206a977283f28d1305e8d0b08bdf2",
       "refs/remotes/origin/codex/sena-a01-g-governance-successor-20260923 bdb168636f4d10f8764c8236344d08fe062326da",
       "refs/remotes/origin/codex/sena-a01-repo-governance-20260827 1cc64c17a6b1d562fee0bdb8b9737da50e25678a",
       "refs/remotes/origin/codex/sena-branch-retirement-20260829 ba85b0f66f80669197a2181e9dfab0e0044c9246",
       "refs/remotes/origin/codex/sena-coding-scope-mars-20261020 1d1478b5c8f35961b36281ca2dc984a80b05a2f2",
+      "refs/remotes/origin/codex/sena-conference-preview-final fa9c4192080ad999818b067e8491cb2f47af6f90",
       "refs/remotes/origin/codex/sena-evidenceflow-v1-20260828 a6d76c3f77fa550e503b8fa3a3faf6ed9c878898",
       "refs/remotes/origin/codex/sena-four-views-release-20261213 24f0c64b218c9bb7cfb8d5e9c0255a4cdef5b3da",
       "refs/remotes/origin/codex/sena-governance-fixture-clock-20261213 f2f7209d231a2c9c38491475b9d7296d4ec5aa91",
@@ -138,6 +130,7 @@
       "refs/remotes/origin/codex/sena-release-g7-repair-20261021 65c257bcb3b2304880331564b7c52fa24fdb9cf7",
       "refs/remotes/origin/codex/sena-release-worker-20261213 64d3f84f9203abf1ff3546ecef43b6e2e28a11d8",
       "refs/remotes/origin/codex/sena-september-q-preservation 553ba77340608f32bf3f74811de49ff697c55d1e",
+      "refs/remotes/origin/codex/sena-static-js-reserve cf558727811193bdf83fa16f7d3b4beb2919948e",
       "refs/remotes/origin/codex/sena-worker-proof-20261028 db3033acad2d72d5535ab208e4da8d1fc57f6f9d",
       "refs/remotes/origin/codex/sena-worker-proof-after-q-freeze 57146c2e05238d1c8c9116863362a9a90a0e66f5",
       "refs/remotes/origin/cursor/a4-usability-empty-import-inspector-9f0f 81633f22f95666026dec59257271f31ea37b9884",
@@ -193,7 +186,7 @@
       "refs/remotes/origin/grok/governance-currentness-heartbeat-20261011 20e1ffb32b78118ae57b4bd59627df4e406f57f0",
       "refs/remotes/origin/grok/governance-currentness-heartbeat-20261013 f283e82a4d1a533f01d88faf82547c91b1311646",
       "refs/remotes/origin/grok/governance-currentness-heartbeat-20261015 0d75b892716fba6904b24134c245d4631264468b",
-      "refs/remotes/origin/main 9fd5d641509380e7bf14b99107b41d51683ede5b",
+      "refs/remotes/origin/main f93177c680c206a977283f28d1305e8d0b08bdf2",
       "refs/rescue/sena-20260827/reflog-only-0190acc 0190acc272f12b037cf7b85443e6e8114668589a",
       "refs/rescue/sena-20260827/unreachable-005f997236ad 005f997236ad2e67701badba6da4131247453a0f",
       "refs/rescue/sena-20260827/unreachable-145c56698300 145c56698300649d31530ed3bb2755b6743ce35b",
@@ -261,10 +254,10 @@
       },
       {
         "path": "/Users/dongpinhu/.codex/worktrees/sena-conference-preview-rehearsal/SENA",
-        "head": "c728b18ae798e53dcd2b09e26e2dd2a2cd29df86",
-        "branch": "refs/heads/codex/sena-conference-preview-rehearsal",
+        "head": "fa9c4192080ad999818b067e8491cb2f47af6f90",
+        "branch": "refs/heads/codex/sena-conference-preview-final",
         "present": true,
-        "dirtyFingerprint": "4ec30ced5ac2f33d735e63de05416f96945809fbbfb641df9af014e85e4b2314"
+        "dirtyFingerprint": "59a835c9ecd114cc552fc97994eeeb46ef2b600570c18e5b1048040eafd43d88"
       },
       {
         "path": "/Users/dongpinhu/.codex/worktrees/sena-four-views-publish-20261213/SENA",
@@ -289,10 +282,10 @@
       },
       {
         "path": "/Users/dongpinhu/.codex/worktrees/sena-postgres-audit-delivery/SENA",
-        "head": "9fd5d641509380e7bf14b99107b41d51683ede5b",
+        "head": "f93177c680c206a977283f28d1305e8d0b08bdf2",
         "branch": null,
         "present": true,
-        "dirtyFingerprint": "83d30dd63131a4314ba68e431fe435568c2305800cb19f11192bba80f9289311"
+        "dirtyFingerprint": "0d2f7c007f5a3d01eee83c361c996e91670f858507adadc8bdda7630b2d109ce"
       },
       {
         "path": "/Users/dongpinhu/.codex/worktrees/sena-preview-load-diagnostic/SENA",
@@ -314,6 +307,13 @@
         "branch": "refs/heads/codex/sena-september-q-preservation",
         "present": true,
         "dirtyFingerprint": "2d723ac61fa1f0918160787258010d949dc33b3bbc2d5b6fe46483a41261ae4d"
+      },
+      {
+        "path": "/Users/dongpinhu/.codex/worktrees/sena-static-js-reserve/SENA",
+        "head": "f93177c680c206a977283f28d1305e8d0b08bdf2",
+        "branch": null,
+        "present": true,
+        "dirtyFingerprint": "0d2f7c007f5a3d01eee83c361c996e91670f858507adadc8bdda7630b2d109ce"
       },
       {
         "path": "/Users/dongpinhu/.codex/worktrees/sena-worker-proof-20261028/SENA",
