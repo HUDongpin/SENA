@@ -215,6 +215,7 @@ export {
 } from "./import";
 export {
   buildSenaReliabilityDashboard,
+  senaIrrNominalAlpha,
   buildSenaReliabilityClaimEligibility,
   isCurrentSenaReliabilityDashboard,
   normalizeSenaReliabilityDashboard,

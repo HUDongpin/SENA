@@ -1,10 +1,12 @@
 import {
+  hasEnterprisePermission,
   requireEnterprisePermission,
   rolePermissions,
   type SenaEnterpriseRole
 } from "./access-control";
 import type { SenaEnterpriseSessionContext } from "./auth-session";
 import { SenaEnterpriseError } from "./errors";
+import { notificationVisibleToContext } from "./notifications-delivery";
 import { appendAudit } from "./ops-audit";
 import type { SenaEnterpriseProvisioningMetadata } from "./provisioning";
 import {
@@ -38,21 +40,34 @@ function publicUser(user: SenaEnterpriseUser) {
 
 function listEnterpriseTeamStateFromDb(db: SenaEnterpriseDb, context: SenaEnterpriseSessionContext) {
   const teamIds = new Set(context.teams.map((team) => team.id));
+  const auditTeamIds = new Set(context.teams
+    .filter((team) => hasEnterprisePermission(context, team.id, "team:manage"))
+    .map((team) => team.id));
+  const auditUserIds = new Set(db.memberships
+    .filter((membership) => auditTeamIds.has(membership.teamId))
+    .map((membership) => membership.userId));
   return {
     teams: context.teams,
     memberships: db.memberships.filter((membership) => teamIds.has(membership.teamId)),
     users: db.users
       .filter((user) => db.memberships.some((membership) => membership.userId === user.id && teamIds.has(membership.teamId)))
       .map(publicUser),
-    invitations: db.invitations.filter((invitation) => teamIds.has(invitation.teamId)),
+    invitations: db.invitations.filter((invitation) => (
+      teamIds.has(invitation.teamId) && hasEnterprisePermission(context, invitation.teamId, "member:invite")
+    )),
     uploads: db.uploads.filter((upload) => teamIds.has(upload.teamId)),
     importRuns: db.importRuns.filter((run) => teamIds.has(run.teamId)),
     analysisRuns: db.analysisRuns.filter((run) => teamIds.has(run.teamId)),
     reliabilityRuns: db.reliabilityRuns.filter((run) => teamIds.has(run.teamId)),
     validationRuns: db.validationRuns.filter((run) => teamIds.has(run.teamId)),
     expertReviews: db.expertReviews.filter((review) => teamIds.has(review.teamId)),
-    notifications: db.notifications.filter((notification) => !notification.teamId || teamIds.has(notification.teamId)),
-    auditLog: db.auditLog.filter((entry) => !entry.teamId || teamIds.has(entry.teamId)).slice(0, 100)
+    notifications: db.notifications.filter((notification) => (
+      (!notification.teamId || teamIds.has(notification.teamId)) &&
+      notificationVisibleToContext(context, notification)
+    )),
+    auditLog: db.auditLog.filter((entry) => (
+      entry.teamId ? auditTeamIds.has(entry.teamId) : Boolean(entry.userId && auditUserIds.has(entry.userId))
+    )).slice(0, 100)
   };
 }
 

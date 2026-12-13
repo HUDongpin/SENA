@@ -1,5 +1,9 @@
 # SENA Context
 
+## Current Workspace (2026-10-02)
+
+The user copied the project from `/Volumes/Starship/SENA` to the external drive `Mars` and designated `/Volumes/Mars/SENA` for future work. The application directory is `/Volumes/Mars/SENA/sena-hk-template`. Codex verified that the current chat and the saved `SENA` project use the Mars root, that project files are readable, and that Git resolves to `/Volumes/Mars/SENA/.git`. Older saved `sena-hk-template` project entries still reference Starship; use the Mars `SENA` entry for continued work. This access check did not compare every copied file or run an application build.
+
 ## Purpose
 
 SENA is a research-pilot workbench for evidence-traceable fusion of social network analysis and epistemic network analysis. The current delivery target is local pilot readiness and reviewer handoff, not a claim that the system is already a staffed production SaaS.
@@ -22,7 +26,9 @@ The release workflow distinguishes an isolated self-managed Vercel preview rehea
 - Runtime bundle: the schema-versioned handoff artifact that carries runtime provenance, matrices, reports, audits, temporal traces, and evidence.
 - Review packet: the reviewer-facing package that embeds the runtime bundle plus report, visual grammar, readiness gates, and export manifest.
 - Temporal Fusion Arc: the preferred temporal trace story view, organized as Plan -> Teach -> Reflect.
-- A1 Inner Solid Mesh: the current Fusion Canvas grammar: S as thick blue outer-orbit social arcs, W as solid purple concept links, B as translucent cyan bridge ribbons, and G as low-emphasis pink contribution arcs.
+- Layered Fusion Plot opens at `/workspace/sena`. Fusion, SNA layer, ENA layer and Between layers share raw S/W/B_PC weights and full-conversation display scales. Scope changes refit jENA while retaining the full social layout and band order. The initial teacher example is computed from the five simulated tables in `public/sena-examples/sena-showcase-contract.json` using the same numerical profile as a fresh upload. Its stage-level S, W and B counts were calibrated to the November 2026 handoff. The original rows remain unavailable. The selector keeps the precomputed manual snapshot separate. The human–AI example and imported projects also use the analysis runtime.
+- Analysis studio (`/workspace/sena#studio`) retains the editable project, original plots, Temporal Fusion Arc, evidence, review and export tools. The Four views link displays that project. Switching to an example does not replace the project.
+- A1 Inner Solid Mesh: the Analysis studio diagnostic Fusion Canvas grammar: S as thick blue outer-orbit social arcs, W as solid purple concept links, B as translucent cyan bridge ribbons, and G as low-emphasis pink contribution arcs.
 - Enterprise runtime: the local auth/team/project/import/reliability/validation/governance readiness loop used to harden institutional handoff behavior.
 
 ## Runtime Boundaries
@@ -36,10 +42,17 @@ The release workflow distinguishes an isolated self-managed Vercel preview rehea
 - The 2026-06-27 `npm run sena:pilot:verify` release handoff gate passed after the blocking local SENA server on port 3005 was stopped.
 - The 2026-06-27T16:59:26Z self-managed go-live check exited `ready` after `npm run sena:self-managed:workflow` refreshed backup/release evidence and `npm run sena:post-cutover:observe -- --watch --attest` completed the real 60-minute post-cutover observation. This proves the configured self-managed enterprise closeout gate, not institution-owned SaaS cutover.
 
+## Numerical validation and simulation (2026-12-12)
+
+- [Four Views validation](docs/validation/four-views/README.md) covers the seeded teacher example, independent R checks and controlled simulations. The strict R checks passed all 2,702,929 numerical cells for 318 cases across two profiles on the reference installation. The original all-output flag also counts stochastic igraph partitions (860/1,088 exact), so it remains false. Keep the claims exploratory.
+- New SENA projections use unpenalized least-squares node positions and corresponding centroids and fit diagnostics. The original jENA positions remain in `jenaRidgeNodePositions`. Older snapshots replay their exact ridge fit. Shared SVD projections carry the source nodes and variance subspace, and report `retainedVariance` separately from full and displayed shares. Near-null space parity depends on the reference LAPACK arithmetic. Default Four Views scopes still fit independently.
+- Reliability gates keep the canonical nominal alpha. `senaIrrNominalAlpha` provides the irr 0.85 complete-rating convention separately for comparison.
+- New group comparisons mark their permutation tie rule. New report validation records the typed edge and unit/stanza conventions. Historical snapshots and unmarked comparisons replay their own exact conventions. The snapshot replay estimate charges the optimized resampling and scaling work, retaining the 50 million unit ceiling and the original cumulative publication budget.
+
 ## Code Ownership Lanes
 
 - Fusion math and runtime: `sena-hk-template/lib/sena/model.ts`, `fusion-math.ts`, `temporal-runtime.ts`, runtime consistency, and visual encoding.
-- Workspace UI and visual grammar: `sena-hk-template/components/sena/SenaFusionWorkspace.tsx` and `components/sena/workspace/*`.
+- Workspace UI and visual grammar: `sena-hk-template/components/sena/SenaFusionWorkspace.tsx`, `components/sena/four-views/*` and `components/sena/workspace/*`.
 - Enterprise platform: `sena-hk-template/lib/sena/enterprise.ts`, `lib/sena/enterprise/*`, auth/project/team/provisioning/routes, and enterprise tests.
 - Evidence exports: report, snapshot, runtime bundle, review packet, publication export, production page contract, and pilot-readiness artifacts.
 - Contract registry: `sena-hk-template/lib/sena/schema-registry.ts` is the source of named v1 schema identifiers.
@@ -51,4 +64,7 @@ The release workflow distinguishes an isolated self-managed Vercel preview rehea
 - Keep claims exploratory-only unless method, data governance, runtime consistency, coding reliability, validation, and human review gates pass.
 - Preserve `data-testid="sena-fusion-canvas"` and `data-testid="temporal-fusion-arc"` for production page and browser smoke contracts.
 - Prefer adding new enterprise route imports from domain modules under `lib/sena/enterprise/*`; keep `lib/sena/enterprise.ts` as a compatibility facade while the migration is staged.
+- Team-state reads preserve invitation authority, notification recipient visibility, and manager-scoped audit access on both enterprise state adapters.
+- Remote SSO binds existing provider/subject identities first; new account links and invitation redemption require a verified email claim.
+- Analysis window and code-pair IDs distinguish ambiguous delimiter tuples without changing unambiguous IDs. Stage windows use observed turn bounds; snapshot restores can retain the exact reconstructed historical stage presentation. jENA evidence skips code IDs that overwrite metadata or alias generated connection columns.
 - When the worktree is broadly dirty, follow `docs/review-slices/2026-06-21-dirty-worktree-review-slices.md` and review one slice at a time before starting new implementation.

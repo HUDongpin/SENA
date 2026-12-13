@@ -1,4 +1,5 @@
 import type { SenaEdge, SenaLayer, SenaModel } from "./types";
+import { buildSenaCodePairId as codePairKey } from "./code-pair";
 
 export type SenaEdgeStrokeScale = {
   layers: Record<SenaLayer, { min: number; max: number; span: number }>;
@@ -40,10 +41,6 @@ export const senaEdgeStrokeRanges: Record<SenaLayer, { min: number; max: number 
  * 5.2-15.6px. ADR 0009 (P2): lanes nest, and a 15.6px lane cannot nest.
  */
 export const senaOrbitSocialStrokeRange = { min: 2.5, max: 8.5 } as const;
-
-function codePairKey(codeA: string, codeB: string) {
-  return codeA < codeB ? `${codeA}|${codeB}` : `${codeB}|${codeA}`;
-}
 
 export function buildConceptPairContributionMap(model: Pick<SenaModel, "pairReport">) {
   return new Map(model.pairReport.map((pair) => [

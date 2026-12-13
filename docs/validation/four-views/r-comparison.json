@@ -1,0 +1,1173 @@
+{
+  "versions": {
+    "R": "4.4.2",
+    "rENA": "0.3.1",
+    "sna": "2.8",
+    "igraph": "2.2.2",
+    "jsonlite": "2.0.0",
+    "irr": "0.85",
+    "icr": "0.6.6",
+    "node": "v24.15.0",
+    "jena-js": "0.6.2",
+    "sna.js": "0.4.0"
+  },
+  "inputSHA256": "bf45541b070cf332a24a27c8725a3b01fa9809c515d5e342754026f34a343aa3",
+  "referenceSHA256": "1895f8d3b346b6c63d7e88d3ee333e2ae669cf8c11512a74507f2cb9200a0042",
+  "aggregate": {
+    "cells": 2702929,
+    "failed": 0
+  },
+  "matchedDefinitions": {
+    "cases": 318,
+    "runtimeProfiles": 2,
+    "enaCases": 31,
+    "metrics": 110,
+    "cells": 2702166,
+    "failed": 0
+  },
+  "additionalPackageComparisons": {
+    "cells": 763,
+    "failed": 0
+  },
+  "numericalPackageParity": true,
+  "directPackageParity": false,
+  "igraph": {
+    "runsPerGraph": 32,
+    "runs": 1088,
+    "exact": 860,
+    "exactPartitions": {
+      "teachers/full": 32,
+      "teachers/Plan": 32,
+      "teachers/Teach": 24,
+      "teachers/Reflect": 13,
+      "ai/full": 32,
+      "ai/Explore": 31,
+      "ai/Analyze": 32,
+      "ai/Conclude": 22,
+      "lesson/full": 32,
+      "lesson/Plan": 32,
+      "lesson/Teach": 32,
+      "lesson/Reflect": 32,
+      "random-0/full": 28,
+      "random-0/shared": 17,
+      "random-1/full": 24,
+      "random-1/mean": 24,
+      "random-1/shared": 3,
+      "random-2/full": 32,
+      "random-2/shared": 1,
+      "random-3/full": 17,
+      "random-3/shared": 1,
+      "random-4/full": 30,
+      "random-5/full": 20,
+      "random-6/full": 20,
+      "random-7/full": 32,
+      "random-8/full": 21,
+      "random-9/full": 32,
+      "random-10/full": 23,
+      "random-11/full": 29,
+      "weighted/digraph-max-count-0": 32,
+      "weighted/graph-max-count-0": 32,
+      "isolates/directed": 32,
+      "isolates/undirected": 32,
+      "emptySocial/full": 32
+    }
+  },
+  "profiles": {
+    "teachers/full": {
+      "rank": 9,
+      "condition": 62.016808223108,
+      "axes": 10,
+      "edges": 36
+    },
+    "teachers/Plan": {
+      "rank": 8,
+      "condition": null,
+      "axes": 10,
+      "edges": 36
+    },
+    "teachers/Teach": {
+      "rank": 9,
+      "condition": 70.4863639557321,
+      "axes": 10,
+      "edges": 36
+    },
+    "teachers/Reflect": {
+      "rank": 9,
+      "condition": 48.2699093659603,
+      "axes": 10,
+      "edges": 36
+    },
+    "ai/full": {
+      "rank": 8,
+      "condition": 44.4239402752153,
+      "axes": 9,
+      "edges": 28
+    },
+    "ai/Explore": {
+      "rank": 7,
+      "condition": null,
+      "axes": 9,
+      "edges": 28
+    },
+    "ai/Analyze": {
+      "rank": 7,
+      "condition": null,
+      "axes": 9,
+      "edges": 28
+    },
+    "ai/Conclude": {
+      "rank": 7,
+      "condition": null,
+      "axes": 9,
+      "edges": 28
+    },
+    "lesson/full": {
+      "rank": 4,
+      "condition": null,
+      "axes": 4,
+      "edges": 21
+    },
+    "teacherStress/Reflect": {
+      "rank": 9,
+      "condition": 226.855880380801,
+      "axes": 10,
+      "edges": 36
+    },
+    "random-0/full": {
+      "rank": 6,
+      "condition": 13.0174116771209,
+      "axes": 10,
+      "edges": 15
+    },
+    "random-0/mean": {
+      "rank": 6,
+      "condition": 13.0174116771209,
+      "axes": 11,
+      "edges": 15
+    },
+    "random-0/shared": {
+      "rank": 6,
+      "condition": 7.76527864575324,
+      "axes": 10,
+      "edges": 15
+    },
+    "random-1/full": {
+      "rank": 6,
+      "condition": 14.4750165388164,
+      "axes": 12,
+      "edges": 15
+    },
+    "random-1/mean": {
+      "rank": 6,
+      "condition": 14.4750165388164,
+      "axes": 13,
+      "edges": 15
+    },
+    "random-1/shared": {
+      "rank": 6,
+      "condition": 7.76019132991705,
+      "axes": 12,
+      "edges": 15
+    },
+    "random-2/full": {
+      "rank": 6,
+      "condition": 21.3868198971537,
+      "axes": 14,
+      "edges": 15
+    },
+    "random-2/mean": {
+      "rank": 6,
+      "condition": 21.3868198971537,
+      "axes": 15,
+      "edges": 15
+    },
+    "random-2/shared": {
+      "rank": 6,
+      "condition": 10.3672770854608,
+      "axes": 14,
+      "edges": 15
+    },
+    "random-3/full": {
+      "rank": 6,
+      "condition": 7.6957743581457,
+      "axes": 15,
+      "edges": 15
+    },
+    "random-3/shared": {
+      "rank": 6,
+      "condition": 8.10115432090528,
+      "axes": 15,
+      "edges": 15
+    },
+    "random-4/full": {
+      "rank": 6,
+      "condition": 13.7862355765323,
+      "axes": 10,
+      "edges": 15
+    },
+    "random-5/full": {
+      "rank": 6,
+      "condition": 14.5365232735458,
+      "axes": 12,
+      "edges": 15
+    },
+    "random-6/full": {
+      "rank": 6,
+      "condition": 10.4370515738553,
+      "axes": 14,
+      "edges": 15
+    },
+    "random-7/full": {
+      "rank": 6,
+      "condition": 14.0818817460976,
+      "axes": 15,
+      "edges": 15
+    },
+    "random-8/full": {
+      "rank": 6,
+      "condition": 35.2093627880214,
+      "axes": 10,
+      "edges": 15
+    },
+    "random-9/full": {
+      "rank": 6,
+      "condition": 10.7624791208094,
+      "axes": 12,
+      "edges": 15
+    },
+    "random-10/full": {
+      "rank": 6,
+      "condition": 11.6551440108802,
+      "axes": 14,
+      "edges": 15
+    },
+    "random-11/full": {
+      "rank": 6,
+      "condition": 11.6745066714291,
+      "axes": 15,
+      "edges": 15
+    },
+    "weighted/digraph-max-confidence-0": {
+      "rank": 6,
+      "condition": 13.0174116771209,
+      "axes": 10,
+      "edges": 15
+    },
+    "targeted/digraph-max-confidence-0": {
+      "rank": 6,
+      "condition": 13.0174116771209,
+      "axes": 10,
+      "edges": 15
+    }
+  },
+  "sharedVariance": {
+    "random-0/shared/native": {
+      "retained": [
+        0.3054746488404807,
+        0.14788760832774786
+      ],
+      "rENA": [
+        0.30547464884048,
+        0.147887608327748
+      ],
+      "full": [
+        0.23754804183759226,
+        0.11500270776527337
+      ]
+    },
+    "random-0/shared/sena-deterministic-v1": {
+      "retained": [
+        0.30547464884048076,
+        0.14788760832774792
+      ],
+      "rENA": [
+        0.30547464884048,
+        0.147887608327748
+      ],
+      "full": [
+        0.23754804183759215,
+        0.11500270776527334
+      ]
+    },
+    "random-1/shared/native": {
+      "retained": [
+        0.2239413586814861,
+        0.09040985963780873
+      ],
+      "rENA": [
+        0.223941358681486,
+        0.0904098596378087
+      ],
+      "full": [
+        0.20546728581933787,
+        0.08295148596248836
+      ]
+    },
+    "random-1/shared/sena-deterministic-v1": {
+      "retained": [
+        0.22394135868148615,
+        0.09040985963780876
+      ],
+      "rENA": [
+        0.223941358681486,
+        0.0904098596378087
+      ],
+      "full": [
+        0.20546728581933796,
+        0.0829514859624884
+      ]
+    },
+    "random-2/shared/native": {
+      "retained": [
+        0.1565388076681282,
+        0.13049923544088673
+      ],
+      "rENA": [
+        0.156538807668128,
+        0.130499235440887
+      ],
+      "full": [
+        0.15288930147690097,
+        0.127456809254138
+      ]
+    },
+    "random-2/shared/sena-deterministic-v1": {
+      "retained": [
+        0.15653880766812828,
+        0.13049923544088693
+      ],
+      "rENA": [
+        0.156538807668128,
+        0.130499235440887
+      ],
+      "full": [
+        0.15288930147690094,
+        0.12745680925413813
+      ]
+    },
+    "random-3/shared/native": {
+      "retained": [
+        0.21729782359692443,
+        0.1154491436406911
+      ],
+      "rENA": [
+        0.217297823596924,
+        0.115449143640691
+      ],
+      "full": [
+        0.21729782359692443,
+        0.1154491436406911
+      ]
+    },
+    "random-3/shared/sena-deterministic-v1": {
+      "retained": [
+        0.21729782359692393,
+        0.11544914364069106
+      ],
+      "rENA": [
+        0.217297823596924,
+        0.115449143640691
+      ],
+      "full": [
+        0.21729782359692393,
+        0.11544914364069106
+      ]
+    }
+  },
+  "nominalAlpha": [
+    {
+      "items": 120,
+      "coders": 3,
+      "canonical": 0.842840786637931,
+      "icrReference": 0.842840786637931,
+      "irr": 0.8426219019396552,
+      "irrReference": 0.842621901939655
+    },
+    {
+      "items": 120,
+      "coders": 3,
+      "canonical": 0.26568181818181813,
+      "icrReference": 0.265681818181818,
+      "irr": 0.2646590909090908,
+      "irrReference": 0.264659090909091
+    },
+    {
+      "items": 120,
+      "coders": 3,
+      "canonical": -0.041671811334732745,
+      "icrReference": -0.0416718113347327,
+      "irr": -0.043122607729349394,
+      "irrReference": -0.0431226077293494
+    }
+  ],
+  "scores": {
+    "raw.S": {
+      "cells": 65512,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "normalized.S": {
+      "cells": 65512,
+      "failed": 0,
+      "maxAbs": 4.996003610813204e-16,
+      "tolerance": 1e-10,
+      "worst": "weighted/graph-frobenius-count-0/native/normalized.S[2][9]"
+    },
+    "raw.W": {
+      "cells": 24052,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "normalized.W": {
+      "cells": 24052,
+      "failed": 0,
+      "maxAbs": 4.718447854656915e-16,
+      "tolerance": 1e-10,
+      "worst": "teachers/full/native/normalized.W[0][8]"
+    },
+    "raw.B_PC": {
+      "cells": 39188,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "normalized.B_PC": {
+      "cells": 39188,
+      "failed": 0,
+      "maxAbs": 4.718447854656915e-16,
+      "tolerance": 1e-10,
+      "worst": "ai/full/native/normalized.B_PC[0][6]"
+    },
+    "raw.B_CP": {
+      "cells": 39188,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "normalized.B_CP": {
+      "cells": 39188,
+      "failed": 0,
+      "maxAbs": 4.718447854656915e-16,
+      "tolerance": 1e-10,
+      "worst": "ai/full/native/normalized.B_CP[3][2]"
+    },
+    "raw.G": {
+      "cells": 101628,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "normalized.G": {
+      "cells": 101628,
+      "failed": 0,
+      "maxAbs": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "worst": "teachers/Teach/native/normalized.G[0][1]"
+    },
+    "raw.Y": {
+      "cells": 120236,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "fusion.adjacency": {
+      "cells": 167940,
+      "failed": 0,
+      "maxAbs": 4.6629367034256575e-15,
+      "tolerance": 1e-10,
+      "worst": "weighted/digraph-log1p-max-count-6/native/fusion.adjacency[11][14]"
+    },
+    "fusion.degree": {
+      "cells": 10304,
+      "failed": 0,
+      "maxAbs": 4.973799150320701e-14,
+      "tolerance": 1e-10,
+      "worst": "targeted/digraph-log1p-max-confidence-6/native/fusion.degree[15]"
+    },
+    "fusion.independentCP": {
+      "cells": 636,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "attribution.GHat": {
+      "cells": 101628,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "attribution.top5": {
+      "cells": 98524,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "sna.degree": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "sna.strength": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "sna.betweenness": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 4.973799150320701e-14,
+      "tolerance": 1e-10,
+      "worst": "random-2/full/native/sna.betweenness[5]"
+    },
+    "sna.tieCount": {
+      "cells": 636,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "sna.density": {
+      "cells": 636,
+      "failed": 0,
+      "maxAbs": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "worst": "teachers/Plan/native/sna.density"
+    },
+    "sna.reciprocity": {
+      "cells": 636,
+      "failed": 0,
+      "maxAbs": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "worst": "teachers/full/native/sna.reciprocity"
+    },
+    "sna.connected": {
+      "cells": 636,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "sna.componentCount": {
+      "cells": 636,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "sna.largestComponentSize": {
+      "cells": 636,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "sna.component": {
+      "cells": 65512,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "geodist.reachable": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "geodist.closeness": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 5.551115123125783e-16,
+      "tolerance": 1e-10,
+      "worst": "random-0/full/native/geodist.closeness[3]"
+    },
+    "geodist.averagePathLength": {
+      "cells": 636,
+      "failed": 0,
+      "maxAbs": 4.884981308350689e-15,
+      "tolerance": 1e-10,
+      "worst": "random-1/full/native/geodist.averagePathLength"
+    },
+    "deterministic.community": {
+      "cells": 65512,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "deterministic.communityCount": {
+      "cells": 636,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "person.bridgeScore": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 5.10702591327572e-15,
+      "tolerance": 1e-10,
+      "worst": "random-5/full/native/person.bridgeScore[6]"
+    },
+    "person.epistemicContribution": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "person.epistemicDiversity": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 4.884981308350689e-15,
+      "tolerance": 1e-10,
+      "worst": "teachers/Plan/native/person.epistemicDiversity[0]"
+    },
+    "person.socialStrength": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "person.socialDegree": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "person.conceptBrokerage": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 4.973799150320701e-14,
+      "tolerance": 1e-10,
+      "worst": "wide/barycentre/native/person.conceptBrokerage[1]"
+    },
+    "person.alignment": {
+      "cells": 6416,
+      "failed": 0,
+      "maxAbs": 5.551115123125783e-16,
+      "tolerance": 1e-10,
+      "worst": "teachers/full/native/person.alignment[0]"
+    },
+    "code.weightedDegree": {
+      "cells": 3888,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "code.totalContribution": {
+      "cells": 3888,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "temporal.stage": {
+      "cells": 18400,
+      "failed": 0,
+      "maxAbs": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "worst": "teachers/full/native/temporal.stage[1][9]"
+    },
+    "operators.L": {
+      "cells": 167940,
+      "failed": 0,
+      "maxAbs": 4.973799150320701e-14,
+      "tolerance": 1e-10,
+      "worst": "targeted/digraph-log1p-max-confidence-6/native/operators.L[15][15]"
+    },
+    "operators.symmetric": {
+      "cells": 167940,
+      "failed": 0,
+      "maxAbs": 4.884981308350689e-15,
+      "tolerance": 1e-10,
+      "worst": "targeted/digraph-log1p-max-count-6/native/operators.symmetric[3][14]"
+    },
+    "operators.directedSpectrum": {
+      "cells": 10304,
+      "failed": 0,
+      "maxAbs": 5.542233338928781e-13,
+      "tolerance": 1e-8,
+      "worst": "weighted/digraph-none-confidence-6/native/operators.directedSpectrum[15]"
+    },
+    "operators.normalizedL": {
+      "cells": 167940,
+      "failed": 0,
+      "maxAbs": 4.6629367034256575e-15,
+      "tolerance": 1e-10,
+      "worst": "targeted/digraph-none-confidence-4/native/operators.normalizedL[7][10]"
+    },
+    "operators.regularizedL": {
+      "cells": 167940,
+      "failed": 0,
+      "maxAbs": 4.996003610813204e-16,
+      "tolerance": 1e-10,
+      "worst": "teachers/Plan/native/operators.regularizedL[5][10]"
+    },
+    "operators.transition": {
+      "cells": 167940,
+      "failed": 0,
+      "maxAbs": 5.551115123125783e-16,
+      "tolerance": 1e-10,
+      "worst": "weighted/graph-log1p-max-confidence-6/native/operators.transition[3][13]"
+    },
+    "embedding.availability": {
+      "cells": 1908,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "embedding.eigenvalues": {
+      "cells": 8178,
+      "failed": 0,
+      "maxAbs": 7.958078640513122e-13,
+      "tolerance": 1e-8,
+      "worst": "weighted/graph-none-count-6/native/embedding.eigenvalues[14]"
+    },
+    "embedding.eigenmapDistances": {
+      "cells": 134038,
+      "failed": 0,
+      "maxAbs": 9.19719855829726e-12,
+      "tolerance": 1e-7,
+      "worst": "targeted/digraph-frobenius-count-1/native/embedding.eigenmapDistances[1][7]"
+    },
+    "embedding.shortestPaths": {
+      "cells": 123798,
+      "failed": 0,
+      "maxAbs": 5.3290705182007514e-14,
+      "tolerance": 1e-10,
+      "worst": "weighted/digraph-frobenius-confidence-4/native/embedding.shortestPaths[8][14]"
+    },
+    "embedding.commuteTimes": {
+      "cells": 123798,
+      "failed": 0,
+      "maxAbs": 8.210321311707958e-11,
+      "tolerance": 0.000001,
+      "worst": "targeted/digraph-frobenius-count-1/native/embedding.commuteTimes[1][7]"
+    },
+    "embedding.minGramEigenvalue": {
+      "cells": 462,
+      "failed": 0,
+      "maxAbs": 6.252776074688882e-13,
+      "tolerance": 1e-7,
+      "worst": "weighted/digraph-frobenius-count-2/native/embedding.minGramEigenvalue"
+    },
+    "embedding.mdsDistances": {
+      "cells": 123798,
+      "failed": 0,
+      "maxAbs": 3.082908928142558e-12,
+      "tolerance": 1e-7,
+      "worst": "weighted/digraph-none-count-6/native/embedding.mdsDistances[6][7]"
+    },
+    "embedding.mdsStress": {
+      "cells": 924,
+      "failed": 0,
+      "maxAbs": 1.3069545445887343e-12,
+      "tolerance": 1e-7,
+      "worst": "targeted/digraph-none-confidence-1/native/embedding.mdsStress[1]"
+    },
+    "rENA.svd.counts": {
+      "cells": 11064,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "rENA.svd.weights": {
+      "cells": 11064,
+      "failed": 0,
+      "maxAbs": 4.996003610813204e-16,
+      "tolerance": 1e-10,
+      "worst": "teachers/full/native/rENA.svd.weights[0][3]"
+    },
+    "rENA.svd.centered": {
+      "cells": 11064,
+      "failed": 0,
+      "maxAbs": 5.551115123125783e-16,
+      "tolerance": 1e-10,
+      "worst": "ai/Analyze/native/rENA.svd.centered[5][3]"
+    },
+    "rENA.svd.center": {
+      "cells": 1046,
+      "failed": 0,
+      "maxAbs": 4.996003610813204e-16,
+      "tolerance": 1e-10,
+      "worst": "teachers/full/native/rENA.svd.center[23]"
+    },
+    "rENA.svd.rotation": {
+      "cells": 2092,
+      "failed": 0,
+      "maxAbs": 1.4641066137244252e-14,
+      "tolerance": 1e-7,
+      "worst": "teachers/full/sena-deterministic-v1/rENA.svd.rotation[21][0]"
+    },
+    "rENA.svd.points": {
+      "cells": 1064,
+      "failed": 0,
+      "maxAbs": 1.419697692739419e-14,
+      "tolerance": 1e-7,
+      "worst": "teachers/full/sena-deterministic-v1/rENA.svd.points[7][1]"
+    },
+    "rENA.svd.spectrum": {
+      "cells": 1046,
+      "failed": 0,
+      "maxAbs": 1.1657341758564144e-15,
+      "tolerance": 1e-8,
+      "worst": "ai/full/sena-deterministic-v1/rENA.svd.spectrum[0]"
+    },
+    "rENA.svd.packageVariance": {
+      "cells": 96,
+      "failed": 0,
+      "maxAbs": 8.326672684688674e-16,
+      "tolerance": 1e-8,
+      "worst": "teachers/Plan/native/rENA.svd.packageVariance[0]"
+    },
+    "projection.fullBasisVariance": {
+      "cells": 124,
+      "failed": 0,
+      "maxAbs": 8.326672684688674e-16,
+      "tolerance": 1e-8,
+      "worst": "teachers/Plan/native/projection.fullBasisVariance[0]"
+    },
+    "rENA.svd.displayedVariance": {
+      "cells": 96,
+      "failed": 0,
+      "maxAbs": 1.3322676295501878e-15,
+      "tolerance": 1e-8,
+      "worst": "teacherStress/Reflect/native/rENA.svd.displayedVariance[0]"
+    },
+    "projection.ridgeNodes": {
+      "cells": 744,
+      "failed": 0,
+      "maxAbs": 1.968405154428865e-7,
+      "tolerance": 0.000001,
+      "worst": "lesson/full/sena-deterministic-v1/projection.ridgeNodes[0][1]"
+    },
+    "rENA.svd.centroids": {
+      "cells": 1064,
+      "failed": 0,
+      "maxAbs": 5.795364188543317e-14,
+      "tolerance": 0.000001,
+      "worst": "teacherStress/Reflect/sena-deterministic-v1/rENA.svd.centroids[7][0]"
+    },
+    "rENA.svd.network": {
+      "cells": 1046,
+      "failed": 0,
+      "maxAbs": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "worst": "teachers/full/native/rENA.svd.network[0]"
+    },
+    "rENA.svd.pearson": {
+      "cells": 96,
+      "failed": 0,
+      "maxAbs": 1.3322676295501878e-15,
+      "tolerance": 1e-7,
+      "worst": "random-3/full/sena-deterministic-v1/rENA.svd.pearson[1]"
+    },
+    "rENA.svd.spearman": {
+      "cells": 96,
+      "failed": 0,
+      "maxAbs": 6.661338147750939e-16,
+      "tolerance": 1e-7,
+      "worst": "random-7/full/native/rENA.svd.spearman[1]"
+    },
+    "layout.stressDistances": {
+      "cells": 1770,
+      "failed": 0,
+      "maxAbs": 5.551115123125783e-15,
+      "tolerance": 1e-7,
+      "worst": "ai/full/native/layout.stressDistances[1][5]"
+    },
+    "layout.principalOrder": {
+      "cells": 174,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "layout.minimumCrossings": {
+      "cells": 16,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "report.resampling12": {
+      "cells": 576,
+      "failed": 0,
+      "maxAbs": 3.375077994860476e-14,
+      "tolerance": 1e-10,
+      "worst": "random-1/full/native/report.resampling12[2]"
+    },
+    "report.sensitivity": {
+      "cells": 900,
+      "failed": 0,
+      "maxAbs": 3.694822225952521e-13,
+      "tolerance": 1e-10,
+      "worst": "wide/barycentre/native/report.sensitivity[0][3]"
+    },
+    "report.resampling100": {
+      "cells": 576,
+      "failed": 0,
+      "maxAbs": 2.7755575615628914e-16,
+      "tolerance": 1e-10,
+      "worst": "random-1/full/native/report.resampling100[1]"
+    },
+    "inference.meansSD": {
+      "cells": 56,
+      "failed": 0,
+      "maxAbs": 4.218847493575595e-15,
+      "tolerance": 1e-10,
+      "worst": "random-0/full/native/inference.meansSD[1]"
+    },
+    "inference.effect": {
+      "cells": 28,
+      "failed": 0,
+      "maxAbs": 0.000045784135019877326,
+      "tolerance": 0.000050001,
+      "worst": "random-0/full/native/inference.effect[1]"
+    },
+    "inference.permutation": {
+      "cells": 322,
+      "failed": 0,
+      "maxAbs": 0.00004968169085906027,
+      "tolerance": 0.000050001,
+      "worst": "random-0/full/native/inference.permutation[2]"
+    },
+    "inference.bootstrap": {
+      "cells": 308,
+      "failed": 0,
+      "maxAbs": 0.0000499658923800439,
+      "tolerance": 0.000050001,
+      "worst": "random-0/full/native/inference.bootstrap[1]"
+    },
+    "inference.holm": {
+      "cells": 14,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 1e-10
+    },
+    "rENA.mean.counts": {
+      "cells": 1080,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "rENA.mean.weights": {
+      "cells": 1080,
+      "failed": 0,
+      "maxAbs": 4.996003610813204e-16,
+      "tolerance": 1e-10,
+      "worst": "random-1/mean/native/rENA.mean.weights[11][7]"
+    },
+    "rENA.mean.centered": {
+      "cells": 1080,
+      "failed": 0,
+      "maxAbs": 5.273559366969494e-16,
+      "tolerance": 1e-10,
+      "worst": "random-2/mean/native/rENA.mean.centered[6][12]"
+    },
+    "rENA.mean.center": {
+      "cells": 90,
+      "failed": 0,
+      "maxAbs": 4.996003610813204e-16,
+      "tolerance": 1e-10,
+      "worst": "random-0/mean/native/rENA.mean.center[0]"
+    },
+    "rENA.mean.rotation": {
+      "cells": 180,
+      "failed": 0,
+      "maxAbs": 1.609823385706477e-15,
+      "tolerance": 1e-7,
+      "worst": "random-1/mean/sena-deterministic-v1/rENA.mean.rotation[0][1]"
+    },
+    "rENA.mean.points": {
+      "cells": 144,
+      "failed": 0,
+      "maxAbs": 1.141448047192739e-15,
+      "tolerance": 1e-7,
+      "worst": "random-1/mean/native/rENA.mean.points[10][1]"
+    },
+    "rENA.mean.packageVariance": {
+      "cells": 12,
+      "failed": 0,
+      "maxAbs": 4.996003610813204e-16,
+      "tolerance": 1e-8,
+      "worst": "random-1/mean/sena-deterministic-v1/rENA.mean.packageVariance[1]"
+    },
+    "rENA.mean.displayedVariance": {
+      "cells": 12,
+      "failed": 0,
+      "maxAbs": 8.881784197001252e-16,
+      "tolerance": 1e-8,
+      "worst": "random-1/mean/sena-deterministic-v1/rENA.mean.displayedVariance[0]"
+    },
+    "rENA.mean.centroids": {
+      "cells": 144,
+      "failed": 0,
+      "maxAbs": 6.300515664747763e-15,
+      "tolerance": 0.000001,
+      "worst": "random-2/mean/native/rENA.mean.centroids[5][1]"
+    },
+    "rENA.mean.network": {
+      "cells": 90,
+      "failed": 0,
+      "maxAbs": 1.6653345369377348e-16,
+      "tolerance": 1e-10,
+      "worst": "random-0/mean/native/rENA.mean.network[2]"
+    },
+    "rENA.mean.pearson": {
+      "cells": 12,
+      "failed": 0,
+      "maxAbs": 7.771561172376096e-16,
+      "tolerance": 1e-7,
+      "worst": "random-2/mean/native/rENA.mean.pearson[0]"
+    },
+    "rENA.mean.spearman": {
+      "cells": 12,
+      "failed": 0,
+      "maxAbs": 5.551115123125783e-16,
+      "tolerance": 1e-7,
+      "worst": "random-1/mean/native/rENA.mean.spearman[0]"
+    },
+    "rENA.shared.counts": {
+      "cells": 1560,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "rENA.shared.weights": {
+      "cells": 1560,
+      "failed": 0,
+      "maxAbs": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "worst": "random-0/shared/native/rENA.shared.weights[1][1]"
+    },
+    "rENA.shared.centered": {
+      "cells": 1560,
+      "failed": 0,
+      "maxAbs": 4.996003610813204e-16,
+      "tolerance": 1e-10,
+      "worst": "random-0/shared/native/rENA.shared.centered[0][0]"
+    },
+    "rENA.shared.center": {
+      "cells": 120,
+      "failed": 0,
+      "maxAbs": 4.996003610813204e-16,
+      "tolerance": 1e-10,
+      "worst": "random-0/shared/native/rENA.shared.center[0]"
+    },
+    "rENA.shared.rotation": {
+      "cells": 240,
+      "failed": 0,
+      "maxAbs": 3.0531133177191805e-15,
+      "tolerance": 1e-7,
+      "worst": "random-2/shared/native/rENA.shared.rotation[4][1]"
+    },
+    "rENA.shared.points": {
+      "cells": 208,
+      "failed": 0,
+      "maxAbs": 2.55351295663786e-15,
+      "tolerance": 1e-7,
+      "worst": "random-2/shared/native/rENA.shared.points[5][1]"
+    },
+    "rENA.shared.displayedVariance": {
+      "cells": 16,
+      "failed": 0,
+      "maxAbs": 8.881784197001252e-16,
+      "tolerance": 1e-8,
+      "worst": "random-2/shared/native/rENA.shared.displayedVariance[0]"
+    },
+    "rENA.shared.packageNodes": {
+      "cells": 96,
+      "failed": 0,
+      "maxAbs": 9.14823772291129e-14,
+      "tolerance": 0.000001,
+      "worst": "random-2/shared/native/rENA.shared.packageNodes[2][1]"
+    },
+    "rENA.shared.centroids": {
+      "cells": 208,
+      "failed": 0,
+      "maxAbs": 3.2623209689219834e-14,
+      "tolerance": 0.000001,
+      "worst": "random-2/shared/sena-deterministic-v1/rENA.shared.centroids[7][1]"
+    },
+    "rENA.shared.network": {
+      "cells": 120,
+      "failed": 0,
+      "maxAbs": 1.1102230246251565e-16,
+      "tolerance": 1e-10,
+      "worst": "random-1/shared/native/rENA.shared.network[9]"
+    },
+    "temporal.moving-window": {
+      "cells": 160,
+      "failed": 0,
+      "maxAbs": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "worst": "targeted/moving/native/temporal.moving-window[1][7]"
+    },
+    "temporal.turn-window": {
+      "cells": 1200,
+      "failed": 0,
+      "maxAbs": 4.996003610813204e-16,
+      "tolerance": 1e-10,
+      "worst": "weighted/turn/native/temporal.turn-window[26][7]"
+    },
+    "layout.barycentre": {
+      "cells": 30,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    },
+    "irr.kappa": {
+      "cells": 9,
+      "failed": 0,
+      "maxAbs": 3.885780586188048e-16,
+      "tolerance": 1e-10,
+      "worst": "ratings/1/irr.kappa[2]"
+    },
+    "icr.alpha": {
+      "cells": 3,
+      "failed": 0,
+      "maxAbs": 1.1102230246251565e-16,
+      "tolerance": 1e-10,
+      "worst": "ratings/1/icr.alpha"
+    },
+    "irr.twoCoderAlpha": {
+      "cells": 3,
+      "failed": 0,
+      "maxAbs": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "worst": "ratings/0/irr.twoCoderAlpha"
+    },
+    "irr.disagreements": {
+      "cells": 3,
+      "failed": 0,
+      "maxAbs": 0,
+      "tolerance": 0
+    }
+  },
+  "direct": {
+    "rENA.svd.packageNodes": {
+      "cells": 672,
+      "failed": 0,
+      "maxAbs": 1.1070255823142361e-11,
+      "tolerance": 0.000001,
+      "worst": "teacherStress/Reflect/sena-deterministic-v1/rENA.svd.packageNodes[0][0]"
+    },
+    "rENA.mean.packageNodes": {
+      "cells": 72,
+      "failed": 0,
+      "maxAbs": 8.859579736508749e-14,
+      "tolerance": 0.000001,
+      "worst": "random-2/mean/sena-deterministic-v1/rENA.mean.packageNodes[0][1]"
+    },
+    "rENA.shared.packageVariance": {
+      "cells": 16,
+      "failed": 0,
+      "maxAbs": 7.771561172376096e-16,
+      "tolerance": 1e-8,
+      "worst": "random-0/shared/sena-deterministic-v1/rENA.shared.packageVariance[0]"
+    },
+    "irr.threeCoderAlpha": {
+      "cells": 3,
+      "failed": 0,
+      "maxAbs": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "worst": "ratings/0/irr.threeCoderAlpha"
+    }
+  },
+  "failures": {}
+}

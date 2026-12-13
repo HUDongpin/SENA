@@ -6,6 +6,7 @@ import { lessonStudySenaContract } from "../pilot-assets";
 import { buildSenaReviewPacket, importSenaReviewPacket, isSenaReviewPacket } from "../review-packet";
 import { buildSenaReliabilityDashboard, reliabilityDashboardToReview } from "../reliability";
 import { importSenaProjectSnapshot, isSenaProjectSnapshot } from "../snapshot";
+import { buildSenaTemporalRuntimeTrace } from "../temporal-runtime";
 import {
   importSenaReport,
   importSenaRuntimeBundle,
@@ -328,6 +329,34 @@ describe("review-packet statistical contract compatibility", () => {
     expect(() => importSenaReviewPacket(current)).toThrow(
       /canonical pilot-package mapping|fusion math audit|coding reliability gate/
     );
+  });
+
+  it("rejects tampered archived pilot asset integrity in a genuine legacy packet", () => {
+    const { packet } = packetWithGenuine14bb306StatisticalLeaves();
+    packet.contents.pilotPackageManifest.assetIntegrity[0].sha256 = "0".repeat(64);
+    expect(() => importSenaReviewPacket(packet)).toThrow(/pilotPackageManifest.assetIntegrity.*canonical pilot-package mapping/);
+  });
+
+  it("rejects an arbitrary stage interval on a genuine legacy snapshot", () => {
+    const { packet } = packetWithGenuine14bb306StatisticalLeaves();
+    packet.contents.projectSnapshot.analysis.temporal.windows[1].startTurn += 1;
+    expect(() => importSenaProjectSnapshot(packet.contents.projectSnapshot))
+      .toThrow(/persisted analysis does not match the canonical dataset and build options/);
+  });
+
+  it("rejects corrected transitions mixed with historical stage intervals", () => {
+    const { packet } = packetWithGenuine14bb306StatisticalLeaves();
+    const snapshot = packet.contents.projectSnapshot;
+    const correctedTrace = buildSenaTemporalRuntimeTrace(
+      snapshot.source.sourceDataset ?? snapshot.dataset,
+      snapshot.reproducibility.buildOptions,
+      { generatedAt: snapshot.generatedAt }
+    );
+    expect(correctedTrace.transitions).not.toEqual(snapshot.report.figures.temporalRuntimeTransitions);
+    snapshot.analysis.temporalRuntimeTrace = correctedTrace;
+    snapshot.report.figures.temporalRuntimeTransitions = correctedTrace.transitions;
+    expect(() => importSenaProjectSnapshot(snapshot))
+      .toThrow(/persisted analysis does not match the canonical dataset and build options/);
   });
 
   it("normalizes genuine 14bb306 fusion-audit v1 leaves without treating nonnegative evidence as proven", () => {

@@ -1,0 +1,317 @@
+{
+  "engine": "firefox",
+  "teacherSha256": "14f5f599376a51261feff5f54f45beef8cb2c4327de03d8c647d3c5a59a1e993",
+  "views": 80,
+  "tables": 60,
+  "rows": 2545,
+  "data": [
+    {
+      "name": "teacher",
+      "info": [
+        {
+          "scope": "Full conversation",
+          "drawn": [
+            28,
+            34,
+            83
+          ],
+          "total": [
+            45,
+            36,
+            88
+          ],
+          "axes": "SVD1 22.2% and SVD2 21.3%"
+        },
+        {
+          "scope": "Plan",
+          "drawn": [
+            9,
+            15,
+            33
+          ],
+          "total": [
+            32,
+            25,
+            55
+          ],
+          "axes": "SVD1 34.3% and SVD2 17.6%"
+        },
+        {
+          "scope": "Teach",
+          "drawn": [
+            9,
+            8,
+            31
+          ],
+          "total": [
+            29,
+            27,
+            46
+          ],
+          "axes": "SVD1 38.5% and SVD2 19.7%"
+        },
+        {
+          "scope": "Reflect",
+          "drawn": [
+            7,
+            18,
+            37
+          ],
+          "total": [
+            30,
+            34,
+            61
+          ],
+          "axes": "SVD1 22.9% and SVD2 19.0%"
+        }
+      ]
+    },
+    {
+      "name": "json",
+      "info": [
+        {
+          "scope": "Full conversation",
+          "drawn": [
+            28,
+            34,
+            83
+          ],
+          "total": [
+            45,
+            36,
+            88
+          ],
+          "axes": "SVD1 22.2% and SVD2 21.3%"
+        },
+        {
+          "scope": "Plan",
+          "drawn": [
+            9,
+            15,
+            33
+          ],
+          "total": [
+            32,
+            25,
+            55
+          ],
+          "axes": "SVD1 34.3% and SVD2 17.6%"
+        },
+        {
+          "scope": "Teach",
+          "drawn": [
+            9,
+            8,
+            31
+          ],
+          "total": [
+            29,
+            27,
+            46
+          ],
+          "axes": "SVD1 38.5% and SVD2 19.7%"
+        },
+        {
+          "scope": "Reflect",
+          "drawn": [
+            7,
+            18,
+            37
+          ],
+          "total": [
+            30,
+            34,
+            61
+          ],
+          "axes": "SVD1 22.9% and SVD2 19.0%"
+        }
+      ]
+    },
+    {
+      "name": "csv",
+      "info": [
+        {
+          "scope": "Full conversation",
+          "drawn": [
+            28,
+            34,
+            83
+          ],
+          "total": [
+            45,
+            36,
+            88
+          ],
+          "axes": "SVD1 22.2% and SVD2 21.3%"
+        },
+        {
+          "scope": "Plan",
+          "drawn": [
+            9,
+            15,
+            33
+          ],
+          "total": [
+            32,
+            25,
+            55
+          ],
+          "axes": "SVD1 34.3% and SVD2 17.6%"
+        },
+        {
+          "scope": "Teach",
+          "drawn": [
+            9,
+            8,
+            31
+          ],
+          "total": [
+            29,
+            27,
+            46
+          ],
+          "axes": "SVD1 38.5% and SVD2 19.7%"
+        },
+        {
+          "scope": "Reflect",
+          "drawn": [
+            7,
+            18,
+            37
+          ],
+          "total": [
+            30,
+            34,
+            61
+          ],
+          "axes": "SVD1 22.9% and SVD2 19.0%"
+        }
+      ]
+    },
+    {
+      "name": "snapshot",
+      "info": [
+        {
+          "scope": "Full conversation",
+          "drawn": [
+            28,
+            34,
+            83
+          ],
+          "total": [
+            45,
+            36,
+            88
+          ],
+          "axes": "SVD1 22.2% and SVD2 21.3%"
+        },
+        {
+          "scope": "Plan",
+          "drawn": [
+            9,
+            15,
+            33
+          ],
+          "total": [
+            32,
+            25,
+            55
+          ],
+          "axes": "SVD1 34.3% and SVD2 17.6%"
+        },
+        {
+          "scope": "Teach",
+          "drawn": [
+            9,
+            8,
+            31
+          ],
+          "total": [
+            29,
+            27,
+            46
+          ],
+          "axes": "SVD1 38.5% and SVD2 19.7%"
+        },
+        {
+          "scope": "Reflect",
+          "drawn": [
+            7,
+            18,
+            37
+          ],
+          "total": [
+            30,
+            34,
+            61
+          ],
+          "axes": "SVD1 22.9% and SVD2 19.0%"
+        }
+      ]
+    },
+    {
+      "name": "altered default response",
+      "info": [
+        {
+          "scope": "Full conversation",
+          "drawn": [
+            29,
+            34,
+            83
+          ],
+          "total": [
+            45,
+            36,
+            88
+          ],
+          "axes": "SVD1 22.1% and SVD2 21.3%"
+        },
+        {
+          "scope": "Plan",
+          "drawn": [
+            10,
+            15,
+            33
+          ],
+          "total": [
+            32,
+            29,
+            56
+          ],
+          "axes": "SVD1 33.7% and SVD2 17.3%"
+        },
+        {
+          "scope": "Teach",
+          "drawn": [
+            9,
+            8,
+            31
+          ],
+          "total": [
+            29,
+            27,
+            46
+          ],
+          "axes": "SVD1 38.5% and SVD2 19.7%"
+        },
+        {
+          "scope": "Reflect",
+          "drawn": [
+            7,
+            18,
+            37
+          ],
+          "total": [
+            30,
+            34,
+            61
+          ],
+          "axes": "SVD1 22.9% and SVD2 19.0%"
+        }
+      ]
+    }
+  ],
+  "downloadMatches": true,
+  "failureAndRecovery": true,
+  "projectIsolation": true
+}

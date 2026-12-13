@@ -1264,6 +1264,22 @@ function krippendorffAlphaNominal(
   };
 }
 
+/**
+ * irr 0.85's nominal alpha for comparison only. With no missing cells irr
+ * counts each ordered pair once, so the whole coincidence matrix is scaled
+ * by (m - 1) relative to the dashboard. Only the finite-sample correction
+ * changes. With any missing cell irr uses the same per-unit weights as icr.
+ * Keep unestimable results null and never feed this diagnostic into a gate.
+ */
+export function senaIrrNominalAlpha(dashboard: SenaReliabilityDashboard): number | null {
+  const { krippendorffAlphaNominalRaw: alpha, coderCount, binaryUnitCount, pairwiseCohenKappa } = dashboard;
+  if (alpha === null || coderCount <= 2 || pairwiseCohenKappa.some(pair => pair.units !== binaryUnitCount)) {
+    return alpha;
+  }
+  const ratings = binaryUnitCount * coderCount;
+  return 1 - (1 - alpha) * (ratings - 1 / (coderCount - 1)) / (ratings - 1);
+}
+
 function agreementRate(valuesByUnit: Array<Record<string, boolean>>, coders: string[]) {
   let pairs = 0;
   let agreements = 0;

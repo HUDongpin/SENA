@@ -15,6 +15,7 @@ import type {
   SenaTemporalWindow
 } from "@/lib/sena/types";
 import type { SenaSnapshotRestoreResult } from "@/lib/sena/snapshot-restore";
+import { useWorkspaceOperationScope, type WorkspaceOperationScope } from "./workspace-operation-scope";
 import { requestSenaSnapshotRestore } from "./api-client";
 import type { LocalEnterpriseValidationResult } from "./enterprise-contracts";
 import type { UploadedSenaTable } from "./uploaded-table-mapper";
@@ -23,6 +24,7 @@ import type { DemoManualReviewState } from "./use-demo-verification-manual-revie
 type StateSetter<T> = Dispatch<SetStateAction<T>>;
 
 export type ProjectSnapshotRestoreActionOptions = {
+  operationScope?: WorkspaceOperationScope;
   setActiveTemporalWindow: StateSetter<SenaTemporalWindow | null>;
   setAdjudicationNotes: StateSetter<string>;
   setAgreementMetric: StateSetter<string>;
@@ -65,6 +67,7 @@ export type ProjectSnapshotRestoreActionOptions = {
 };
 
 export function useProjectSnapshotRestoreAction({
+  operationScope,
   setActiveTemporalWindow,
   setAdjudicationNotes,
   setAgreementMetric,
@@ -105,6 +108,7 @@ export function useProjectSnapshotRestoreAction({
   setUnitOfCoding,
   setUploadedTables
 }: ProjectSnapshotRestoreActionOptions) {
+  const operations = useWorkspaceOperationScope(operationScope);
   const hydrateProjectSnapshot = useCallback((snapshot: SenaProjectSnapshot, fileName: string) => {
     const options = snapshot.reproducibility.buildOptions;
     const sourceDataset = snapshot.source.sourceDataset ?? snapshot.dataset;
@@ -198,14 +202,17 @@ export function useProjectSnapshotRestoreAction({
 
   const restoreValidatedProjectSnapshot = useCallback((
     result: SenaSnapshotRestoreResult,
-    fileName: string
+    fileName: string,
+    isCurrent = operations.begin()
   ) => {
+    if (!isCurrent()) return;
     hydrateProjectSnapshot(result.snapshot, fileName);
-  }, [hydrateProjectSnapshot]);
+  }, [hydrateProjectSnapshot, operations]);
 
-  const restoreProjectSnapshot = useCallback(async (snapshot: SenaProjectSnapshot, fileName: string) => {
-    restoreValidatedProjectSnapshot(await requestSenaSnapshotRestore(snapshot), fileName);
-  }, [restoreValidatedProjectSnapshot]);
+  const restoreProjectSnapshot = useCallback(async (snapshot: SenaProjectSnapshot, fileName: string, isCurrent = operations.begin()) => {
+    const result = await requestSenaSnapshotRestore(snapshot);
+    restoreValidatedProjectSnapshot(result, fileName, isCurrent);
+  }, [restoreValidatedProjectSnapshot, operations]);
 
   return {
     restoreProjectSnapshot,

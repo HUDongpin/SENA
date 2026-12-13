@@ -1,4 +1,5 @@
 import { SENA_SCHEMA_VERSIONS } from "./schema-registry";
+import { buildSenaStanzaWindowId } from "./stanza-window";
 import {
   accumulateData,
   ena,
@@ -11,6 +12,9 @@ import {
   type RotationSet,
   type Row
 } from "jena-js";
+import { multiplyMatrices, transpose, varianceColumns } from "jena-js/core";
+import { senaRetainedSvdBasis } from "./ena-retained-basis";
+import { senaSymmetricEigenDecomposition } from "./operators";
 import { displayedRotationColumns, displayedVariance } from "../ena/display-dimensions";
 import type { SenaDataset, SenaEnaManifest, SenaManifestRow, SenaNumericalRuntime } from "./types";
 import { assertSenaNumericalRuntime, jenaRuntimeVersion, SENA_DETERMINISTIC_NUMERICAL_RUNTIME } from "./runtime-constants";
@@ -133,6 +137,10 @@ export type SenaEnaRotationReference = {
   matrix: number[][];
   eigenvalues: number[];
   centerVector: number[];
+  /** Optional only for references saved before shared node positions were carried. */
+  nodes?: SenaManifestRow[];
+  /** null means the complete edge space. Older references do not record it. */
+  retainedBasis?: number[][] | null;
 };
 
 /** The rotation a computed manifest can lend to another window, or null. */
@@ -141,6 +149,12 @@ export function senaEnaRotationReference(manifest: SenaEnaManifest): SenaEnaRota
   assertSenaNumericalRuntime(numericalRuntime);
   const rotation = manifest.outputs?.rotation;
   if (manifest.status !== "computed" || !manifest.outputs || !rotation) return null;
+  const { adjacencyKey, lineWeights } = manifest.outputs;
+  // A borrowed rotation must keep the original subspace on every subsequent
+  // projection. Never infer its width or directions from the receiving window.
+  const retainedBasis = manifest.options?.projectedIn || rotation.method !== "svd"
+    ? rotation.retainedBasis
+    : senaRetainedSvdBasis(lineWeights.map(row => adjacencyKey.map(edge => Number(row[edge.name]))));
   return {
     ...(numericalRuntime !== undefined ? { numericalRuntime } : {}),
     method: rotation.method,
@@ -149,7 +163,9 @@ export function senaEnaRotationReference(manifest: SenaEnaManifest): SenaEnaRota
     columns: rotation.columns,
     matrix: rotation.matrix,
     eigenvalues: rotation.eigenvalues,
-    centerVector: rotation.centerVector
+    centerVector: rotation.centerVector,
+    nodes: manifest.outputs.nodePositions.map(row => ({ ...row })),
+    ...(retainedBasis !== undefined ? { retainedBasis } : {})
   };
 }
 
@@ -160,8 +176,72 @@ function rotationSetFrom(reference: SenaEnaRotationReference): RotationSet {
     rotationMatrix: reference.matrix,
     rotationColumns: reference.columns,
     eigenvalues: reference.eigenvalues,
-    centerVector: reference.centerVector
+    centerVector: reference.centerVector,
+    ...(reference.nodes ? { nodes: reference.nodes } : {})
   };
+}
+
+// rENA lws.positions.sq uses an unpenalized solve. jENA 0.6.2 adds
+// 1e-10 to each diagonal, which biases positions on ill-conditioned data.
+// Keep the original positions separately and solve the symmetric normal
+// equations on the estimable subspace (minimum norm when rank deficient).
+function fitNodes(set: ENASet, reference?: SenaManifestRow[]) {
+  const axes = displayedRotationColumns(set);
+  const shares = set.lineWeights.map(row => {
+    const mass = new Array<number>(set.codes.length).fill(0);
+    for (const edge of set.adjacencyKey) {
+      const half = Number(row[edge.name]) / 2;
+      mass[edge.sourceIndex] += half;
+      mass[edge.targetIndex] += half;
+    }
+    const total = Math.max(1e-4, mass.reduce((sum, value) => sum + value, 0));
+    return mass.map(value => value / total);
+  });
+
+  let coordinates: number[][];
+  if (reference) {
+    if (reference.length !== set.codes.length || set.codes.some((code, i) =>
+      reference[i]?.code !== code || axes.some(axis => !Number.isFinite(reference[i][axis])))) {
+      throw new Error("Shared ENA nodes must follow the reference code order and have finite coordinates.");
+    }
+    coordinates = reference.map(row => axes.map(axis => Number(row[axis])));
+  } else {
+    const points = set.points.map(row => axes.map(axis => Number(row[axis])));
+    const transposed = transpose(shares);
+    const gram = multiplyMatrices(transposed, shares);
+    const { values, vectors } = senaSymmetricEigenDecomposition(gram, 0);
+    const cutoff = Number.EPSILON * values.length * values[values.length - 1];
+    const rhs = multiplyMatrices(transpose(vectors), multiplyMatrices(transposed, points));
+    coordinates = multiplyMatrices(vectors, rhs.map((row, i) =>
+      row.map(x => values[i] > cutoff ? x / values[i] : 0)));
+    set.rotation.nodes = set.codes.map((code, i) => ({
+      code, ...Object.fromEntries(axes.map((axis, j) => [axis, coordinates[i][j]]))
+    }));
+  }
+
+  // projectIn reuses reference nodes but jENA fits its own local centroids.
+  // Always derive fit diagnostics from the anchors actually being published.
+  set.centroids = multiplyMatrices(shares, coordinates).map((row, i) => ({
+    unit: set.unitLabels[i], ...Object.fromEntries(axes.map((axis, j) => [axis, row[j]]))
+  }));
+}
+
+// The target's variance trace in the source's economy SVD subspace is
+// invariant to the choice of orthonormal coordinates inside that subspace.
+function retainedShares(set: ENASet, basis: number[][] | null) {
+  const axes = displayedRotationColumns(set);
+  if (basis === null) return Object.fromEntries(axes.map(axis => [axis, set.variance[axis]]));
+  const width = set.adjacencyKey.length;
+  const rank = basis[0]?.length;
+  if (!rank || rank > width || basis.length !== width || basis.some(row => row.length !== rank || !allFinite(row)) ||
+    multiplyMatrices(transpose(basis), basis).some((row, i) =>
+      row.some((value, j) => Math.abs(value - Number(i === j)) > 32 * width * Number.EPSILON))) {
+    throw new Error("Invalid retained ENA basis for the reference adjacency.");
+  }
+  const target = set.pointsForProjection.map(row => set.adjacencyKey.map(edge => Number(row[edge.name])));
+  const total = varianceColumns(multiplyMatrices(target, basis)).reduce((sum, x) => sum + x, 0);
+  const variances = varianceColumns(set.points.map(row => axes.map(axis => Number(row[axis]))));
+  return Object.fromEntries(axes.map((axis, j) => [axis, total > 0 ? variances[j] / total : 0]));
 }
 
 function allFinite(values: number[]) {
@@ -235,9 +315,7 @@ function meanRotationGroups(rows: Row[], column: string) {
 /**
  * What a caller may change about the projection.
  *
- * Every field is optional and every default is the shape this module always
- * built, so `buildSenaEnaManifest(dataset)` is byte-for-byte what it was and
- * every existing consumer, fixture, and gate keeps reading the same manifest.
+ * The historical ridge-only fit is reserved for exact snapshot replay.
  */
 export type SenaEnaManifestOverrides = {
   numericalRuntime?: SenaNumericalRuntime;
@@ -282,7 +360,7 @@ function skippedManifest(dataset: SenaDataset, reason: string, warnings: string[
     datasetCounts: {
       rows: dataset.coded_segments.length,
       units: uniqueCount(dataset.coded_segments.map((segment) => segment.personId)),
-      conversations: uniqueCount(dataset.coded_segments.map((segment) => `${segment.unitId}::${segment.stanzaId}`)),
+      conversations: uniqueCount(dataset.coded_segments.map((segment) => buildSenaStanzaWindowId(segment.unitId, segment.stanzaId))),
       codes: dataset.codebook.length
     },
     warnings: [reason, ...warnings]
@@ -291,7 +369,8 @@ function skippedManifest(dataset: SenaDataset, reason: string, warnings: string[
 
 export function buildSenaEnaManifest(
   dataset: SenaDataset,
-  overrides: SenaEnaManifestOverrides = {}
+  overrides: SenaEnaManifestOverrides = {},
+  replay?: "jena-ridge"
 ): SenaEnaManifest {
   const numericalRuntime = overrides.numericalRuntime;
   assertSenaNumericalRuntime(numericalRuntime);
@@ -302,6 +381,24 @@ export function buildSenaEnaManifest(
     }
   }
   const { rows, codeIds, warnings } = buildRows(dataset);
+
+  const reservedColumns = new Set(["segmentId", "personId", "unitId", "stanzaId", "stage", "turnIndex", "group", "role"]);
+  if (codeIds.some((id) => reservedColumns.has(id))) {
+    return skippedManifest(dataset, "jENA code IDs overlap reserved source columns; rename those code IDs before ENA projection.", warnings, numericalRuntime);
+  }
+  // jena-js names connection columns by joining code IDs with ` & `. Distinct
+  // pairs can then overwrite the same object property. Keep the SENA analysis
+  // usable, but do not publish that corrupted runtime output as computed.
+  const connectionColumns = new Set<string>();
+  for (let row = 0; row < codeIds.length; row += 1) {
+    for (let column = row + 1; column < codeIds.length; column += 1) {
+      const name = `${codeIds[row]} & ${codeIds[column]}`;
+      if (connectionColumns.has(name) || reservedColumns.has(name)) {
+        return skippedManifest(dataset, "jENA code IDs produce ambiguous connection columns; rename those code IDs before ENA projection.", warnings, numericalRuntime);
+      }
+      connectionColumns.add(name);
+    }
+  }
 
   if (codeIds.length < 2) return skippedManifest(dataset, "jENA manifest requires at least two codes.", warnings, numericalRuntime);
   if (rows.length === 0) return skippedManifest(dataset, "jENA manifest requires at least one coded segment.", warnings, numericalRuntime);
@@ -317,10 +414,8 @@ export function buildSenaEnaManifest(
   };
 
   try {
-    // The default path stays `ena(options)` verbatim. It is exactly
-    // accumulateData + makeSet, but keeping the call means the manifest every
-    // existing consumer reads is produced by the code that always produced it,
-    // and only a caller that asked for something else takes another route.
+    // Both profiles use the pinned public pipeline. Fit the node coordinates
+    // after projection so the emitted unit points and full basis stay intact.
     let set: ENASet;
     let rotationMethod: "svd" | "mean" = "svd";
     let groupColumn: string | undefined;
@@ -332,6 +427,9 @@ export function buildSenaEnaManifest(
       // windows' coordinates comparable at all.
       const data = accumulateData(options);
       set = projectIn(data, rotationSetFrom(overrides.projectInto), extractMakeSetOptions(options));
+      if (!overrides.projectInto.nodes) {
+        warnings.push("Legacy rotation lacks reference nodes. Only the axes are shared, code positions were fitted locally.");
+      }
       rotationMethod = overrides.projectInto.method;
       projectedIn = true;
     } else if (overrides.rotation === "mean") {
@@ -354,9 +452,17 @@ export function buildSenaEnaManifest(
       set = numericalRuntime === SENA_DETERMINISTIC_NUMERICAL_RUNTIME ? buildSenaDeterministicEnaSet(options) : ena(options);
     }
 
+    const jenaRidgeNodePositions = !replay && !overrides.projectInto?.nodes
+      ? serializableRows(set.rotation.nodes ?? []) : undefined;
+    if (!replay) fitNodes(set, overrides.projectInto?.nodes);
     const goodnessOfFit = manifestGoodnessOfFit(set, warnings, numericalRuntime);
     const emitRotation = overrides.emitRotation === true || rotationMethod === "mean" || projectedIn;
     const rotation = emitRotation ? manifestRotation(set, rotationMethod, warnings) : undefined;
+    const basis = overrides.projectInto?.retainedBasis;
+    if (rotation && basis !== undefined) rotation.retainedBasis = basis;
+    if (projectedIn && rotationMethod === "svd" && basis === undefined) {
+      warnings.push("The source SVD subspace is unavailable. Only full-basis and displayed variance are reported.");
+    }
     const recordedOptions =
       rotationMethod === "mean" || projectedIn
         ? {
@@ -384,18 +490,17 @@ export function buildSenaEnaManifest(
       datasetCounts: {
         rows: rows.length,
         units: set.unitLabels.length,
-        conversations: uniqueCount(rows.map((row) => `${String(row.unitId ?? "")}::${String(row.stanzaId ?? "")}`)),
+        conversations: uniqueCount(rows.map((row) => buildSenaStanzaWindowId(String(row.unitId ?? ""), String(row.stanzaId ?? "")))),
         codes: set.codes.length
       },
       outputs: {
         adjacencyKey: set.adjacencyKey,
         dimensions: displayedRotationColumns(set),
         variance: displayedVariance(set),
-        // Carried beside the displayed shares, not instead of them: axis titles
-        // quote the rotation-column basis (webENA's convention, and what
-        // /workspace/ena titles from), while `variance` above stays the
-        // renormalized basis the summaries and the low-rank rule are defined on.
+        // Keep the complete jENA shares and the two-axis display summary.
+        // A borrowed SVD has a third denominator, the source's retained space.
         rotationVariance: { ...set.variance },
+        ...(basis !== undefined ? { retainedVariance: retainedShares(set, basis) } : {}),
         // Additive and optional, so the schema version does not move: a reader
         // written against the previous shape sees exactly what it saw before.
         ...(goodnessOfFit ? { goodnessOfFit } : {}),
@@ -405,6 +510,7 @@ export function buildSenaEnaManifest(
         pointsForProjection: serializableRows(set.pointsForProjection),
         points: serializableRows(set.points),
         nodePositions: serializableRows(set.rotation.nodes ?? []),
+        ...(jenaRidgeNodePositions ? { jenaRidgeNodePositions } : {}),
         centroids: serializableRows(set.centroids ?? [])
       },
       warnings

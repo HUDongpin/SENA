@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "A delayed real sample response preserves Clear and an empty workspace.",
+    "Two real CSV reads completing out of order preserve both added people.",
+    "Real canonical project A restore, failed B GET, and subsequent save update A while B retains its version and snapshot.",
+    "A real replacement login session and workspace Refresh acquire a current CSRF token and save the same project again."
+  ],
+  "browserErrors": []
+}

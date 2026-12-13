@@ -1059,6 +1059,7 @@ describe.sequential("SENA enterprise runtime", () => {
         return new Response(JSON.stringify({
           sub: "google-subject-1",
           email: "sso@example.edu",
+          email_verified: true,
           name: "Google SSO Researcher",
           hd: "example.edu"
         }), {

@@ -170,7 +170,7 @@ function authEmailDomain(email: string) {
   return domain.replace(/[^a-z0-9.-]+/g, "-").slice(0, 128) || "unknown";
 }
 
-function notificationVisibleToContext(context: SenaEnterpriseSessionContext, notification: SenaEnterpriseNotification) {
+export function notificationVisibleToContext(context: SenaEnterpriseSessionContext, notification: SenaEnterpriseNotification) {
   const userEmailHash = authEmailHash(context.user.email);
   if (notification.userId === context.user.id) return true;
   if (notification.recipientEmailHash === userEmailHash) return true;

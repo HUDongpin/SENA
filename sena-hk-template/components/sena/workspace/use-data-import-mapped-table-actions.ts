@@ -1,11 +1,12 @@
 "use client";
 
-import { type Dispatch, type SetStateAction, useCallback } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useRef } from "react";
 import { buildSenaContractTemplateJson } from "@/lib/sena/contract-template";
 import { lessonStudySampleUrl } from "@/lib/sena/pilot-assets";
 import type { SenaEnterpriseImportResult } from "@/lib/sena/import-adapters";
 import type { SenaLocalReliabilityImportResult } from "@/lib/sena/reliability-adapters";
 import type { SenaDataset } from "@/lib/sena/types";
+import { useWorkspaceOperationScope, type WorkspaceOperationScope } from "./workspace-operation-scope";
 import { requestSenaWorkspaceJson } from "./api-client";
 import type {
   LocalEnterpriseValidationResult
@@ -27,6 +28,7 @@ type StateSetter<T> = Dispatch<SetStateAction<T>>;
 type DownloadText = (filename: string, text: string, mimeType: string) => void;
 
 export type DataImportMappedTableActionsOptions = {
+  operationScope?: WorkspaceOperationScope;
   downloadText: DownloadText;
   uploadedTables: UploadedSenaTable[];
   setDataset: StateSetter<SenaDataset>;
@@ -49,6 +51,7 @@ export type DataImportMappedTableActionsOptions = {
 };
 
 export function useDataImportMappedTableActions({
+  operationScope,
   downloadText,
   uploadedTables,
   setDataset,
@@ -69,6 +72,10 @@ export function useDataImportMappedTableActions({
   setSelectedId,
   setWorkspaceRailMode
 }: DataImportMappedTableActionsOptions) {
+  const operations = useWorkspaceOperationScope(operationScope);
+  const tablesRef = useRef(uploadedTables);
+  useEffect(() => { tablesRef.current = uploadedTables; }, [uploadedTables]);
+  const sampleRequest = useRef(0);
   const applyMappedTables = useCallback((tables: UploadedSenaTable[]) => {
     const result = buildSenaDatasetFromTables(tables);
     // Source-level cleaning notes ride on the tables, so remapping a column keeps
@@ -93,14 +100,16 @@ export function useDataImportMappedTableActions({
     setLocalEnterpriseValidationResult
   ]);
 
-  const commitUploadedTables = useCallback((tables: UploadedSenaTable[]) => {
+  const commitUploadedTables = useCallback((next: SetStateAction<UploadedSenaTable[]>) => {
+    const tables = typeof next === "function" ? next(tablesRef.current) : next;
+    tablesRef.current = tables;
     setUploadedTables(tables);
     applyMappedTables(tables);
   }, [applyMappedTables, setUploadedTables]);
 
   const updateUploadedTable = useCallback((id: string, updater: (table: UploadedSenaTable) => UploadedSenaTable) => {
-    commitUploadedTables(uploadedTables.map((table) => table.id === id ? updater(table) : table));
-  }, [commitUploadedTables, uploadedTables]);
+    commitUploadedTables((tables) => tables.map((table) => table.id === id ? updater(table) : table));
+  }, [commitUploadedTables]);
 
   const updateTableContract = useCallback((id: string, table: SenaImportTable) => {
     updateUploadedTable(id, (current) => ({
@@ -120,6 +129,9 @@ export function useDataImportMappedTableActions({
   }, [updateUploadedTable]);
 
   const clearContract = useCallback(() => {
+    operations.invalidate();
+    tablesRef.current = [];
+    setIsLoadingSample(false);
     setWorkspaceRailMode("sets");
     setDataset(createEmptySenaDataset());
     setUploadedTables([]);
@@ -140,10 +152,14 @@ export function useDataImportMappedTableActions({
     setLocalEnterpriseValidationResult,
     setSelectedId,
     setUploadedTables,
-    setWorkspaceRailMode
+    setWorkspaceRailMode,
+    setIsLoadingSample,
+    operations
   ]);
 
   const loadLessonStudySample = useCallback(async () => {
+    const isCurrent = operations.begin();
+    const request = ++sampleRequest.current;
     setWorkspaceRailMode("sets");
     setIsLoadingSample(true);
     try {
@@ -152,7 +168,9 @@ export function useDataImportMappedTableActions({
         undefined,
         { errorMessage: "Could not load the lesson-study sample." }
       );
+      if (!isCurrent()) return;
       const result = importSenaJsonContract(sample);
+      tablesRef.current = [];
       setDataset(result.dataset);
       setUploadedTables([]);
       setLocalEnterpriseImportResult(null);
@@ -169,9 +187,10 @@ export function useDataImportMappedTableActions({
       setImportMessage("Lesson-study sample loaded from the research pilot package.");
       setImportError(null);
     } catch (error) {
+      if (!isCurrent()) return;
       setImportError(formatResearcherImportError(error, "Could not load the lesson-study sample."));
     } finally {
-      setIsLoadingSample(false);
+      if (request === sampleRequest.current) setIsLoadingSample(false);
     }
   }, [
     setDataset,
@@ -190,7 +209,8 @@ export function useDataImportMappedTableActions({
     setReviewer,
     setSelectedId,
     setUploadedTables,
-    setWorkspaceRailMode
+    setWorkspaceRailMode,
+    operations
   ]);
 
   const exportContractTemplate = useCallback(() => {

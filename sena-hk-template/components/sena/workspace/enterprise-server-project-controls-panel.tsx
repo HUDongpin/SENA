@@ -35,6 +35,7 @@ export function EnterpriseServerProjectControlsPanel({
   return (
     <div className="grid gap-2 lg:grid-cols-[1fr_auto_auto_auto_auto]">
       <select
+        data-testid="enterprise-server-project-select"
         value={activeEnterpriseProjectId}
         onChange={(event) => onProjectChange(event.currentTarget.value)}
         disabled={userActionDisabled}
@@ -47,7 +48,7 @@ export function EnterpriseServerProjectControlsPanel({
           </option>
         ))}
       </select>
-      <button type="button" onClick={() => void onSaveEnterpriseProject()} disabled={userActionDisabled} className={buttonStyles({ variant: "secondary", size: "sm" })}>
+      <button data-testid="enterprise-server-project-save" type="button" onClick={() => void onSaveEnterpriseProject()} disabled={userActionDisabled} className={buttonStyles({ variant: "secondary", size: "sm" })}>
         <Database className="h-4 w-4" /> {activeEnterpriseProjectId ? "Update server project" : "Save server project"}
       </button>
       <button type="button" onClick={() => void onRunEnterpriseAnalysis()} disabled={userActionDisabled} className={buttonStyles({ variant: "secondary", size: "sm" })}>

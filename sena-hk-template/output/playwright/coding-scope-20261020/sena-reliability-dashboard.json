@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "sena-coding-reliability-dashboard/v2",
+  "sourceSchemaVersion": "sena-coding-reliability-dashboard/v2",
+  "status": "estimable",
+  "coderCount": 2,
+  "coderIds": [
+    "a",
+    "b"
+  ],
+  "itemCount": 4,
+  "codeCount": 1,
+  "binaryUnitCount": 4,
+  "pairwiseCohenKappa": [
+    {
+      "coderA": "a",
+      "coderB": "b",
+      "units": 4,
+      "status": "estimable",
+      "raw": {
+        "observedAgreement": 0.5,
+        "expectedAgreement": 0.5,
+        "kappa": 0
+      },
+      "observedAgreement": 0.5,
+      "expectedAgreement": 0.5,
+      "kappa": 0
+    }
+  ],
+  "codeDiagnostics": [
+    {
+      "codeId": "question",
+      "unitCount": 4,
+      "positiveAssignments": 4,
+      "disagreementCount": 2,
+      "agreementRate": 0.5,
+      "coderPositiveRates": {
+        "a": 0.5,
+        "b": 0.5
+      },
+      "pairwiseCohenKappa": [
+        {
+          "coderA": "a",
+          "coderB": "b",
+          "units": 4,
+          "status": "estimable",
+          "raw": {
+            "observedAgreement": 0.5,
+            "expectedAgreement": 0.5,
+            "kappa": 0
+          },
+          "observedAgreement": 0.5,
+          "expectedAgreement": 0.5,
+          "kappa": 0
+        }
+      ]
+    }
+  ],
+  "meanPairwiseKappaStatus": "estimable",
+  "meanPairwiseKappa": 0,
+  "krippendorffAlphaNominalStatus": "estimable",
+  "krippendorffAlphaNominalRaw": 0.125,
+  "krippendorffAlphaNominal": 0.125,
+  "claimEligibilityInputs": {
+    "coderCount": 2,
+    "pairwiseKappaStatuses": [
+      "estimable"
+    ],
+    "meanPairwiseKappa": 0,
+    "krippendorffAlphaNominalStatus": "estimable",
+    "krippendorffAlphaNominal": 0.125,
+    "unresolvedDisagreementCount": 2
+  },
+  "claimEligibility": {
+    "eligible": false,
+    "threshold": {
+      "minimumCoders": 2,
+      "meanPairwiseKappa": 0.8,
+      "krippendorffAlphaNominal": 0.8
+    },
+    "checks": {
+      "minimumCoders": true,
+      "allPairwiseKappaEstimable": true,
+      "krippendorffAlphaEstimable": true,
+      "meanPairwiseKappaAtThreshold": false,
+      "krippendorffAlphaAtThreshold": false,
+      "noUnresolvedDisagreements": false
+    },
+    "blockers": [
+      "mean-pairwise-kappa-at-least-0.80",
+      "krippendorff-alpha-at-least-0.80",
+      "unresolved-reliability-disagreements"
+    ],
+    "adjudication": {
+      "status": "external-not-evaluated",
+      "disclosure": "2 canonical reliability disagreement(s) remain unresolved in machine evidence; external approval cannot override this blocker without bound resolution evidence."
+    }
+  },
+  "disagreementCount": 2,
+  "adjudicationQueue": [
+    {
+      "itemId": "s2",
+      "codeId": "question",
+      "values": {
+        "a": false,
+        "b": true
+      }
+    },
+    {
+      "itemId": "s3",
+      "codeId": "question",
+      "values": {
+        "a": true,
+        "b": false
+      }
+    }
+  ],
+  "derivationEvidence": {
+    "hashAlgorithm": "sena-stable-fnv1a32/v1",
+    "annotationCoverageHash": "0x26049065",
+    "skippedCellCoverageHash": "0x741638a5",
+    "annotations": [
+      {
+        "coderId": "a",
+        "itemId": "s1",
+        "codeId": "question",
+        "value": true
+      },
+      {
+        "coderId": "a",
+        "itemId": "s2",
+        "codeId": "question",
+        "value": false
+      },
+      {
+        "coderId": "a",
+        "itemId": "s3",
+        "codeId": "question",
+        "value": true
+      },
+      {
+        "coderId": "a",
+        "itemId": "s4",
+        "codeId": "question",
+        "value": false
+      },
+      {
+        "coderId": "b",
+        "itemId": "s1",
+        "codeId": "question",
+        "value": true
+      },
+      {
+        "coderId": "b",
+        "itemId": "s2",
+        "codeId": "question",
+        "value": true
+      },
+      {
+        "coderId": "b",
+        "itemId": "s3",
+        "codeId": "question",
+        "value": false
+      },
+      {
+        "coderId": "b",
+        "itemId": "s4",
+        "codeId": "question",
+        "value": false
+      }
+    ],
+    "skippedCells": []
+  },
+  "interpretation": "Reliability evidence needs review before SENA graph patterns are treated as research claims.",
+  "warnings": []
+}

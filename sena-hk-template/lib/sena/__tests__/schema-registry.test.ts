@@ -313,6 +313,16 @@ describe("SENA schema registry", () => {
     expect(senaSchemaRegistry.test({})).toBe(false);
   });
 
+  it("only aliases the XLSX reader in a client resolver", async () => {
+    const { default: nextConfig } = await import(pathToFileURL(path.join(process.cwd(), "next.config.mjs")).href);
+    for (const isServer of [false, true]) {
+      const config = { resolve: { alias: { existing: "kept" } }, optimization: { splitChunks: { cacheGroups: {} } } };
+      nextConfig.webpack(config, { dev: false, isServer });
+      expect(config.resolve.alias).toEqual(isServer ? { existing: "kept" } :
+        { existing: "kept", "exceljs$": "exceljs/dist/exceljs.bare.min.js" });
+    }
+  });
+
   it("leaves development and server compilation untouched and refuses an unsupported production split configuration", async () => {
     const { default: nextConfig } = await import(pathToFileURL(path.join(process.cwd(), "next.config.mjs")).href);
     expect(typeof nextConfig.webpack).toBe("function");

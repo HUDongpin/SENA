@@ -565,6 +565,8 @@ export type SenaEnaManifest = {
      * Optional, so a manifest emitted before this field stays readable.
      */
     rotationVariance?: Record<string, number>;
+    /** Displayed axis shares over the SVD directions retained by the source rENA fit. */
+    retainedVariance?: Record<string, number>;
     /**
      * jena-js `enaCorrelations(set)` — per dimension, how well the projected
      * unit positions agree with their network centroids (Pearson and Spearman
@@ -605,6 +607,8 @@ export type SenaEnaManifest = {
       /** The full rotation matrix, not the two displayed columns. */
       matrix: number[][];
       eigenvalues: number[];
+      /** Source variance subspace for chained shared rotations. Null denotes full width. */
+      retainedBasis?: number[][] | null;
       /** The centre `projectIn` re-centres a new window's line weights on. */
       centerVector: number[];
     };
@@ -612,7 +616,10 @@ export type SenaEnaManifest = {
     lineWeights: SenaManifestRow[];
     pointsForProjection: SenaManifestRow[];
     points: SenaManifestRow[];
+    /** Current fits use unpenalized least squares. Historical fits used the jENA ridge. */
     nodePositions: SenaManifestRow[];
+    /** Unmodified jena-js output on newly fitted axes, preserved for audit. */
+    jenaRidgeNodePositions?: SenaManifestRow[];
     centroids: SenaManifestRow[];
   };
   warnings: string[];
@@ -762,6 +769,8 @@ export type SenaNullModelCheck = {
 };
 
 export type SenaValidation = {
+  /** Absent on historical reports using the upper triangle and stanzaId alone. */
+  aggregation?: { layerTotals: "typed-edges"; stanzaKey: "unitId+stanzaId" };
   metricProvenance: SenaMetricProvenance[];
   sensitivity: {
     layerWeights: SenaSensitivityCheck;
