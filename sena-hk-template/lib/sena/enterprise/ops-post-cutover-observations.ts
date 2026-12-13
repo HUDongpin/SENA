@@ -17,7 +17,7 @@ import {
   getEnterpriseGoLiveRehearsal,
   getEnterpriseGoLiveRehearsalWithPostgresEvidence
 } from "./ops-go-live";
-import { manageableTeamIds } from "./ops-governance";
+import { getEnterpriseGovernanceStatusWithPostgresEvidence, manageableTeamIds } from "./ops-governance";
 import { now } from "./ops-runtime";
 import {
   getEnterpriseOpsStatus,
@@ -236,13 +236,16 @@ async function postCutoverObservationPreflightWithPostgresEvidence(
   input: { teamId: string }
 ): Promise<PostCutoverObservationPreflight> {
   const opsStatus = await getEnterpriseOpsStatusWithPostgresEvidence();
-  const readiness = await getEnterpriseDeploymentReadinessWithPostgresEvidence({ opsStatus });
+  const governance = await getEnterpriseGovernanceStatusWithPostgresEvidence({ opsStatus });
+  const readiness = await getEnterpriseDeploymentReadinessWithPostgresEvidence({ opsStatus, governance });
+  const opsAlerts = await getEnterpriseOpsAlertsWithPostgresEvidence(opsStatus, readiness);
   const rehearsal = await getEnterpriseGoLiveRehearsalWithPostgresEvidence({
     teamId: input.teamId,
     readiness,
-    opsStatus
+    opsStatus,
+    governance,
+    opsAlerts
   });
-  const opsAlerts = await getEnterpriseOpsAlertsWithPostgresEvidence(opsStatus, readiness);
   const releaseGateReady = latestReleaseGateReadyEvidence(rehearsal);
   const rollbackReady = rehearsal.rollbackDrill.status === "ready";
   return {

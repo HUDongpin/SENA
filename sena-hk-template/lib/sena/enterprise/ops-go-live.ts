@@ -870,13 +870,14 @@ export async function getEnterpriseGoLiveRehearsalWithPostgresEvidence(input: {
   latestObservation?: SenaEnterprisePostCutoverObservationList;
 } = {}): Promise<SenaEnterpriseGoLiveRehearsal> {
   const opsStatus = input.opsStatus ?? await getEnterpriseOpsStatusWithPostgresEvidence();
-  const readiness = input.readiness ?? await getEnterpriseDeploymentReadinessWithPostgresEvidence({ opsStatus });
+  const governance = input.governance ?? await getEnterpriseGovernanceStatusWithPostgresEvidence({ opsStatus });
+  const readiness = input.readiness ?? await getEnterpriseDeploymentReadinessWithPostgresEvidence({ opsStatus, governance });
   const deployment = input.deployment ?? await getEnterpriseOrganizationDeploymentPackageWithPostgresEvidence({
     teamId: input.teamId,
     readiness,
-    opsStatus
+    opsStatus,
+    governance
   });
-  const governance = input.governance ?? await getEnterpriseGovernanceStatusWithPostgresEvidence({ opsStatus });
   const opsAlerts = input.opsAlerts ?? await getEnterpriseOpsAlertsWithPostgresEvidence(opsStatus, readiness);
   const state = input.latestObservation ? null : await readEnterpriseState();
   const latestObservation = input.latestObservation ?? postCutoverObservationList(

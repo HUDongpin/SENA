@@ -9,7 +9,7 @@ import { requireOpsAccess } from "@/lib/sena/ops-api";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  return observeSenaApiRoute(request, { routeId: "sena-ops-go-live-rehearsal" }, async () => {
+  return observeSenaApiRoute(request, { routeId: "sena-ops-go-live-rehearsal", shareEnterpriseStateRead: true }, async () => {
     const access = await requireOpsAccess(request);
     const url = new URL(request.url);
     const artifact = url.searchParams.get("artifact");
@@ -31,7 +31,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  return observeSenaApiRoute(request, { routeId: "sena-ops-go-live-rehearsal" }, async () => {
+  return observeSenaApiRoute(request, { routeId: "sena-ops-go-live-rehearsal", shareEnterpriseStateRead: true }, async () => {
     const context = await requireApiSessionForMutation(request);
     const response = await buildEnterpriseGoLivePostResponseWithPostgresEvidence(context, await request.json());
     return NextResponse.json(response.body, {
